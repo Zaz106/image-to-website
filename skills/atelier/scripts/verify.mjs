@@ -123,6 +123,22 @@ for (const [w, h] of sizes) {
     const h1s = [...document.querySelectorAll("h1")].filter(vis);
     if (h1s.length !== 1) fails.push(`${h1s.length} visible h1 (need 1)`);
     else if (h1s[0].getBoundingClientRect().bottom > h) warns.push(`h1 ends below the first screen (${Math.round(h1s[0].getBoundingClientRect().bottom)} > ${h})`);
+    // 4b. Timid type: agents shrink headings "to be safe". Floors from references/tokens.md.
+    {
+      const px = (e) => parseFloat(getComputedStyle(e).fontSize);
+      const body = px(document.body) || 16;
+      const h2s = [...document.querySelectorAll("h2")].filter(vis);
+      const h2max = h2s.length ? Math.max(...h2s.map(px)) : 0;
+      if (h1s.length === 1) {
+        const h1 = px(h1s[0]);
+        if (w >= 1440 && h1 < body * 3.5) warns.push(`timid type: h1 ${h1}px is ${(h1 / body).toFixed(1)}x body (want >= 3.5x at desktop): check it against the reference with measure.mjs --fit`);
+        if (w > 360 && w <= 480 && h1 < 40) warns.push(`timid type: h1 ${h1}px on a phone (want >= 40px; let it run more lines)`);
+      }
+      if (h2max) {
+        if (w >= 1440 && h2max < body * 2.75) warns.push(`timid type: largest h2 ${h2max}px is ${(h2max / body).toFixed(1)}x body (want >= 2.75x at desktop)`);
+        if (w > 360 && w <= 480 && h2max < 32) warns.push(`timid type: largest h2 ${h2max}px on a phone (want >= 32px)`);
+      }
+    }
     // 5. Images.
     for (const img of document.images) {
       if (!vis(img)) continue;

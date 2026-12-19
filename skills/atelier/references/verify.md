@@ -21,6 +21,7 @@ Frameworks: run the dev server and pass its URL. Static: pass the file path. Nee
 |---|---|
 | content wider than the screen | never acceptable. `100vw` widths (include the scrollbar: use `100%`), fixed widths, long words (`overflow-wrap: anywhere` on headings at ≤ 480), negative margins without a clipping parent. Shots run with real scrollbars, like Windows. |
 | stray horizontal scroller | an element with `overflow-x: auto` that overflows and isn't a swipe row: fix the overflow or make it `[data-swipe]` |
+| timid type | a heading below the floors in tokens.md ("Go big"). Re-fit it against the reference (`measure.mjs --fit`); if the fit agrees, the reference really is that small: note it and move on. Never fix it by shrinking body text. |
 | row overflows but has no drag or arrows | desktop users need `data-drag` and `[data-prev]/[data-next]` (patterns.md) |
 | placeholder/drawn images left | replace with real assets (assets.md) |
 | spacing values off the 4px scale | snap margins, paddings and gaps to 2, 4, 8, 12, 16, 20, 24, 32 … |
