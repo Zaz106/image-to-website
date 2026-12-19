@@ -37,15 +37,15 @@ This skill **builds what it is given**, not what it imagines. The reference deci
 
 **2 Intake.** `node scripts/ref.mjs <image> --out .atelier/ref` (palette, accent, bands, scale, low-res flag). Then `node scripts/measure.mjs .atelier/ref/ref.png --band N` for each band: real gaps, edges, column widths. Write `.atelier/page.plan.md` per [references/intake.md](references/intake.md). Figma links: the Figma path there.
 
-**3 Assets.** [references/assets.md](references/assets.md) with `scripts/assets.mjs`: `image` / `sheet` / `pick` for photos, `logo` for logos, `font` for self-hosted fonts, `webp` for anything the user gave.
+**3 Assets.** [references/assets.md](references/assets.md) with `scripts/assets.mjs`: `image` / `sheet` / `pick` for photos, `logo` for logos, `icon` for social glyphs, `font` for self-hosted fonts, `webp` for anything the user gave.
 
-**4 Tokens.** [references/tokens.md](references/tokens.md). Every colour, font, radius, shadow, duration and space is a token; spaces on the 4px scale.
+**4 Tokens.** [references/tokens.md](references/tokens.md). Type sizes from line widths with `measure.mjs --fit`, never from ink height. Every colour, font, radius, shadow, duration and space is a token; spaces on the 4px scale.
 
 **5 Build.** Read [references/breakpoints.md](references/breakpoints.md), [references/patterns.md](references/patterns.md) and [references/principles.md](references/principles.md) before the first section; [references/components.md](references/components.md) and [references/motion.md](references/motion.md) as needed; [references/gaps.md](references/gaps.md) where the reference is silent. After each section, `measure.mjs --page <page> --selector <section>` and compare its gaps with the reference's.
 
 **6 Verify.** `node scripts/verify.mjs --page <url|file> --ref .atelier/ref/ref.png --design-width <W> --set quick`. Fix every FAIL, fix or justify every warn, look at `contact.png` and `compare.png`. Finish with `--set core`. [references/verify.md](references/verify.md).
 
-**7 Report.** Sections built; assets and sources (CREDITS.md); logos set as text; font matches; copy written for unreadable text; values snapped > 15%; verify result and remaining warnings.
+**7 Report.** Sections built; assets and sources (CREDITS.md); logos set as text; font matches; copy written for unreadable text and hidden states (`data-copy="draft"`); values snapped > 15%; verify result and remaining warnings.
 
 ## Rules
 

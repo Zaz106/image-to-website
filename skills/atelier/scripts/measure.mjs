@@ -9,6 +9,12 @@
  *
  * Prints the stacked blocks (text lines, images, cards) top to bottom with their height, left/right
  * edges, the gap to the next block, and the columns inside each block with the gaps between them.
+ *   node measure.mjs --fit "Comprehensive, evidence-based=729" "and nutrition=310" --fonts fonts/fonts.css
+ *       --family "Host Grotesk" [--weight 400] [--tracking -0.02em]
+ *       Font size from line WIDTH: give a line of the reference with its width in design px (one
+ *       line, as it breaks there). Prints the size that sets it that wide in your chosen face.
+ *       Ink heights read type ~10% small; widths don't. Use it for every heading role.
+ *
  * Values are in design px, snapped to the 4px scale in brackets. Low-res references are ±1 image px
  * (×scale): trust the ratios more than the last few px.
  */
@@ -17,6 +23,32 @@ import { join, dirname } from "node:path";
 import { parseArgs, launch, workbench, dataUrl, bufToDataUrl, serve } from "./lib.mjs";
 
 const args = parseArgs();
+if (args.fit) {
+  // --fit is a flag here; the pairs are the positional args (parseArgs puts the first after --fit).
+  const pairs = [args.fit, ...args._].filter((x) => typeof x === "string" && x.includes("="));
+  const css = args.fonts ? readFileSync(args.fonts, "utf8").replace(/url\(["']?([^"')]+)["']?\)/g, (m, u) => /^data:|^https?:/.test(u) ? m : `url(data:font/woff2;base64,${readFileSync(join(dirname(args.fonts), u)).toString("base64")})`) : "";
+  const b = await launch();
+  const p = await b.newPage();
+  await p.setContent(`<style>${css}</style><div id="t"></div>`);
+  const fam = args.family || "sans-serif", weight = args.weight || 400, tracking = args.tracking || "normal";
+  console.log(`# --fit ${fam} ${weight}, tracking ${tracking}`);
+  console.log("size px  rem      target  line");
+  for (const pair of pairs) {
+    const i = pair.lastIndexOf("="), text = pair.slice(0, i), target = parseFloat(pair.slice(i + 1));
+    const w = await p.evaluate(async ({ text, fam, weight, tracking }) => {
+      const s = document.createElement("span");
+      s.style.cssText = `font-family:"${fam}";font-weight:${weight};font-size:100px;letter-spacing:${tracking};white-space:nowrap`;
+      s.textContent = text; document.body.append(s);
+      await document.fonts.load(`${weight} 100px "${fam}"`); await document.fonts.ready;
+      return s.getBoundingClientRect().width;
+    }, { text, fam, weight, tracking });
+    const px = (100 * target) / w;
+    console.log(`${px.toFixed(1).padStart(7)}  ${(Math.round(px) / 16).toFixed(4).padEnd(7)}  ${String(target).padStart(6)}  ${text}`);
+  }
+  console.log("Round to whole px (rem = px / 16). One size per role: if two lines of one role disagree, take the median.");
+  await b.close();
+  process.exit(0);
+}
 const designWidth = parseInt(args["design-width"] || "1920", 10);
 let src, y0 = 0, y1 = null, label;
 const browser = await launch();

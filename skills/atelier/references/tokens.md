@@ -13,9 +13,15 @@ Tokens are the page's vocabulary. Fill `assets/tokens.css` (or the project's the
 ## Type
 
 Families come from references/assets.md (identified, 1–2 families, self-hosted). Then sizes:
-measure cap height or line height at design width and snap to (px at the design width):
+fit them from line **widths**, not ink heights (ink reads type ~10% small, and a wider or narrower
+substitute face shifts every line break). For each role take one full line of the reference as it
+breaks there, its width in design px from `measure.mjs`, and run:
+`node scripts/measure.mjs --fit "Comprehensive, evidence-based=729" "functional medicine=485" --fonts fonts/fonts.css --family "Host Grotesk"`
+It prints the size that sets each line that wide in your face. Snap to (px at the design width):
 
 `12 · 14 · 16 · 18 · 20 · 24 · 28 · 32 · 40 · 48 · 56 · 64 · 72 · 80 · 96`
+
+After the first verify, check line breaks in compare.png: a heading that wraps one word earlier than the reference is 2–4px too big, or its max-width is short. Desktop headings use `text-wrap: pretty` so the reference's breaks survive; ≤ 1024 balances (base.css).
 
 Roles: `display` (hero h1, and every section h2 if they look the same size), `h2`, `h3`, `lead`, `body`, `small`. One size per role; if the reference shows 64 here and 60 there, that's one size. Display line-height 1.0–1.1, body 1.5–1.6. Weights: 3–4 in total.
 

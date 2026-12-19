@@ -46,9 +46,26 @@ A real photo, `object-fit: cover`, `object-position` on the subject. A gradient 
 
 Rebuild it as HTML/CSS at the reference's proportions (it's part of the look), simplified: real text where readable, skeleton lines where not. At ≤ 1024 scale it inside its frame (`aspect-ratio` + container units on the panel only) or show a cropped, scrollable version (`overflow-x: auto` inside a rounded frame). Never shrink its text below 11px.
 
+## Focus carousel (one card centred and highlighted, neighbours faded)
+
+`.swipe[data-swipe][data-focus][data-drag][data-start="2"]`: atelier.js keeps the card nearest the centre `.isActive` (`aria-current`), clicking a side card brings it to the centre, and it re-centres after fonts, images or rotation change widths. Track `padding-inline: calc(50% - activeWidth / 2)`, every card `scroll-snap-align: center`. Parts that belong to the active card only (a tag above, a details card below) live inside each card and show with `.isActive`; side cards fade (`opacity`), never `display: none`. This row is a carousel at every width, so it doesn't take the phone swipe-row rules: undo base.css's ≤ 768 padding and start/end snaps, cards 75% of the screen at ≤ 480. Dots still go under it.
+
 ## Tabs, pills, filters
 
-≤ 768: a horizontal scroll row of pills (no dots, fade at the edge) or a `<select>` when there are 6+.
+- Tab sets: `[data-tabs]` with `[role=tablist] > button[role=tab][aria-controls]` and `[role=tabpanel]` (`hidden` when off). Optional `[data-tab-prev]`/`[data-tab-next]`, a `[data-tab-label]` that shows the current name (a "‹ Clinical Mentorship ›" pill), and `[data-tab-media] > img` whose `.isActive` matches the tab (a thumbnail strip beside a big picture: the thumbnails are the tabs). Arrow keys move along the tablist. Panels the reference doesn't show get draft copy (gaps.md).
+- ≤ 768 filter pills: a horizontal scroll row (no dots, fade at the edge) or a `<select>` when there are 6+.
+
+## Accordion / FAQ
+
+`<details name="faq"><summary>Question <span class="plus"></span></summary><p>Answer</p></details>`: no JS, one open at a time through the shared `name`, `+` rotates 45° on `[open]`. Animate height with `interpolate-size: allow-keywords` and `::details-content` (browsers without it just open instantly). Hit area: the whole summary row, ≥ 44px tall on touch.
+
+## Progress line under a row
+
+`[data-progress] > span` inside the `.swipeWrap`: atelier.js sets `--visible` (share of the row on screen) and `--progress` (0–1). Width `calc(var(--visible) * 100%)`, moved with `translateX`. Pair it with the prev/next arrows; hide both on phones where dots take over.
+
+## Video testimonial cards
+
+Rebuild the frame (card, name chip with avatar, role). No video given: a real photo of a person speaking, and no play/mute control (a control that does nothing is a fake). With video: `<video muted playsinline loop autoplay poster>` and `button[data-mute]` beside it (atelier.js wires `aria-pressed`).
 
 ## Testimonial / quote
 
