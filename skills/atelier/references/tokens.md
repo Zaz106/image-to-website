@@ -23,6 +23,10 @@ It prints the size that sets each line that wide in your face. Snap to (px at th
 
 After the first verify, check line breaks in compare.png: a heading that wraps one word earlier than the reference is 2–4px too big, or its max-width is short. Desktop headings use `text-wrap: pretty` so the reference's breaks survive; ≤ 1024 balances (base.css).
 
+**Go big.** Agents shrink type "to be safe"; the reference never does. Round every fit **up** to the next even px (49.4 → 50, 50.9 → 52), never down. Never size a heading down to fit a box you chose: widen the box (max-width = the reference's longest line). Hierarchy floors at ≥ 1440: display ≥ 3.5× body, h2 ≥ 2.75× body; at 375–480 the h1 is ≥ 40px and h2 ≥ 32px, and a heading may run 4–5 lines on a phone rather than shrink (verify.mjs warns below these).
+
+**Fluid between steps.** Stepped tokens drop a heading by a whole step at 1439 vs 1440. Make display and h2 fluid from the design width down to 1024: `--text-h2: clamp(2.5rem, 0.75rem + 2.73vw, 3.125rem)` (min at 1024, max at the design width; slope = (max − min) / (W − 1024) × 100vw, intercept = max − slope × W). Below 1024 keep the steps.
+
 Roles: `display` (hero h1, and every section h2 if they look the same size), `h2`, `h3`, `lead`, `body`, `small`. One size per role; if the reference shows 64 here and 60 there, that's one size. Display line-height 1.0–1.1, body 1.5–1.6. Weights: 3–4 in total.
 
 ## Space: 4px scale

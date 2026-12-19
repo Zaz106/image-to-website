@@ -22,10 +22,10 @@
   --font-logo: "Libre Caslon Display", Georgia, serif;   /* the IOH text wordmark only */
   --weight-display: 500;
   --tracking-display: -0.025em;
-  --text-display: 3.5rem;   /* 56 */
-  --text-cta: 4.75rem;      /* 76 */
-  --text-quote: 2.75rem;    /* 44 */
-  --text-h2: 3.125rem;      /* 50 (fitted from line widths) */
+  --text-display: clamp(3rem, 1.154rem + 2.885vw, 3.75rem);  /* 60 at 1440 -> 48 at 1024 */
+  --text-cta: clamp(3.5rem, 1.538rem + 3.846vw, 5rem);       /* 80 -> 56 */
+  --text-quote: clamp(2.5rem, 1.269rem + 1.923vw, 3rem);     /* 48 -> 40 */
+  --text-h2: clamp(2.5rem, 0.654rem + 2.885vw, 3.25rem);     /* 52 -> 40 (fit 49-51, rounded up) */
   --text-h3: 2rem;          /* 32 */
   --text-stat: 2.25rem;     /* 36 */
   --text-lead: 1.5rem;      /* 24 */
@@ -48,8 +48,8 @@
   --dur-fast: 160ms;
   --dur-slow: 700ms;
 }
-@media (max-width: 1280px) { :root { --text-display: 3.25rem; --text-h2: 2.75rem; --text-cta: 4rem; --text-quote: 2.5rem; --section-y: 6rem; } }
-@media (max-width: 1024px) { :root { --text-display: 3rem; --text-h2: 2.5rem; --text-h3: 1.75rem; --text-lead: 1.25rem; --section-y: 5rem; } }
+@media (max-width: 1280px) { :root { --section-y: 6rem; } }
+@media (max-width: 1024px) { :root { --text-display: 3rem; --text-h2: 2.5rem; --text-cta: 3.5rem; --text-quote: 2.5rem; --text-h3: 1.75rem; --text-lead: 1.25rem; --section-y: 5rem; } }
 @media (max-width: 768px)  { :root { --text-display: 2.75rem; --text-cta: 3.25rem; --text-h2: 2.25rem; --text-quote: 2rem; --section-y: 4.5rem; --gap-cards: 0.75rem; } }
 @media (max-width: 480px)  { :root { --gutter: 1.25rem; --text-display: 2.5rem; --text-cta: 2.75rem; --text-h2: 2rem; --text-quote: 1.75rem; --text-h3: 1.5rem; --text-lead: 1.125rem; --section-y: 4rem; } }
 @media (max-width: 360px)  { :root { --gutter: 1rem; --text-display: 2.25rem; --text-cta: 2.25rem; } }

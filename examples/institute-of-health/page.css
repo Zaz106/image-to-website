@@ -155,7 +155,7 @@ body { line-height: 1.5; }
 .bigQuote { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; color: #fff; background: #590705; }
 .bigQuote::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 50% 50%, rgb(0 0 0 / 0.25), transparent); }
 .bigQuoteInner { padding-block: 8rem; }
-.quote { max-width: 44rem; font-weight: 500; font-size: var(--text-quote); line-height: 1.15; letter-spacing: var(--tracking-display); margin-inline: auto; text-align: center; }
+.quote { max-width: 46rem; font-weight: 500; font-size: var(--text-quote); line-height: 1.15; letter-spacing: var(--tracking-display); margin-inline: auto; text-align: center; }
 @media (min-width: 1025px) { .bigQuote.statement { display: grid; } }
 @media (max-width: 1024px) { .bigQuote { min-height: 70svh; } }
 
@@ -178,7 +178,7 @@ body { line-height: 1.5; }
 .voices { padding-block: 5.5rem 0; }
 .voicesHead { text-align: center; }
 .voicesHead .eyebrow { margin-bottom: 1.5rem; }
-.voicesHead h2 { max-width: 48rem; margin-inline: auto; }
+.voicesHead h2 { max-width: 50rem; margin-inline: auto; }
 .voices .bleedRight { margin-top: 4.5rem; --bleed-card: 22.75rem; }
 .voicesRow { list-style: none; padding-block: 0.25rem; }
 .voice { position: relative; padding: 0.5rem; border-radius: var(--radius-card); background: var(--color-card); }

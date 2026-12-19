@@ -16,6 +16,15 @@ Condensed from the design principles kit. They decide the details the reference 
 - Line height: headings 1.05–1.2, body 1.5–1.7. Paragraphs max ~65ch. Headings `text-wrap: balance`, no one-word last lines.
 - Body 16px; mobile body never below 16px in inputs (iOS zoom).
 
+## Scale with confidence
+
+A recreation that plays safe looks amateur next to its reference. Match the reference's scale, not a comfortable default:
+- Headings as big as the reference (`measure.mjs --fit`); one big moment per section.
+- Full width when the reference is full width: no 1200px container on a 1440 design with 32px gutters.
+- Statement sections fill the screen; images bleed where the reference bleeds.
+- Whitespace as generous as measured. Cutting a 160px gap to 96px "to tighten it" is a bug.
+- Big numbers, big wordmarks, big buttons where the reference has them (a 72px-tall box button stays 72px).
+
 ## Hierarchy and emphasis
 
 - One focal point per view: the headline and one primary CTA win the squint test.
