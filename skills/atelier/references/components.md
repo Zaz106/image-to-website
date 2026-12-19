@@ -7,6 +7,7 @@ Reuse the project's component first. Otherwise build these, with every state, ev
 | Button | `<button>` or `<a>`; hover, active (1px press), focus-visible, disabled; 2 sizes; icon + label gap 0.5rem; min 44px tall on touch |
 | Link | underline or colour change on hover; visible focus; external links `rel="noopener"` |
 | Header | `<header>` with `<nav aria-label="Main">`; skip link to `#main`; menu button ≤ 1024 (patterns.md) |
+| Image card (text on photo) | text where the reference puts it (often a label top-left and a title bottom-left); each on its own gradient scrim fading to transparent (`linear-gradient(to bottom, rgb(0 0 0 / .55), transparent 40%)` top, the reverse at the bottom); never a solid strip; hover zooms the image ≤ 1.04 |
 | Card | one link per card (the heading's link stretched with `::after { inset: 0 }`), not a link wrapping blocks; hover lift ≤ 2px or image zoom ≤ 1.04 |
 | Image | `<img alt width height loading="lazy" decoding="async">`; first hero image `fetchpriority="high"`, not lazy; `object-fit: cover` in a ratio box |
 | Swipe row | patterns.md; dots are buttons with `aria-label` "Slide n of N" and `aria-current` |
@@ -15,7 +16,7 @@ Reuse the project's component first. Otherwise build these, with every state, ev
 | Form field | visible `<label>`, `autocomplete`, error text tied with `aria-describedby`, `:user-invalid` styles |
 | Newsletter | `<form>`, email input with label, button; success and error states (inline text, `aria-live="polite"`) |
 | Stat | number + label in one element, `tabular-nums`; count-up only if the reference implies motion and never in reduced motion |
-| Logo | `<img alt="Brand">` or inline SVG with `<title>`; header logo links home |
+| Logo | the user's or site's file, else the brand name as text (assets.md); `<img alt="Brand">`; header logo links home |
 | Footer | `<footer>`; link columns as `<nav aria-label>` + `<ul>` |
 | Icons | one set only (Lucide by default, or the project's): stroke 1.5–2, `aria-hidden="true"` unless it's the only label |
 

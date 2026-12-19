@@ -11,7 +11,9 @@
 `ref.mjs` gives bands, palette, accent and the design-width scale. Bands are a hint: merge or split them to match real sections.
 - Measure at design width: `design px = image px × scaleToDesign`. Snap everything (references/tokens.md).
 - **Low-res** (flagged): you get layout, proportions and colour; not text or fine detail. Don't guess letters. Write copy that fits the page's subject, at the same length and line count as the blurred text.
-- Logos and photos: identify what they are (customer logos, team photo, product UI) and use placeholders of the right ratio and tone.
+- Logos and photos: identify what they are (whose logo, what the photo shows) so step 3 can find the real ones.
+- Spacing: run `measure.mjs --band N` per band and write the gaps you'll use into the plan (snapped to 4px).
+- Design width: 1920 unless the measurements say otherwise (a 1440 Figma frame is common: gutters ~128px, cards ~390px). `verify.mjs` also flags a uniform height mismatch.
 
 ## page.plan.md
 
@@ -29,4 +31,4 @@ fonts: display serif (Instrument Serif), body Inter
 footer     logo + newsletter; 4 link columns; legal row                      ≤768 2 cols
 ```
 
-Each line names: layout at 1920, the components inside, the mobile pattern (references/patterns.md). Anything you will have to invent (states, copy, images) gets a `gap:` note.
+Each line names: layout at the design width, measured gaps, the components inside, the assets it needs (photo description, logo names), and the mobile pattern (patterns.md). Anything the image can't show gets a `gap:` note. Add a `fonts:` line (identified families) and an `assets:` line.

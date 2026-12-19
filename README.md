@@ -1,20 +1,19 @@
 # Atelier
 
-A Claude skill that recreates a web page from **one input** (a screenshot, a design image or a Figma link) as responsive, production-ready code that fits your project, and then proves it with Playwright at every screen size.
+A Claude skill that recreates a web page **exactly as shown** in one input (a screenshot, a design image or a Figma link) as responsive production code that fits your project, with real photos, logos and fonts, and proves it with Playwright at every screen size.
 
 ```
 you:    [drop landing-page.png] build this
-agent:  reads your project → measures the image → plans sections → builds → verify loop → report
+agent:  reads your project → measures the image → finds the real assets → builds → verify loop → report
 ```
 
 ## What it does
 
-1. **Reads your project** first (framework, Tailwind or CSS, tokens, components, fonts) and builds inside it. No project: clean static HTML/CSS/JS.
-2. **Measures the reference** with `ref.mjs`: palette, accent, section bands, scale to the design width, readable crops.
-3. **Plans** each section with its layout at desktop and its mobile pattern.
-4. **Builds** with one token set, fixed breakpoints (`1600 / 1440 / 1280 / 1024 / 768 / 480 / 360`) and modern patterns: 3+ cards become a swipe row on phones (snap, peek, edge cards on the gutters, dots 0.5rem apart), nav becomes a menu, splits stack in reading order.
-5. **Fills the gaps** the image can't show: hover and focus states, mobile layouts, menu, form states, copy for unreadable text, placeholders for photos.
-6. **Verifies in a loop** with `verify.mjs`: screenshots at 3–16 sizes, checks for overflow, tap targets, text size, card rows, gutters, heading consistency, reduced motion and the mobile menu, a contact sheet of every size and a section-by-section compare with the reference.
+1. **Reads your project** first (framework, Tailwind or CSS, tokens, components, fonts, existing assets) and builds inside it. No project: clean static HTML/CSS/JS.
+2. **Measures the reference** instead of guessing: `ref.mjs` (palette, accent, sections, scale, design width) and `measure.mjs` (the real gaps, edges and column widths, on a 4px scale).
+3. **Finds real assets**: `assets.mjs` searches Pexels, Unsplash, Openverse and Wikimedia (or takes your web-search finds), shows a contact sheet to pick from, and saves WebP with srcset and credits. Real logos from Wikimedia, the brand's own site or Simple Icons. Fonts identified and self-hosted. No logo given? The brand name as text, never an invented mark.
+4. **Builds** to fixed breakpoints (`1600 / 1440 / 1280 / 1024 / 768 / 480 / 360`) with modern patterns: 3+ cards become a swipe row on phones (snap, peek, edge cards on the gutters, dots 0.5rem apart), rows wider than the screen get mouse drag and arrows on desktop, statement sections fill the screen, text on photos sits on fading scrims.
+5. **Verifies in a loop** with `verify.mjs`: 3 to 16 screen sizes with real scrollbars and touch emulation; fails any sideways overflow, stray scrollbar, placeholder image, missing font, unusable overflowing row, tiny tap target or broken menu; warns on spacing off the 4px scale; writes a contact sheet of every size and a section-by-section compare with the reference.
 
 ## Install
 
@@ -28,28 +27,25 @@ agent:  reads your project → measures the image → plans sections → builds 
 
 **Other agents:** point them at `skills/atelier/SKILL.md`.
 
-The scripts need Node 18+ and Playwright (`npm i -D playwright && npx playwright install chromium`).
+Needs Node 18+ and Playwright (`npm i -D playwright && npx playwright install chromium`). Optional: `PEXELS_API_KEY` or `UNSPLASH_ACCESS_KEY` for the best photo search (both free).
 
 ## Example
 
-`examples/parloa/` is the test build from a 236px-wide screenshot of a SaaS landing page (brand swapped to "Velora", photos replaced by tone-matched placeholders). `verify.mjs --set core` passes at all 8 sizes; see `.atelier/verify/contact.png` and `report.md`.
+`examples/parloa/` is the test build from a 236px-wide screenshot of a SaaS landing page (brand renamed "Velora"). Real photos from Pexels, real logos from Wikimedia Commons, Newsreader + Geist self-hosted. `verify.mjs --set core` passes at all 8 sizes: see `.atelier/verify/contact.png` and `report.md`, and `img/CREDITS.md` for every asset's source.
 
 ```
 cd examples/parloa
-node ../../skills/atelier/scripts/verify.mjs --page index.html --set core
+node ../../skills/atelier/scripts/verify.mjs --page index.html --design-width 1440 --set core
 ```
-
-## How it's built
-
-See [docs/architecture.md](docs/architecture.md) for the pipeline, the verify loop and the design decisions. `site-kit/` is the original build kit whose breakpoint and scale rules the skill is built on.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `skills/atelier/SKILL.md` | The workflow and rules (always loaded, ~1.2k tokens). |
-| `skills/atelier/references/` | Loaded per step: context, intake, tokens, breakpoints, patterns, components, motion, gaps, verify. |
-| `skills/atelier/scripts/` | `ref.mjs` (read the reference), `verify.mjs` (the check loop), `lib.mjs`. |
-| `skills/atelier/assets/`, `templates/` | `base.css`, `tokens.css`, `atelier.js` (swipe dots, menu, reveal), a page skeleton. |
-| `examples/` | Test builds. |
+| `skills/atelier/SKILL.md` | Workflow and rules (always loaded, ~1.5k tokens). |
+| `skills/atelier/references/` | Loaded per step: context, intake, assets, tokens, breakpoints, patterns, principles, components, motion, gaps, verify. |
+| `skills/atelier/scripts/` | `ref.mjs` read the reference · `measure.mjs` spacing · `assets.mjs` photos, logos, fonts, WebP · `verify.mjs` the check loop · `lib.mjs`. Only dependency: Playwright. |
+| `skills/atelier/assets/`, `templates/` | `base.css`, `tokens.css`, `atelier.js` (swipe dots, drag, arrows, menu, reveal), a page skeleton. |
+| `examples/parloa/` | The test build (its `base.css` and `atelier.js` are copies of the skill's). |
+| `docs/architecture.md` | The pipeline, the loop and the decisions, as Mermaid diagrams. |
 | `.claude-plugin/` | Plugin and marketplace manifests. |

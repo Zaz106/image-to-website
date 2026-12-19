@@ -1,64 +1,58 @@
 ---
 name: atelier
-description: Recreate a web page from a screenshot, design image or Figma link as production-ready, responsive code that fits the user's project. Use when asked to build, clone, recreate or implement a page, landing page or section from an image, mockup or Figma frame.
+description: Recreate a web page exactly as shown in a screenshot, design image or Figma link, as responsive production code that fits the user's project, with real images, logos and fonts, verified with Playwright at every screen size. Use when asked to build, clone, recreate or implement a page or section from an image, mockup or Figma frame.
 ---
 
-# Atelier: image or Figma → responsive page
+# Atelier: image or Figma → the same page, working everywhere
 
-Build what the reference shows, at its proportions, inside the user's project, then prove it at every screen size with Playwright. One input is enough: an image or a Figma link. Everything else (tokens, states, mobile layouts, copy the image can't show) you work out with the rules here.
+This skill **builds what it is given**, not what it imagines. The reference decides layout, proportions, spacing, colour, type and content. You only fill what a still image cannot show (other widths, other states, unreadable text) and you fill it with real things: real photos, real logos, real fonts. Then you prove it at every screen size with Playwright.
 
-## Budget rules (read first)
+## Never
 
-Images are the expensive part. Keep every look deliberate:
-- Look at the full reference once, via `overview.png`. Open a `band-NN.png` only while building that band.
-- Each loop, read `report.md` first, then `contact.png`. Open a full-size shot only for a size the report flags.
-- Load a reference file only when its step says so. Don't re-read files you've already read this session.
-- Iterate with `--set quick`; run `--set core` once at the end. Stop after 5 loops and report what is left.
+- Draw stand-ins: no gradient "photos", SVG blobs, grey boxes, invented logo marks. Find the real asset or use text (logos only).
+- Add sections, decoration or brand elements the reference doesn't have.
+- Let anything scroll sideways or show a horizontal scrollbar, unless the reference shows a scroller.
+- Put text on a photo over a solid band: scrims fade to transparent.
+- Use the AI-default fonts (Inter, Instrument Serif, Playfair, Fraunces, Space Grotesk, Poppins) unless the reference really uses them.
+
+## Budget
+
+- Look at the reference once via `overview.png`; open a `band-NN.png` only while building that band.
+- Read numbers before images: `ref.json`, `measure.mjs` output, `report.md`. Then one `contact.png` per loop.
+- Load a reference file when its step says so, once. Iterate with `--set quick`; `--set core` once at the end. Stop after 5 loops and report.
 
 ## Workflow
 
-Copy this checklist and keep it updated:
-
 ```
-- [ ] 1 Context    read the project (stack, tokens, components, fonts)
-- [ ] 2 Intake     ref.mjs on the image (or Figma screenshot); write page.plan.md
-- [ ] 3 Tokens     tokens from ref.json + plan, snapped to the scale
-- [ ] 4 Build      section by section, desktop first, every breakpoint
-- [ ] 5 Verify     verify.mjs loop until PASS and it looks right
-- [ ] 6 Report     what was built, what was inferred, what to check
-```
-
-**1 Context.** Read [references/context.md](references/context.md). Find the stack, the existing tokens and components, and reuse them. No project → standalone static HTML/CSS/JS using `assets/`.
-
-**2 Intake.** Run, from the skill folder or with absolute paths:
-
-```
-node scripts/ref.mjs <image> --out .atelier/ref
+- [ ] 1 Context   read the project: stack, tokens, components, fonts, assets
+- [ ] 2 Intake    ref.mjs; measure.mjs per band; write page.plan.md
+- [ ] 3 Assets    photos, logos, fonts: real, WebP, credited
+- [ ] 4 Tokens    from ref.json + measurements, on the 4px scale
+- [ ] 5 Build     section by section at the design width, then every breakpoint
+- [ ] 6 Verify    verify.mjs loop until PASS and it looks right
+- [ ] 7 Report    built, found, inferred, snapped, warnings
 ```
 
-It prints the size, palette, accent and section bands, and writes `overview.png` (numbered bands) and `band-NN.png` crops. For a Figma link, follow the Figma path in [references/intake.md](references/intake.md) first. Then write `.atelier/page.plan.md` as described in [references/intake.md](references/intake.md): one line per section with its layout, components and its mobile pattern. The plan is the contract; the rest of the work follows it.
+**1 Context.** [references/context.md](references/context.md). Reuse the project's stack, tokens, components and assets. No project → standalone HTML/CSS/JS from `assets/` and `templates/page.html`.
 
-**3 Tokens.** Read [references/tokens.md](references/tokens.md). Fill `tokens.css` (or the project's theme) from the measured values. Every colour, font, radius, shadow, duration in the build comes from a token.
+**2 Intake.** `node scripts/ref.mjs <image> --out .atelier/ref` (palette, accent, bands, scale, low-res flag). Then `node scripts/measure.mjs .atelier/ref/ref.png --band N` for each band: real gaps, edges, column widths. Write `.atelier/page.plan.md` per [references/intake.md](references/intake.md). Figma links: the Figma path there.
 
-**4 Build.** Read [references/breakpoints.md](references/breakpoints.md) and [references/patterns.md](references/patterns.md) before the first section; [references/components.md](references/components.md) and [references/motion.md](references/motion.md) when a section needs them. Build at 1920 wide first, matching the reference's proportions, then step down through the breakpoints. Where the reference is silent (hover, focus, mobile, unreadable text, missing states), follow [references/gaps.md](references/gaps.md): fill it in, don't leave it blank or ask.
+**3 Assets.** [references/assets.md](references/assets.md) with `scripts/assets.mjs`: `image` / `sheet` / `pick` for photos, `logo` for logos, `font` for self-hosted fonts, `webp` for anything the user gave.
 
-**5 Verify.** Serve the page (or use the file path) and loop:
+**4 Tokens.** [references/tokens.md](references/tokens.md). Every colour, font, radius, shadow, duration and space is a token; spaces on the 4px scale.
 
-```
-node scripts/verify.mjs --page <url|file> --ref .atelier/ref/ref.png --set quick
-```
+**5 Build.** Read [references/breakpoints.md](references/breakpoints.md), [references/patterns.md](references/patterns.md) and [references/principles.md](references/principles.md) before the first section; [references/components.md](references/components.md) and [references/motion.md](references/motion.md) as needed; [references/gaps.md](references/gaps.md) where the reference is silent. After each section, `measure.mjs --page <page> --selector <section>` and compare its gaps with the reference's.
 
-Fix every FAIL. Fix or justify every warn. Look at `contact.png` (all sizes) and `compare.png` (reference | build) each loop and fix what looks wrong even if the report passes: the checks catch mechanics, not taste. Finish with `--set core`. Details and what to look for: [references/verify.md](references/verify.md).
+**6 Verify.** `node scripts/verify.mjs --page <url|file> --ref .atelier/ref/ref.png --design-width <W> --set quick`. Fix every FAIL, fix or justify every warn, look at `contact.png` and `compare.png`. Finish with `--set core`. [references/verify.md](references/verify.md).
 
-**6 Report.** Short: sections built, tokens chosen, everything inferred (copy, states, images, mobile layouts), anything snapped more than 15% from the reference, verify result and the remaining warnings.
+**7 Report.** Sections built; assets and sources (CREDITS.md); logos set as text; font matches; copy written for unreadable text; values snapped > 15%; verify result and remaining warnings.
 
-## Non-negotiables
+## Rules
 
-- Fit the project: its framework, styling system, components and naming win over `assets/`.
-- Breakpoints `1600 / 1440 / 1280 / 1024 / 768 / 480 / 360`, `max-width`, desktop first. Above 1920 the page scales; no wider layouts.
-- Sizes in `rem`. Raw values live only in tokens. One section padding, one gutter, one size per heading level, two button sizes.
-- Every row of 3+ cards becomes a swipe row at ≤768: snap, next card peeks, first and last cards on the gutters, dots 0.5rem apart.
-- Real HTML: one `h1`, landmarks, buttons are `<button>`, links are `<a>`, images have `alt`, width and height.
-- Keyboard and `:focus-visible` on everything interactive; 4.5:1 text contrast; `prefers-reduced-motion` honoured.
-- Never ship pixels cropped from the reference as final assets. Use placeholders that match tone and ratio, and list them.
-- Done means `verify.mjs` PASS at `--set core` and you have looked at the images.
+- Fit the project first: its framework, styling, components and naming win over `assets/`.
+- Breakpoints `1600 / 1440 / 1280 / 1024 / 768 / 480 / 360`, `max-width`, desktop first. Above the design width the page scales.
+- Sizes in `rem`; spacing on `2 · 4 · 8 · 12 · 16 · 20 · 24 · 32 …`. One section padding, one gutter, one size per heading level, two button sizes.
+- 3+ cards in a row → swipe row at ≤ 768 (snap, peek, edge cards on the gutters, dots 0.5rem apart). Any row wider than the screen on desktop gets mouse drag and arrows.
+- Statement sections (hero, results/CTA band) are `100svh` on desktop; content-height below 1025.
+- One `h1`, landmarks, real buttons and links, `alt` + width + height on images, `:focus-visible`, 4.5:1 contrast, reduced motion.
+- Done = `verify.mjs --set core` PASS and you have looked at the images.

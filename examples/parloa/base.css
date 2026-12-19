@@ -5,6 +5,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Safety net only: verify.mjs still fails anything that pokes past the screen. */
+html, body { overflow-x: clip; }
 body { min-height: 100svh; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
 img, svg, video, picture { display: block; max-width: 100%; height: auto; }
 input, button, textarea, select { font: inherit; color: inherit; }
@@ -37,7 +39,7 @@ p { text-wrap: pretty; }
 .btnPrimary:hover { background: var(--color-accent-hover); }
 .btnSecondary { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
 .btnSecondary:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
-.btnSmall { min-height: 2.25rem; padding: 0 0.875rem; }
+.btnSmall { min-height: 2.25rem; padding: 0 1rem; }
 @media (max-width: 1024px) { .btnSmall { min-height: 2.75rem; } } /* touch: 44px targets */
 
 /* Swipe row: N cards in a grid on desktop, a snap carousel with dots on phones.
@@ -62,6 +64,27 @@ p { text-wrap: pretty; }
   .dots button::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: currentColor; opacity: 0.25; transition: opacity var(--dur-fast) var(--ease), width var(--dur-fast) var(--ease); }
   .dots button[aria-current="true"]::before { opacity: 1; width: 1.25rem; }
 }
+
+/* Desktop controls for rows wider than the screen: drag + arrows. */
+.swipe[data-drag] { cursor: grab; user-select: none; }
+.swipe[data-drag].isDragging { cursor: grabbing; scroll-snap-type: none; }
+.swipe[data-drag].isDragging * { pointer-events: none; }
+.swipeBar { display: flex; justify-content: flex-end; gap: 0.5rem; margin-bottom: 1.5rem; }
+.swipeBar button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--color-line); transition: background-color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
+.swipeBar button:hover { background: var(--color-surface); }
+.swipeBar button:disabled { opacity: 0.35; cursor: default; }
+/* A row that bleeds off the right edge: wrapper clips, track starts on the gutter. */
+.bleedRight { overflow: hidden; container-type: inline-size; } /* cards size with 100cqw: the visible width, scrollbar excluded */
+.bleedRight .swipe { grid-auto-columns: var(--bleed-card, 22rem); /* set --bleed-card with 100cqw, e.g. calc((100cqw - var(--gutter)) / 4.3) */ padding-left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); padding-right: var(--gutter); scroll-padding-left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bleedRight .swipe::-webkit-scrollbar { display: none; }
+.bleedRight .swipe > * { scroll-snap-align: start; }
+
+/* Text on photos: scrims fade to nothing, never a hard edge. */
+.scrimTop { background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent); }
+.scrimBottom { background: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent); }
+
+/* Statement sections own the screen on desktop, size to content below 1025. */
+@media (min-width: 1025px) { .statement { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; } }
 
 /* Reveal on scroll: content is visible without JS; JS adds .reveal before first paint. */
 .reveal [data-reveal] { opacity: 0; transform: translateY(1rem); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }

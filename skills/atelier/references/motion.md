@@ -11,7 +11,7 @@ A still image can't show motion, so add the quiet default unless the reference s
 | Header | background/blur fades in 200ms after scrolling past the hero |
 | Menu panel | fade + 0.5rem slide, 250ms; links stagger 40ms |
 | Accordion | height via `grid-template-rows`, 250ms |
-| Swipe row | native scroll snap; `scrollIntoView({behavior:"smooth"})` from dots |
+| Swipe row | native scroll snap; dots and arrows scroll smoothly; mouse drag follows the pointer and snaps on release |
 | Logos marquee | 40s linear loop, paused on hover, off in reduced motion |
 
 ## Rules

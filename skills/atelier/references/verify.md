@@ -19,7 +19,12 @@ Frameworks: run the dev server and pass its URL. Static: pass the file path. Nee
 
 | Check | Fix |
 |---|---|
-| page scrolls sideways | an element wider than the screen: fixed widths, long words (`overflow-wrap: anywhere` on headings at ≤ 480), negative margins without a clipping parent |
+| content wider than the screen | never acceptable. `100vw` widths (include the scrollbar: use `100%`), fixed widths, long words (`overflow-wrap: anywhere` on headings at ≤ 480), negative margins without a clipping parent. Shots run with real scrollbars, like Windows. |
+| stray horizontal scroller | an element with `overflow-x: auto` that overflows and isn't a swipe row: fix the overflow or make it `[data-swipe]` |
+| row overflows but has no drag or arrows | desktop users need `data-drag` and `[data-prev]/[data-next]` (patterns.md) |
+| placeholder/drawn images left | replace with real assets (assets.md) |
+| spacing values off the 4px scale | snap margins, paddings and gaps to 2, 4, 8, 12, 16, 20, 24, 32 … |
+| font not loaded / too many families | self-host with `assets.mjs font`; keep to 1–2 families |
 | N cards in a row but not a swipe row | apply the swipe row (patterns.md) at ≤ 768 |
 | swipe row without dots / dots gap | add `.dots[data-dots]` after the track; gap 0.5rem |
 | cards stacked, very tall | 3+ stacked cards on mobile: swipe row unless the reference stacks them |
@@ -32,5 +37,7 @@ Frameworks: run the dev server and pass its URL. Static: pass the file path. Nee
 | menu doesn't open | `aria-expanded` and `aria-controls` wired, panel `id` matches, panel visible when `[data-open]` |
 | infinite animations in reduced motion | stop them under `prefers-reduced-motion` |
 | similarity / tone Δ | coarse signal only: compare.png shows which section drifts |
+
+Spacing detail: `measure.mjs --page <page> --selector .section` prints the same table as `measure.mjs` on the reference band; compare the gap column line by line.
 
 Shots render with `prefers-reduced-motion: reduce` so reveals don't hide content. Check hover and focus by hand once: `page.hover()` / `page.keyboard.press('Tab')` in a short Playwright snippet if needed.

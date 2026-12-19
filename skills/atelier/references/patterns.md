@@ -2,6 +2,10 @@
 
 Pick one per section in page.plan.md. The pattern name is the decision; the CSS is in `assets/base.css`.
 
+## Never scroll sideways
+
+No section, component or page may scroll sideways or show a horizontal scrollbar unless the reference asks for a visible scroller. Causes to avoid: `100vw` widths (they include the vertical scrollbar), fixed widths, negative margins without a clipping parent, long words. Bleeding a row to the screen edge: `margin-right: calc(50% - 50vw)` is wrong; put the row in a full-width wrapper with `overflow: hidden` (or `clip`) and pad its start to the gutter. verify.mjs runs with real scrollbars and fails any overflow.
+
 ## Swipe row (3+ cards in a row)
 
 At ≤ 768 any row of three or more cards becomes a horizontal snap carousel. Desktop stays a grid.
@@ -10,6 +14,8 @@ At ≤ 768 any row of three or more cards becomes a horizontal snap carousel. De
 - Markup: `.swipeWrap > .swipe[data-swipe] > cards` plus `.dots[data-dots]` (atelier.js builds the dot buttons).
 - Nested (a swipe row inside a padded panel): bleed the panel to the screen edge on mobile, or the cards end up ~55% wide. The track's negative margin must equal its own parent's padding, not the page gutter.
 - A later desktop rule for the same track (`grid-auto-columns`) silently beats the mobile one: scope desktop-only columns with `min-width`.
+- Desktop: when a row is wider than the screen (cards bleeding off the right edge, more cards than fit), it must still be usable with a mouse: `data-drag` on the track (click-drag to scroll, snaps on release) and prev/next buttons (`[data-prev]`, `[data-next]`, 44px, disabled at the ends) beside the heading or under the row. Keyboard: the track is focusable (`tabindex="0"`, `aria-label`) and arrow keys scroll it. Touch gets native swipe.
+- Markup with controls: `.swipeWrap > .swipeBar > button[data-prev] + button[data-next]` and `.swipe[data-swipe][data-drag]`, dots as before.
 - 2 cards: stack instead. 6+ small items (logos, chips): wrap into a grid or marquee, not a swipe row.
 
 ## Navigation
@@ -26,7 +32,7 @@ At ≤ 768 any row of three or more cards becomes a horizontal snap carousel. De
 
 ## Hero over image
 
-Image `object-fit: cover`, a gradient scrim only where text sits (contrast 4.5:1 on the text area). Text block bottom-left as shown. At ≤ 1024, side cards go under the h1; at ≤ 480 the image can crop to a tighter focal point (`object-position`).
+A real photo, `object-fit: cover`, `object-position` on the subject. A gradient scrim that fades to 0 opacity only where text sits (contrast 4.5:1 on the text area), never a solid band. Text block bottom-left as shown. At ≤ 1024, side cards go under the h1; at ≤ 480 the image can crop to a tighter focal point (`object-position`).
 
 ## Logo row
 
@@ -47,6 +53,10 @@ Rebuild it as HTML/CSS at the reference's proportions (it's part of the look), s
 ## Testimonial / quote
 
 Image + quote side by side → stack at ≤ 1024, image first, max 28rem wide.
+
+## Statement sections (100vh)
+
+Big single-message sections (hero, results/CTA band, a full-bleed image section) fill the screen on desktop so they own the view: `min-height: 100vh; min-height: 100svh` at ≥ 1025, content laid out with flex (heading top, stats bottom). Cap with `max-height`-free content: if the content is taller, the section grows. Below 1025 they size to content (can be taller than the screen).
 
 ## CTA band
 
