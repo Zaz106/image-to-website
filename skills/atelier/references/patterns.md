@@ -1,0 +1,65 @@
+# Responsive patterns
+
+Pick one per section in page.plan.md. The pattern name is the decision; the CSS is in `assets/base.css`.
+
+## Swipe row (3+ cards in a row)
+
+At ≤ 768 any row of three or more cards becomes a horizontal snap carousel. Desktop stays a grid.
+- Cards 85% of the screen so the next one peeks. Gap 0.75rem. Dots below, centred, **0.5rem apart**, active dot elongates.
+- The track has the page gutter as `padding-inline` and `scroll-padding-inline`, and a negative margin so it runs edge to edge. First card snaps `start` (lines up with the gutter, like every other left edge on the page), last snaps `end` (right gutter), the ones between snap `center`. So a card at rest is centred, but the row never starts or ends centred.
+- Markup: `.swipeWrap > .swipe[data-swipe] > cards` plus `.dots[data-dots]` (atelier.js builds the dot buttons).
+- Nested (a swipe row inside a padded panel): bleed the panel to the screen edge on mobile, or the cards end up ~55% wide. The track's negative margin must equal its own parent's padding, not the page gutter.
+- A later desktop rule for the same track (`grid-auto-columns`) silently beats the mobile one: scope desktop-only columns with `min-width`.
+- 2 cards: stack instead. 6+ small items (logos, chips): wrap into a grid or marquee, not a swipe row.
+
+## Navigation
+
+- ≥ 1025: inline links, actions right. Over a hero image: transparent, light text; it turns solid after scrolling past the hero (add `.isScrolled` on scroll > 8px) if the reference shows a sticky header.
+- ≤ 1024: logo left, menu button right (`button[data-menu][aria-controls][aria-expanded]`, 44×44, icon swaps to ×). Panel: full screen, links large, primary action at the bottom. Escape and link click close it; body doesn't scroll behind it.
+
+## Split (text | figure)
+
+- 1920: two columns, the reference's ratio (often 5/7 or 1/1), top- or centre-aligned as shown.
+- ≤ 1440: figure `flex: 0 1 45%` shrinks first.
+- ≤ 1024: stack: eyebrow, heading, text, figure, button last. Figure centred, full width.
+- Heading left + text right (intro split): at ≤ 1024 the text drops under the heading, same left edge.
+
+## Hero over image
+
+Image `object-fit: cover`, a gradient scrim only where text sits (contrast 4.5:1 on the text area). Text block bottom-left as shown. At ≤ 1024, side cards go under the h1; at ≤ 480 the image can crop to a tighter focal point (`object-position`).
+
+## Logo row
+
+1920: one row, evenly spaced, grey (`filter: grayscale(1); opacity: .6` only for placeholder logos). ≤ 768: 3 × 2 grid or a slow marquee (pause on hover, stopped in reduced motion). Never a swipe row with dots.
+
+## Stats / numbers
+
+4 → 2 × 2 at ≤ 768, 3 → stacked rows with a divider at ≤ 480. Numbers keep `font-variant-numeric: tabular-nums`.
+
+## Product UI / dashboard panel
+
+Rebuild it as HTML/CSS at the reference's proportions (it's part of the look), simplified: real text where readable, skeleton lines where not. At ≤ 1024 scale it inside its frame (`aspect-ratio` + container units on the panel only) or show a cropped, scrollable version (`overflow-x: auto` inside a rounded frame). Never shrink its text below 11px.
+
+## Tabs, pills, filters
+
+≤ 768: a horizontal scroll row of pills (no dots, fade at the edge) or a `<select>` when there are 6+.
+
+## Testimonial / quote
+
+Image + quote side by side → stack at ≤ 1024, image first, max 28rem wide.
+
+## CTA band
+
+Full-bleed colour or gradient, heading + text left, actions right. ≤ 1024: stack, actions under the text, left-aligned; ≤ 480 actions full width.
+
+## Footer
+
+Brand + newsletter row, link columns, legal row. 4–5 columns → 2 at ≤ 768 (or accordions with `<details>` if there are 6+ long columns). Legal row stacks at ≤ 480.
+
+## Forms
+
+Inputs ≥ 2.75rem tall, labels visible (or `srOnly` with a placeholder only in inline newsletter fields). Inline input + button → stacked full width at ≤ 480.
+
+## Tables / comparison
+
+≤ 768: each row becomes a card, or the table scrolls inside its own frame with the first column sticky.

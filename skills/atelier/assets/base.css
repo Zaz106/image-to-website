@@ -1,0 +1,73 @@
+/* Atelier base: reset, page scaling, gutters, section rhythm, the swipe row.
+ * Copy into the project once (standalone builds) or port the rules to the
+ * project's own system (Tailwind, CSS modules). tokens.css defines the --vars. */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100svh; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
+img, svg, video, picture { display: block; max-width: 100%; height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--weight-display); line-height: 1.08; letter-spacing: var(--tracking-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 0.25rem; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Above the design width the whole page scales: every size is rem. (16px / 1920, 16px / 950) */
+@media (min-width: 1921px) { html { font-size: min(0.83334vw, 1.6842vh); } }
+
+/* Container and gutter. One gutter for the whole page; it steps, never fluid. */
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); }
+
+/* Type roles: every heading uses one of these, never a one-off size. */
+.display { font-size: var(--text-display); }
+.h2 { font-size: var(--text-h2); }
+.h3 { font-size: var(--text-h3); line-height: 1.2; }
+.eyebrow { font-size: var(--text-small); letter-spacing: 0.04em; color: var(--color-muted); }
+.lead { font-size: var(--text-lead); color: var(--color-muted); }
+.small { font-size: var(--text-small); }
+
+/* Buttons: two sizes only. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.25rem; border-radius: var(--radius-button); font-size: var(--text-small); font-weight: 500; line-height: 1; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.btn:active { transform: translateY(1px); }
+.btnPrimary { background: var(--color-accent); color: var(--color-on-accent); }
+.btnPrimary:hover { background: var(--color-accent-hover); }
+.btnSecondary { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.btnSecondary:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.btnSmall { min-height: 2.25rem; padding: 0 0.875rem; }
+@media (max-width: 1024px) { .btnSmall { min-height: 2.75rem; } } /* touch: 44px targets */
+
+/* Swipe row: N cards in a grid on desktop, a snap carousel with dots on phones.
+ *   <div class="swipeWrap"><div class="swipe" data-swipe> cards </div><div class="dots" data-dots></div></div>
+ * First card snaps to the left gutter, last to the right gutter, the rest centre. */
+.swipe { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap-cards); }
+.dots { display: none; }
+@media (max-width: 768px) {
+  .swipe {
+    grid-auto-columns: 85%;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1);
+    scrollbar-width: none; gap: 0.75rem;
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { scroll-snap-align: center; }
+  .swipe > :first-child { scroll-snap-align: start; }
+  .swipe > :last-child { scroll-snap-align: end; }
+  .dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.25rem; }
+  .dots button { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; }
+  .dots button::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: currentColor; opacity: 0.25; transition: opacity var(--dur-fast) var(--ease), width var(--dur-fast) var(--ease); }
+  .dots button[aria-current="true"]::before { opacity: 1; width: 1.25rem; }
+}
+
+/* Reveal on scroll: content is visible without JS; JS adds .reveal before first paint. */
+.reveal [data-reveal] { opacity: 0; transform: translateY(1rem); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+.reveal [data-reveal].isIn { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal [data-reveal] { opacity: 1; transform: none; }
+}
