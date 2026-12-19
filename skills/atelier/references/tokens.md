@@ -12,29 +12,20 @@ Tokens are the page's vocabulary. Fill `assets/tokens.css` (or the project's the
 
 ## Type
 
-Identify the families by shape, then pick the closest free font (Google Fonts) unless the project already has fonts:
+Families come from references/assets.md (identified, 1–2 families, self-hosted). Then sizes:
+measure cap height or line height at design width and snap to (px at the design width):
 
-| Looks like | Use |
-|---|---|
-| High-contrast, light editorial serif | Instrument Serif, Newsreader, Fraunces (opsz) |
-| Classic book serif | Source Serif 4, Libre Caslon |
-| Neutral grotesk | Inter, Geist |
-| Geometric sans | Manrope, Plus Jakarta Sans, Outfit |
-| Humanist sans | Figtree, DM Sans |
-| Mono labels | JetBrains Mono, Geist Mono |
+`12 · 14 · 16 · 18 · 20 · 24 · 28 · 32 · 40 · 48 · 56 · 64 · 72 · 80 · 96`
 
-Measure cap height or line height at design width, then snap to this scale (rem at 1920):
+Roles: `display` (hero h1, and every section h2 if they look the same size), `h2`, `h3`, `lead`, `body`, `small`. One size per role; if the reference shows 64 here and 60 there, that's one size. Display line-height 1.0–1.1, body 1.5–1.6. Weights: 3–4 in total.
 
-`0.75 · 0.875 · 1 · 1.125 · 1.25 · 1.375 · 1.5 · 2 · 2.5 · 3 · 3.5 · 4 · 4.5 · 5 · 6`
+## Space: 4px scale
 
-Roles: `display` (hero h1, and every section h2 if they look the same size), `h2`, `h3`, `lead`, `body`, `small`. One size per role; if the reference shows 64 here and 60 there, that's one size. Display line-height 1.0–1.1, body 1.5–1.6. Load fonts with `display=swap`, preload the display face.
-
-## Space
-
-Snap to `0.25 · 0.5 · 0.75 · 1 · 1.25 · 1.5 · 2 · 2.5 · 3 · 4 · 5 · 6 · 7 · 8 · 10 · 12` rem.
-- `--section-y`: the most common vertical gap between sections, halved (each section pads top and bottom).
-- `--gutter`: the left edge of the logo / first heading at 1920. Container = 1920 − 2 × gutter (cap 1550 unless the reference is wider).
-- `--gap-cards`: gap between cards in the biggest card row.
+`2 · 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 56 · 64 · 80 · 96 · 112 · 128 · 160` px. Nothing else (verify.mjs warns).
+Read real gaps with `scripts/measure.mjs` (references/principles.md), never by eye.
+- `--section-y`: the most common gap between sections, halved (each section pads top and bottom).
+- `--gutter`: the left edge of the logo / first heading at the design width.
+- `--gap-cards`: the gap between cards in the biggest card row (often 12–24px; measure it).
 
 ## Shape and depth
 

@@ -1,3 +1,4 @@
+/* Velora tokens. Design width 1440 (measured: gutter 128, card gap 12). Spacing on the 4px scale. */
 :root {
   --color-bg: #ffffff;
   --color-surface: #eae9e4;
@@ -13,24 +14,25 @@
   --color-inverse-text: #f6f2ec;
   --color-focus: #ea6712;
   --gradient-cta: radial-gradient(120% 140% at 85% 20%, #f7b56a 0%, #ef7a22 35%, #e3560c 70%, #c9450a 100%);
+  --gradient-orange: radial-gradient(90% 120% at 30% 20%, #ffc08a 0%, #f58a3c 45%, #e8641b 100%);
 
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --weight-display: 400;
-  --tracking-display: -0.015em;
-  --text-display: 4rem;
-  --text-h2: 3.5rem;
-  --text-h3: 1.375rem;
-  --text-lead: 1.125rem;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Geist", system-ui, sans-serif;
+  --weight-display: 300;
+  --tracking-display: -0.02em;
+  --text-display: 3.5rem;   /* 56 */
+  --text-h2: 3rem;          /* 48 */
+  --text-h3: 1.5rem;        /* 24 */
+  --text-lead: 1rem;
   --text-body: 1rem;
-  --text-small: 0.875rem;
-  --text-stat: 5rem;
+  --text-small: 0.875rem;   /* 14 */
+  --text-stat: 5rem;        /* 80 */
 
-  --container: 90rem;
-  --gutter: 5.5rem;
-  --section-y: 8rem;
-  --gap-cards: 1.5rem;
-  --stack: 1.5rem;
+  --container: 90rem;       /* 1440 */
+  --gutter: 8rem;           /* 128 */
+  --section-y: 7rem;        /* 112 */
+  --gap-cards: 0.75rem;     /* 12 */
+  --stack: 1.25rem;         /* 20 */
 
   --radius-card: 0.5rem;
   --radius-button: 0.25rem;
@@ -39,11 +41,10 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 160ms;
-  --dur-slow: 700ms;
+  --dur-slow: 600ms;
 }
-@media (max-width: 1440px) { :root { --gutter: 4rem; } }
-@media (max-width: 1280px) { :root { --gutter: 3rem; } }
-@media (max-width: 1024px) { :root { --gutter: 2rem; --text-display: 3.5rem; --text-h2: 3rem; --section-y: 5rem; --text-stat: 4rem; } }
-@media (max-width: 768px)  { :root { --text-display: 3rem; --text-h2: 2.5rem; --gap-cards: 1rem; } }
-@media (max-width: 480px)  { :root { --gutter: 1.25rem; --text-display: 2.5rem; --text-h2: 2.25rem; --text-h3: 1.25rem; --text-lead: 1rem; --section-y: 4rem; --text-stat: 3.5rem; } }
-@media (max-width: 360px)  { :root { --gutter: 1rem; --text-display: 2.25rem; --text-h2: 2rem; } }
+@media (max-width: 1280px) { :root { --gutter: 4rem; } }
+@media (max-width: 1024px) { :root { --gutter: 2rem; --text-display: 3rem; --text-h2: 2.5rem; --section-y: 5rem; --text-stat: 4rem; } }
+@media (max-width: 768px)  { :root { --text-display: 2.75rem; --text-h2: 2.25rem; } }
+@media (max-width: 480px)  { :root { --gutter: 1.25rem; --text-display: 2.5rem; --text-h2: 2rem; --text-h3: 1.25rem; --section-y: 4rem; --text-stat: 3.5rem; } }
+@media (max-width: 360px)  { :root { --gutter: 1rem; --text-display: 2.25rem; --text-h2: 1.75rem; } }

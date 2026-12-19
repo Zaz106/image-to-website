@@ -45,14 +45,17 @@ async function loadPlaywright() {
   }
 }
 
+// Headless Chromium hides scrollbars by default, which hides the classic "100vw + scrollbar"
+// sideways scroll that Windows users see. Keep real scrollbars so shots match a desktop browser.
+const OPTS = { ignoreDefaultArgs: ["--hide-scrollbars"] };
 export async function launch() {
   const { chromium } = await loadPlaywright();
-  if (process.env.CHROME_PATH) return chromium.launch({ executablePath: process.env.CHROME_PATH });
+  if (process.env.CHROME_PATH) return chromium.launch({ ...OPTS, executablePath: process.env.CHROME_PATH });
   try {
-    return await chromium.launch();
+    return await chromium.launch(OPTS);
   } catch (err) {
     const found = GUESSES.find((p) => existsSync(p));
-    if (found) return chromium.launch({ executablePath: found, args: ["--no-sandbox"] });
+    if (found) return chromium.launch({ ...OPTS, executablePath: found, args: ["--no-sandbox"] });
     throw err;
   }
 }
@@ -60,6 +63,29 @@ export async function launch() {
 export function toUrl(target) {
   if (/^(https?|file):/.test(target)) return target;
   return pathToFileURL(resolve(target)).href;
+}
+
+// Local files are served over http from their folder: file:// blocks fonts (CORS), modules and fetch.
+const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", mjs: "text/javascript", json: "application/json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", avif: "image/avif", gif: "image/gif", woff2: "font/woff2", woff: "font/woff", ico: "image/x-icon", mp4: "video/mp4" };
+export async function serve(target) {
+  if (/^https?:/.test(target)) return { url: target, close: () => {} };
+  const { createServer } = await import("node:http");
+  const { dirname: dn, join: jn, normalize } = await import("node:path");
+  const file = resolve(target.replace(/^file:\/\//, ""));
+  const root = dn(file);
+  const server = createServer((req, res) => {
+    const path = normalize(decodeURIComponent(req.url.split("?")[0])).replace(/^(\.\.[\/\\])+/, "");
+    let f = jn(root, path);
+    if (f.endsWith("/") || f === root) f = jn(f, "index.html");
+    try {
+      const body = readFileSync(f);
+      res.writeHead(200, { "Content-Type": TYPES[extname(f).slice(1).toLowerCase()] || "application/octet-stream" });
+      res.end(body);
+    } catch { res.writeHead(404); res.end("not found"); }
+  });
+  await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+  const name = file.slice(root.length + 1);
+  return { url: `http://127.0.0.1:${server.address().port}/${name}`, close: () => server.close() };
 }
 
 export function dataUrl(file) {

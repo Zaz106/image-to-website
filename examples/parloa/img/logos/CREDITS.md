@@ -1,0 +1,3 @@
+- zalando.svg: Wikimedia Commons File:Zalando logo.svg
+- booking.svg: Wikimedia Commons File:Booking.com logo.svg
+- sap.svg: Wikimedia Commons File:SAP 2011 logo.svg

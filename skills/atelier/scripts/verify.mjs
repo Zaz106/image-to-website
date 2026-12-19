@@ -15,7 +15,7 @@
  */
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { parseArgs, launch, toUrl, parseSizes, SIZE_SETS, workbench, bufToDataUrl, dataUrl, fromDataUrl } from "./lib.mjs";
+import { parseArgs, launch, serve, parseSizes, SIZE_SETS, workbench, bufToDataUrl, dataUrl, fromDataUrl } from "./lib.mjs";
 
 const args = parseArgs();
 if (!args.page) {
@@ -26,14 +26,18 @@ const out = args.out || ".atelier/verify";
 mkdirSync(out, { recursive: true });
 const sizes = parseSizes(args.sizes || SIZE_SETS[args.set || "core"] || SIZE_SETS.core);
 const sectionSel = args.sections || "body > header, main > section, main > *, body > section, body > footer, main ~ footer";
-const url = toUrl(args.page);
+const server = await serve(args.page);
+const url = server.url;
+const designW = parseInt(args["design-width"] || "1920", 10);
 
 const browser = await launch();
 const results = [];
 const shots = [];
 
 for (const [w, h] of sizes) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+  // Phones and tablets: touch + mobile viewport (overlay scrollbars, no hover), like the real devices.
+  const touch = w <= 1024;
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, reducedMotion: "reduce", isMobile: touch, hasTouch: touch });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(`js: ${e.message.split("\n")[0]}`));
@@ -41,6 +45,7 @@ for (const [w, h] of sizes) {
   page.on("requestfailed", (r) => errors.push(`failed: ${r.url().split("/").slice(-2).join("/")}`));
   page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()}: ${r.url().split("/").slice(-2).join("/")}`));
   await page.goto(url, { waitUntil: "networkidle" }).catch((e) => errors.push(`load: ${e.message}`));
+  await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
   // Lazy images in swipe rows never load in a still shot: load them all so missing files still fail.
   await page.evaluate(() => document.querySelectorAll("img[loading=lazy]").forEach((i) => (i.loading = "eager")));
   await page.waitForLoadState("networkidle").catch(() => {});
@@ -51,7 +56,7 @@ for (const [w, h] of sizes) {
   });
   await page.waitForTimeout(150);
 
-  const r = await page.evaluate(({ w, h }) => {
+  const r = await page.evaluate(({ w, h, designW }) => {
     const fails = [], warns = [];
     const label = (el) => {
       const c = typeof el.className === "string" ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 2).join(".") : "";
@@ -70,11 +75,26 @@ for (const [w, h] of sizes) {
     };
     const all = [...document.body.querySelectorAll("*")].filter((e) => !e.closest("svg") || e.tagName === "svg");
 
-    // 1. Horizontal overflow.
+    // 1. Horizontal overflow. Never acceptable: not on the page, not inside a section, not hidden by
+    //    overflow-x: clip on body (that hides the bug, not the cause). Only a deliberate scroller may be wider.
     const docW = document.documentElement.clientWidth;
-    if (document.documentElement.scrollWidth > docW + 1) {
-      const culprits = all.filter((e) => vis(e) && !scroller(e) && e.getBoundingClientRect().right > docW + 1).slice(-4).map(label);
-      fails.push(`page scrolls sideways (${document.documentElement.scrollWidth}px > ${docW}px): ${culprits.join(", ")}`);
+    const pageScrolls = document.documentElement.scrollWidth > docW + 1;
+    const sticking = all.filter((e) => {
+      if (!vis(e) || scroller(e)) return false;
+      const b = e.getBoundingClientRect();
+      if (b.right <= docW + 1 && b.left >= -1) return false;
+      return !e.parentElement || e.parentElement.getBoundingClientRect().right <= docW + 1 || e.parentElement === document.body;
+    });
+    if (pageScrolls || sticking.length) {
+      const culprits = (sticking.length ? sticking : all.filter((e) => vis(e) && e.getBoundingClientRect().right > docW + 1)).slice(0, 4).map((e) => `${label(e)} (${Math.round(e.getBoundingClientRect().left)}..${Math.round(e.getBoundingClientRect().right)})`);
+      fails.push(`content wider than the screen (${docW}px)${pageScrolls ? ", page scrolls sideways" : ""}: ${culprits.join(", ")}. Check 100vw widths (they include the scrollbar), fixed widths, negative margins`);
+    }
+    // Stray scrollbars: an element that scrolls sideways but isn't a swipe row or marked [data-scroll].
+    for (const e of all) {
+      const cs = getComputedStyle(e);
+      if (!vis(e) || !["auto", "scroll"].includes(cs.overflowX) || e.scrollWidth <= e.clientWidth + 1) continue;
+      if (e.matches("[data-swipe], [data-scroll], pre, code, textarea, table, [role=tablist]")) continue;
+      fails.push(`stray horizontal scroller (scrollbar on screen): ${label(e)}. Make it a swipe row ([data-swipe]) or stop the overflow`);
     }
     // 2. Text size and overflowing text.
     const tiny = new Set();
@@ -147,12 +167,42 @@ for (const [w, h] of sizes) {
         }
       }
     }
+    // 6b. Rows that overflow on desktop must be usable with a mouse: drag, arrows or dots.
+    if (w > 1024) for (const e of document.querySelectorAll("[data-swipe]")) {
+      if (!vis(e) || e.scrollWidth <= e.clientWidth + 1) continue;
+      const wrap = e.closest(".swipeWrap") || e.parentElement;
+      const controls = wrap.querySelector("[data-prev], [data-next]");
+      if (!controls && !e.hasAttribute("data-drag")) fails.push(`row overflows at ${w}px but has no drag or arrows: ${label(e)} (add data-drag and prev/next buttons)`);
+    }
+    // 6c. Placeholders and drawn stand-ins.
+    const ph = [...document.querySelectorAll("[data-placeholder], img[src$='.svg']:not([src*='logo']):not([data-icon])")].filter(vis).filter((e) => e.matches("[data-placeholder]") || e.getBoundingClientRect().width > 200);
+    if (ph.length) fails.push(`${ph.length} placeholder/drawn images left (${ph.slice(0, 3).map((e) => e.getAttribute("src") || label(e)).join(", ")}): use real assets (references/assets.md)`);
+    // 6d. Spacing on the 4px grid (margins, paddings, gaps of visible blocks, in CSS px at this size).
+    // Only where 1rem = 16px (at or below the design width), so scaled pages above it don't false-alarm.
+    if (w <= designW && w >= 1280 && getComputedStyle(document.documentElement).fontSize === "16px") {
+      const off = new Map();
+      for (const e of all) {
+        if (!vis(e) || e.closest("svg")) continue;
+        const cs = getComputedStyle(e);
+        for (const prop of ["marginTop", "marginBottom", "paddingTop", "paddingBottom", "paddingLeft", "rowGap", "columnGap"]) {
+          const v = parseFloat(cs[prop]);
+          if (prop.startsWith("margin") && v > 64) continue; // large margins are usually auto
+          if (cs.display.includes("grid") && prop.endsWith("Gap") && cs.gridTemplateColumns.includes("px") && v > 64) continue;
+          if (v > 0 && v < 400 && Math.abs(v / 4 - Math.round(v / 4)) > 0.02 && v !== 1 && v !== 2) off.set(`${label(e)} ${prop} ${+v.toFixed(1)}px`, 1);
+        }
+      }
+      if (off.size) warns.push(`${off.size} spacing values off the 4px scale (2, 4, 8, 12, 16, 20, 24...): ${[...off.keys()].slice(0, 4).join(", ")}`);
+    }
+    // 6e. Fonts: two families at most, and the declared ones actually loaded.
+    const fams = new Set(all.filter(vis).map((e) => getComputedStyle(e).fontFamily.split(",")[0].replace(/["']/g, "").trim()));
+    if (fams.size > 2) warns.push(`${fams.size} font families in use (${[...fams].join(", ")}): keep to 1-2`);
+    for (const f of fams) if (document.fonts && !document.fonts.check(`16px "${f}"`) ) fails.push(`font "${f}" is declared but not loaded (falling back)`);
     // 7. Gutters: content left edges should line up with the header's first item.
     const logo = document.querySelector("header a, header img, header svg");
     if (logo && vis(logo)) {
       const L = Math.round(logo.getBoundingClientRect().left);
       const off = [...document.querySelectorAll("main h2")].filter(vis).map((e) => ({ e, x: Math.round(e.getBoundingClientRect().left) }))
-        .filter(({ e, x }) => Math.abs(x - L) > 2 && getComputedStyle(e).textAlign !== "center" && Math.abs(x + e.getBoundingClientRect().width / 2 - w / 2) > 4 && x < w / 2);
+        .filter(({ e, x }) => Math.abs(x - L) > 2 && getComputedStyle(e).textAlign !== "center" && Math.abs(x + e.getBoundingClientRect().width / 2 - w / 2) > 4 && x < w * 0.4); // headings set in the right half on purpose are fine
       if (off.length) warns.push(`h2 not on the gutter (${L}px): ${off.slice(0, 3).map(({ e, x }) => `${label(e)} @${x}`).join(", ")}`);
     }
     // 8. Consistency: heading sizes per level.
@@ -168,7 +218,7 @@ for (const [w, h] of sizes) {
     if (unnamed.length) fails.push(`buttons/links without a name: ${unnamed.slice(0, 3).map(label).join(", ")}`);
     const menuBtn = [...document.querySelectorAll("header button[aria-expanded]")].find(vis);
     return { fails: [...new Set(fails)], warns: [...new Set(warns)], height: document.documentElement.scrollHeight, hasMenu: !!menuBtn };
-  }, { w, h });
+  }, { w, h, designW });
 
   const buf = await page.screenshot({ fullPage: true });
   writeFileSync(join(out, `${w}x${h}.png`), buf);
@@ -311,6 +361,7 @@ if (args.ref && existsSync(args.ref)) {
   ];
 }
 await browser.close();
+server.close();
 
 const failN = results.reduce((n, r) => n + r.fails.length, 0);
 const warnN = results.reduce((n, r) => n + r.warns.length, 0);

@@ -1,20 +1,21 @@
 # Filling the gaps
 
-The reference shows one state at one width. Fill the rest so the page reads as if the same designer made all of it. Don't ask the user about any of this; list it in the report.
+The skill recreates what it is given; it does not design. "Gaps" are only what a still image cannot show (other states, other widths) and what it shows too small to read. Fill those so the page reads as if the same designer made all of it. Never add sections, decorations or brand elements the reference doesn't have. Don't ask the user; list everything in the report.
 
 | Missing | Fill with |
 |---|---|
-| Unreadable text (low-res, tiny) | Copy that fits the page's subject and section role, same length and line count. Real-sounding, specific, no lorem ipsum, no "Lorem/Feature 1". Keep readable words exactly. |
-| Photos | A placeholder of the same ratio: `<img>` pointing at a local SVG/gradient in the photo's dominant tones, or the project's existing images; mark `data-placeholder` and list them. Never crop the reference. |
-| Logos (customers, partners) | Neutral wordmarks in a system font at the same size and grey, or the project's assets. Don't fetch real brand logos unless the user asks. |
-| Product UI / screenshots | Rebuilt in HTML/CSS (patterns.md), skeleton lines where unreadable. |
-| Icons | Lucide icons matching the shape and weight. |
-| Hover/focus/active | components.md states, in the page's accent. |
-| Mobile layout | The plan's pattern for each section (patterns.md). |
+| Unreadable text (low-res, tiny) | Copy that fits the page's subject and that section's role, at the same length and line count. Specific and plausible, never lorem ipsum. Keep every readable word exactly. |
+| Photos | Real photos found online (references/assets.md). Never drawn or generated stand-ins. |
+| The page's own logo | The user's file or the site's. Otherwise the brand name as text. |
+| Other logos | Found online (assets.md); unidentifiable ones as text. Never boxes or invented marks. |
+| Product UI / screenshots | Rebuilt in HTML/CSS (patterns.md), skeleton lines only where the text is unreadable. |
+| Icons | Lucide (or the project's set) matching shape and weight. |
+| Hover / focus / active / disabled | components.md states, in the page's accent. |
+| Mobile and tablet layout | The plan's pattern per section (patterns.md, breakpoints.md). |
 | Mobile menu | Full-screen panel, same links as desktop, primary action last. |
-| Empty/success/error | Forms get inline messages in the body font, muted for help, a readable red for errors. |
-| Below-the-fold sections that are cut off | End the page with a footer in the same style rather than inventing more sections. |
-| Dark mode | Only if the project has it; then map every token. |
-| Meta | `<title>`, description, `lang`, favicon link, Open Graph title/description. |
+| Rows that overflow | Swipe, drag, arrows and dots (patterns.md): usable on touch and with a mouse. |
+| Form states | Inline success and error text, `aria-live="polite"`. |
+| Page cut off at the bottom | End with a footer in the same style; don't invent sections. |
+| Meta | `<title>`, description, `lang`, favicon, Open Graph title and description. |
 
-When the image and good practice disagree (3 tiny links as tap targets, grey text at 3:1), keep the look and fix the practice: bigger hit area, slightly darker grey. Note it.
+When the reference and good practice disagree (tiny tap targets, 3:1 grey text, a solid band behind text on a photo), keep the look and fix the practice: bigger hit area, slightly darker grey, a fading scrim. Note it.
