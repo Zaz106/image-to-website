@@ -13,7 +13,7 @@
  *   menu-WxH.png   the mobile menu opened, at the smallest size with a menu button
  * Exit 1 when any FAIL. Warnings don't fail the run but should be fixed or explained.
  */
-import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs, launch, serve, parseSizes, SIZE_SETS, workbench, bufToDataUrl, dataUrl, fromDataUrl } from "./lib.mjs";
 
@@ -60,7 +60,8 @@ for (const [w, h] of sizes) {
     const fails = [], warns = [];
     const label = (el) => {
       const c = typeof el.className === "string" ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 2).join(".") : "";
-      return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (c ? "." + c : "");
+      const t = (el.getAttribute("aria-label") || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 18);
+      return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (c ? "." + c : "") + (t && !c && !el.id ? ` "${t}"` : "");
     };
     const vis = (el) => {
       const s = getComputedStyle(el), b = el.getBoundingClientRect();
@@ -195,7 +196,9 @@ for (const [w, h] of sizes) {
     }
     // 6e. Fonts: two families at most, and the declared ones actually loaded.
     const fams = new Set(all.filter(vis).map((e) => getComputedStyle(e).fontFamily.split(",")[0].replace(/["']/g, "").trim()));
-    if (fams.size > 2) warns.push(`${fams.size} font families in use (${[...fams].join(", ")}): keep to 1-2`);
+    // A text wordmark may have its own face: it doesn't count towards the page's 1-2 families.
+    const textFams = new Set(all.filter((e) => vis(e) && !e.closest(".logo, [data-logo]")).map((e) => getComputedStyle(e).fontFamily.split(",")[0].replace(/["']/g, "").trim()));
+    if (textFams.size > 2) warns.push(`${textFams.size} font families in use (${[...textFams].join(", ")}): keep to 1-2 (a .logo wordmark may add one)`);
     for (const f of fams) if (document.fonts && !document.fonts.check(`16px "${f}"`) ) fails.push(`font "${f}" is declared but not loaded (falling back)`);
     // 7. Gutters: content left edges should line up with the header's first item.
     const logo = document.querySelector("header a, header img, header svg");
@@ -365,12 +368,16 @@ server.close();
 
 const failN = results.reduce((n, r) => n + r.fails.length, 0);
 const warnN = results.reduce((n, r) => n + r.warns.length, 0);
+// Copy the agent had to write (hidden tab panels, accordion answers): marked data-copy="draft".
+const draftN = /^https?:/.test(args.page) ? 0 : (readFileSync(args.page, "utf8").match(/data-copy="draft"/g) || []).length;
+const draftLines = draftN ? [`Draft copy: ${draftN} element(s) marked data-copy="draft" (states the reference doesn't show). List them in the report for the user to replace.`, ""] : [];
 const report = [
   `# verify ${args.page}`,
   `${failN ? "FAIL" : "PASS"}: ${failN} fail, ${warnN} warn across ${results.length} sizes. Look at contact.png${args.ref ? " and compare.png" : ""}.`,
   "",
   ...results.flatMap((r) => (r.fails.length || r.warns.length) ? [`## ${r.w}x${r.h} (${r.height}px tall)`, ...r.fails.map((f) => `- FAIL ${f}`), ...r.warns.map((x) => `- warn ${x}`), ""] : [`## ${r.w}x${r.h} ok`]),
   "",
+  ...draftLines,
   ...compareLines,
 ];
 writeFileSync(join(out, "report.md"), report.join("\n"));

@@ -29,9 +29,13 @@ agent:  reads your project → measures the image → finds the real assets → 
 
 Needs Node 18+ and Playwright (`npm i -D playwright && npx playwright install chromium`). Optional: `PEXELS_API_KEY` or `UNSPLASH_ACCESS_KEY` for the best photo search (both free).
 
-## Example
+## Examples
 
-`examples/parloa/` is the test build from a 236px-wide screenshot of a SaaS landing page (brand renamed "Velora"). Real photos from Pexels, real logos from Wikimedia Commons, Newsreader + Geist self-hosted. `verify.mjs --set core` passes at all 8 sizes: see `.atelier/verify/contact.png` and `report.md`, and `img/CREDITS.md` for every asset's source.
+Both built from one image each, with no other input.
+
+`examples/institute-of-health/` is the from-scratch test from a 736px-wide screenshot of a health-education landing page (brand renamed "Institute of Vitality"). 16 Pexels photos, Host Grotesk for a paid Lay Grotesk, type sizes fitted from line widths, a focus carousel, tabs with a thumbnail strip, a bleed-right testimonial row with a progress line, and a no-JS accordion. `verify.mjs --set core` passes at all 8 sizes with 0 warnings.
+
+`examples/parloa/` is the first test build from a 236px-wide screenshot of a SaaS landing page (brand renamed "Velora"). Real photos from Pexels, real logos from Wikimedia Commons, Newsreader + Geist self-hosted. `verify.mjs --set core` passes at all 8 sizes: see `.atelier/verify/contact.png` and `report.md`, and `img/CREDITS.md` for every asset's source.
 
 ```
 cd examples/parloa
@@ -44,8 +48,8 @@ node ../../skills/atelier/scripts/verify.mjs --page index.html --design-width 14
 |---|---|
 | `skills/atelier/SKILL.md` | Workflow and rules (always loaded, ~1.5k tokens). |
 | `skills/atelier/references/` | Loaded per step: context, intake, assets, tokens, breakpoints, patterns, principles, components, motion, gaps, verify. |
-| `skills/atelier/scripts/` | `ref.mjs` read the reference · `measure.mjs` spacing · `assets.mjs` photos, logos, fonts, WebP · `verify.mjs` the check loop · `lib.mjs`. Only dependency: Playwright. |
-| `skills/atelier/assets/`, `templates/` | `base.css`, `tokens.css`, `atelier.js` (swipe dots, drag, arrows, menu, reveal), a page skeleton. |
-| `examples/parloa/` | The test build (its `base.css` and `atelier.js` are copies of the skill's). |
+| `skills/atelier/scripts/` | `ref.mjs` read the reference · `measure.mjs` spacing and type sizes (`--fit`) · `assets.mjs` photos, logos, icons, fonts, WebP · `verify.mjs` the check loop · `lib.mjs`. Only dependency: Playwright. |
+| `skills/atelier/assets/`, `templates/` | `base.css`, `tokens.css`, `atelier.js` (swipe dots, drag, arrows, progress, focus carousel, tabs, menu, reveal), a page skeleton. |
+| `examples/` | The test builds (their `base.css` and `atelier.js` are copies of the skill's). |
 | `docs/architecture.md` | The pipeline, the loop and the decisions, as Mermaid diagrams. |
 | `.claude-plugin/` | Plugin and marketplace manifests. |

@@ -18,6 +18,9 @@
  *       Wordmark from Wikimedia Commons, else the brand's own site header, else Simple Icons.
  *       Prints NONE when nothing is found: then set the name as text, never invent a mark.
  *
+ *   node assets.mjs icon "<brand>" --to img/social/brand.svg
+ *       Monochrome glyph for social links and small icon rows (Simple Icons, CC0 + trademarks).
+ *
  *   node assets.mjs font "<Family>" --weights 400,500 [--to fonts/]
  *       Self-hosts a Google Fonts family: downloads the latin woff2 files and writes fonts/fonts.css
  *       (@font-face, font-display: swap). Prints the <link rel=preload> line for the display face.
@@ -174,7 +177,7 @@ if (cmd === "image") {
   mkdirSync(out, { recursive: true });
   const items = [];
   for (const ref of args._.slice(1)) {
-    try { const r = resolveRef(ref); const b = await buf(r.thumb); items.push({ src: ref, w: 0, h: 0, ref, full: r.url, credit: r.credit, data: bufToDataUrl(b, mimeOf(b)) }); } catch (e) { console.error(`${ref}: ${e.message}`); }
+    try { const r = resolveRef(ref); const b = /^https?:/.test(r.thumb) ? await buf(r.thumb) : readFileSync(r.thumb); items.push({ src: ref, w: 0, h: 0, ref, full: r.url, credit: r.credit, data: bufToDataUrl(b, mimeOf(b)) }); } catch (e) { console.error(`${ref}: ${e.message}`); }
   }
   if (!items.length) { console.log("NONE: none of those loaded."); process.exit(1); }
   writeFileSync(join(out, "candidates.png"), fromDataUrl(await withBench((p) => sheet(p, items))));
@@ -216,6 +219,19 @@ if (cmd === "image") {
   else { const e = await withBench((p) => encodeWebp(p, bufToDataUrl(r.data, mimeOf(r.data)), 600, 0.9, null, null)); writeFileSync(to, fromDataUrl(e.full)); }
   credit(to, r.from);
   console.log(`${to} from ${r.from}`);
+} else if (cmd === "icon") {
+  // Monochrome glyph (social links, app badges): Simple Icons only, never a full-colour logo.
+  // Simple Icons dropped some brands (LinkedIn in v10): fall back to the last version that had them.
+  if (!a1 || !args.to) { console.error('Usage: assets.mjs icon "<brand>" --to img/social/x.svg'); process.exit(2); }
+  const slug = a1.toLowerCase().replace(/\+/g, "plus").replace(/\./g, "dot").replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
+  let r = null;
+  for (const v of ["latest", "9"]) { try { const d = await buf(`https://cdn.jsdelivr.net/npm/simple-icons@${v}/icons/${slug}.svg`); if (/<svg/i.test(d.toString())) { r = { data: d, from: `Simple Icons@${v} ${slug} (CC0; brand trademarks apply)` }; break; } } catch {} }
+  if (!r) { console.log(`NONE: no icon for "${a1}". Use the name as a text link.`); process.exit(1); }
+  mkdirSync(dirname(args.to), { recursive: true });
+  // fill="currentColor" so the glyph takes the link colour when inlined, or use it as a CSS mask.
+  writeFileSync(args.to, r.data.toString().replace("<svg ", '<svg fill="currentColor" '));
+  credit(args.to, r.from);
+  console.log(`${args.to} from ${r.from}`);
 } else if (cmd === "font") {
   if (!a1) { console.error('Usage: assets.mjs font "<Family>" --weights 400,500 [--italic] [--to fonts/]'); process.exit(2); }
   const dir = args.to || "fonts";

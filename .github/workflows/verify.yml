@@ -1,4 +1,4 @@
-name: Verify example
+name: Verify examples
 on:
   push:
     branches: [main]
@@ -12,7 +12,8 @@ jobs:
         with:
           node-version: 22
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
-      - run: node skills/atelier/scripts/verify.mjs --page examples/parloa/index.html --design-width 1440 --set core --out /tmp/verify
+      - run: node skills/atelier/scripts/verify.mjs --page examples/parloa/index.html --design-width 1440 --set core --out /tmp/verify/parloa
+      - run: node skills/atelier/scripts/verify.mjs --page examples/institute-of-health/index.html --design-width 1440 --set core --out /tmp/verify/institute-of-health
       - if: always()
         uses: actions/upload-artifact@v4
         with:

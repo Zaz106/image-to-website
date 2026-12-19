@@ -1,0 +1,4 @@
+- instagram.svg: Simple Icons@latest instagram (CC0; brand trademarks apply)
+- linkedin.svg: Simple Icons@latest linkedin (CC0; brand trademarks apply)
+- youtube.svg: Simple Icons@latest youtube (CC0; brand trademarks apply)
+- facebook.svg: Simple Icons@latest facebook (CC0; brand trademarks apply)

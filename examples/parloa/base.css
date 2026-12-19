@@ -12,7 +12,9 @@ img, svg, video, picture { display: block; max-width: 100%; height: auto; }
 input, button, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--weight-display); line-height: 1.08; letter-spacing: var(--tracking-display); text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--weight-display); line-height: 1.08; letter-spacing: var(--tracking-display); text-wrap: pretty; }
+/* Desktop keeps the reference's line breaks (set max-width to its longest line); smaller screens balance. */
+@media (max-width: 1024px) { h1, h2, h3, h4 { text-wrap: balance; } }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 0.25rem; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,55 @@
+/* Institute of Health tokens. Design width 1440 (measured: gutter 32, card gap 60, h2 44).
+ * Spacing on the 4px scale. */
+:root {
+  --color-bg: #ececec;
+  --color-surface: #f4f4f4;
+  --color-card: #ffffff;
+  --color-text: #242424;
+  --color-muted: #6b6b6b;
+  --color-line: #d4d4d4;
+  --color-accent: #242424;       /* the dark box buttons */
+  --color-accent-hover: #3a3a3a;
+  --color-on-accent: #ffffff;
+  --color-inverse-bg: #242424;
+  --color-inverse-text: #ffffff;
+  --color-inverse-muted: #a3a3a3;
+  --color-wordmark: #4a4a4a;
+  --color-glass: rgb(255 255 255 / 0.16);
+  --color-focus: #873b36;
+
+  --font-display: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-logo: "Libre Caslon Display", Georgia, serif;   /* the IOH text wordmark only */
+  --weight-display: 500;
+  --tracking-display: -0.025em;
+  --text-display: 3.5rem;   /* 56 */
+  --text-cta: 4.75rem;      /* 76 */
+  --text-quote: 2.75rem;    /* 44 */
+  --text-h2: 3.125rem;      /* 50 (fitted from line widths) */
+  --text-h3: 2rem;          /* 32 */
+  --text-stat: 2.25rem;     /* 36 */
+  --text-lead: 1.5rem;      /* 24 */
+  --text-body: 1rem;        /* 16 */
+  --text-ui: 0.875rem;      /* 14 */
+  --text-small: 0.75rem;    /* 12 */
+
+  --container: 100%;
+  --gutter: 2rem;           /* 32 */
+  --section-y: 7rem;        /* 112 */
+  --gap-cards: 2rem;        /* testimonial cards */
+  --stack: 1.5rem;
+
+  --radius-card: 0.5rem;
+  --radius-button: 0.25rem;
+  --shadow-card: none;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-slow: 700ms;
+}
+@media (max-width: 1280px) { :root { --text-display: 3.25rem; --text-h2: 2.75rem; --text-cta: 4rem; --text-quote: 2.5rem; --section-y: 6rem; } }
+@media (max-width: 1024px) { :root { --text-display: 3rem; --text-h2: 2.5rem; --text-h3: 1.75rem; --text-lead: 1.25rem; --section-y: 5rem; } }
+@media (max-width: 768px)  { :root { --text-display: 2.75rem; --text-cta: 3.25rem; --text-h2: 2.25rem; --text-quote: 2rem; --section-y: 4.5rem; --gap-cards: 0.75rem; } }
+@media (max-width: 480px)  { :root { --gutter: 1.25rem; --text-display: 2.5rem; --text-cta: 2.75rem; --text-h2: 2rem; --text-quote: 1.75rem; --text-h3: 1.5rem; --text-lead: 1.125rem; --section-y: 4rem; } }
+@media (max-width: 360px)  { :root { --gutter: 1rem; --text-display: 2.25rem; --text-cta: 2.25rem; } }

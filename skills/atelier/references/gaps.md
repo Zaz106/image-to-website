@@ -5,6 +5,7 @@ The skill recreates what it is given; it does not design. "Gaps" are only what a
 | Missing | Fill with |
 |---|---|
 | Unreadable text (low-res, tiny) | Copy that fits the page's subject and that section's role, at the same length and line count. Specific and plausible, never lorem ipsum. Keep every readable word exactly. |
+| Hidden states (other tabs, accordion answers, carousel cards off screen) | Copy that fits, marked `data-copy="draft"` on the element. verify.mjs counts them; list them in the report for the user to replace. Facts you can't know (accreditation, prices) say what goes there instead of inventing it. |
 | Photos | Real photos found online (references/assets.md). Never drawn or generated stand-ins. |
 | The page's own logo | The user's file or the site's. Otherwise the brand name as text. |
 | Other logos | Found online (assets.md); unidentifiable ones as text. Never boxes or invented marks. |
