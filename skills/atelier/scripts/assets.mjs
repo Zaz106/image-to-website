@@ -32,7 +32,7 @@ import { dirname, join, basename } from "node:path";
 import { createHash } from "node:crypto";
 import { parseArgs, launch, workbench, bufToDataUrl, fromDataUrl } from "./lib.mjs";
 
-const UA = "AtelierSkill/0.2 (+https://github.com/Zaz106/atelier)";
+const UA = "AtelierSkill/1.0";
 const args = parseArgs();
 const [cmd, a1] = args._;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

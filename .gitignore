@@ -9,3 +9,5 @@ site-kit/figma/diff/
 !**/.atelier/verify/contact.png
 # Reference images are the user's input; don't publish them.
 **/.atelier/ref/
+# Packaged zip (tools/package.mjs)
+dist/
