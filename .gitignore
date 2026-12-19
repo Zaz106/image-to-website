@@ -3,3 +3,9 @@ node_modules/
 site-kit/tools/node_modules/
 site-kit/figma/shots/
 site-kit/figma/diff/
+# Verify output: keep the report and contact sheet, not every full-size shot.
+**/.atelier/verify/*
+!**/.atelier/verify/report.md
+!**/.atelier/verify/contact.png
+# Reference images are the user's input; don't publish them.
+**/.atelier/ref/

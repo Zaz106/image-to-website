@@ -1,46 +1,55 @@
 # Atelier
 
-A curated, consistent design system for building whole websites with agents: tokens, a house style, components, sections and page templates, with a visual library to browse them and a CLI and MCP server so any agent can search and use them. Built on [site-kit](site-kit/README.md), which handles the scale, Figma handoff and screen-size checks.
-
-**Phase 1 (now):** Soft style, 17 components, CLI, MCP server, viewer, agent skill. **Next:** sections and page templates, then importing from Dionysius, KonNx and the other sites. See the plan for the full roadmap.
-
-## See it
+A Claude skill that recreates a web page from **one input** (a screenshot, a design image or a Figma link) as responsive, production-ready code that fits your project, and then proves it with Playwright at every screen size.
 
 ```
-node cli/atelier.mjs serve          # http://localhost:4321/viewer/
+you:    [drop landing-page.png] build this
+agent:  reads your project → measures the image → plans sections → builds → verify loop → report
 ```
 
-Browse by group, search (press `/`), open an item to see every state in light and dark at phone, tablet and desktop widths, and copy its code, its `add` command or a ready prompt for an agent. Needs Node 18+, nothing to install.
+## What it does
 
-## Use it in a site
+1. **Reads your project** first (framework, Tailwind or CSS, tokens, components, fonts) and builds inside it. No project: clean static HTML/CSS/JS.
+2. **Measures the reference** with `ref.mjs`: palette, accent, section bands, scale to the design width, readable crops.
+3. **Plans** each section with its layout at desktop and its mobile pattern.
+4. **Builds** with one token set, fixed breakpoints (`1600 / 1440 / 1280 / 1024 / 768 / 480 / 360`) and modern patterns: 3+ cards become a swipe row on phones (snap, peek, edge cards on the gutters, dots 0.5rem apart), nav becomes a menu, splits stack in reading order.
+5. **Fills the gaps** the image can't show: hover and focus states, mobile layouts, menu, form states, copy for unreadable text, placeholders for photos.
+6. **Verifies in a loop** with `verify.mjs`: screenshots at 3–16 sizes, checks for overflow, tap targets, text size, card rows, gutters, heading consistency, reduced motion and the mobile menu, a contact sheet of every size and a section-by-section compare with the reference.
+
+## Install
+
+**Claude Code (plugin):**
+```
+/plugin marketplace add Zaz106/atelier
+/plugin install atelier@atelier
+```
+
+**Claude Code (manual) or claude.ai:** copy `skills/atelier/` into `~/.claude/skills/` (or `.claude/skills/` in a project), or zip that folder and upload it under Settings > Capabilities > Skills.
+
+**Other agents:** point them at `skills/atelier/SKILL.md`.
+
+The scripts need Node 18+ and Playwright (`npm i -D playwright && npx playwright install chromium`).
+
+## Example
+
+`examples/parloa/` is the test build from a 236px-wide screenshot of a SaaS landing page (brand swapped to "Velora", photos replaced by tone-matched placeholders). `verify.mjs --set core` passes at all 8 sizes; see `.atelier/verify/contact.png` and `report.md`.
 
 ```
-node cli/atelier.mjs search "account menu"
-node cli/atelier.mjs add popover sidebar --to ../my-site --mode light
+cd examples/parloa
+node ../../skills/atelier/scripts/verify.mjs --page index.html --set core
 ```
 
-`add` copies each item and its dependencies into `components/ui/<name>/`, replaces every `var(--a-…)` token with its literal value (site-kit sites use literal CSS), and writes a portability header listing those values.
+## How it's built
 
-## Use it from an agent
-
-- **Any agent:** point it at this repo; it starts at `AGENTS.md`.
-- **MCP (Claude Code, Cursor, …):** `claude mcp add atelier -- node /path/to/atelier/mcp/server.mjs`. Tools: `search_items`, `get_item`, `list_items`, `get_tokens`, `get_rules`, `search_icons`.
-- **Claude skill:** `skill/atelier/SKILL.md` tells Claude when and how to use the library.
+See [docs/architecture.md](docs/architecture.md) for the pipeline, the verify loop and the design decisions. `site-kit/` is the original build kit whose breakpoint and scale rules the skill is built on.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `tokens/soft.json` | Design tokens for the Soft style, light and dark. |
-| `styles/soft/STYLE.md` | The look in words, and the slop list. |
-| `components/<group>/<name>/` | `.html` (every variant and state), `.css`, `.js`, `item.json`. |
-| `sections/`, `templates/` | Page blocks and page recipes (phase 2). |
-| `rules/COMPONENT-RULES.md` | How items are written; `schema/item.schema.json` for manifests. |
-| `icons/lucide/` | The full Lucide set (v1.94) as JSON, searchable with `icons`. |
-| `index/` | Generated catalog and token CSS. Run `node cli/atelier.mjs index` after changes. |
-| `cli/`, `mcp/`, `viewer/` | Tools. |
-| `site-kit/` | Site-kit v3, vendored. Update it here, not from a zip. |
-
-## Commands
-
-`search`, `show`, `add`, `new`, `expand`, `icon`, `icons`, `audit`, `index`, `serve`. Run `node cli/atelier.mjs help` for options.
+| `skills/atelier/SKILL.md` | The workflow and rules (always loaded, ~1.2k tokens). |
+| `skills/atelier/references/` | Loaded per step: context, intake, tokens, breakpoints, patterns, components, motion, gaps, verify. |
+| `skills/atelier/scripts/` | `ref.mjs` (read the reference), `verify.mjs` (the check loop), `lib.mjs`. |
+| `skills/atelier/assets/`, `templates/` | `base.css`, `tokens.css`, `atelier.js` (swipe dots, menu, reveal), a page skeleton. |
+| `examples/` | Test builds. |
+| `.claude-plugin/` | Plugin and marketplace manifests. |

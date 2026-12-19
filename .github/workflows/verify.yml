@@ -1,0 +1,20 @@
+name: Verify example
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node skills/atelier/scripts/verify.mjs --page examples/parloa/index.html --set core --out /tmp/verify
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify
+          path: /tmp/verify
