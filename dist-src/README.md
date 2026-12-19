@@ -1,4 +1,4 @@
-# Atelier
+# Atelier Pro
 
 One image or Figma link in, the same page out: responsive, production-ready HTML/CSS built in the
 context of your site, with real photos, real logos and real fonts, and checked with Playwright at
@@ -9,7 +9,7 @@ context of your site, with real photos, real logos and real fonts, and checked w
 **Claude Code**: unzip into your skills folder:
 
 ```
-mkdir -p ~/.claude/skills && unzip atelier-v1.0.0.zip -d ~/.claude/skills/
+mkdir -p ~/.claude/skills && unzip atelier-pro-v1.0.0.zip -d ~/.claude/skills/
 ```
 
 (or `.claude/skills/` inside one project). Restart Claude Code; it loads the skill when you ask it to
@@ -41,6 +41,6 @@ Give it your fonts, logo and photos when you have them: it uses what you give it
 
 ## Support
 
-Updates and questions: https://github.com/Zaz106 (contact on the listing page).
+Updates and questions: through the marketplace you bought it from.
 
 Licence: see LICENSE.md. Single user; pages you build are yours.

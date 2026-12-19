@@ -17,9 +17,9 @@ agent:  reads your project → measures the image → finds the real assets → 
 
 ## Install
 
-Atelier is a paid skill (single-user licence, `LICENSE.md`). Buyers get `atelier-v<version>.zip` from the marketplace; its `README.md` has the install steps.
+Atelier comes in two editions. **Pro** (paid, single-user licence in `LICENSE.md`) is the whole skill. **Lite** (free, MIT) is the workflow, the references and the verify loop, without the asset finder (`assets.mjs`) and the measuring tools (`measure.mjs`). Each zip has a `README.md` with install steps.
 
-**Build the zip:** `node tools/package.mjs` writes `dist/atelier-v<version>.zip` (one `atelier/` folder with `SKILL.md` at its top, plus the buyer README and licence). The version comes from `.claude-plugin/plugin.json`. Listing copy is in `docs/listing.md`.
+**Build the zips:** `node tools/package.mjs` writes `dist/atelier-pro-v<version>.zip` and `dist/atelier-lite-v<version>.zip` (each one `atelier/` folder with `SKILL.md` at its top, plus a README and licence). The version comes from `.claude-plugin/plugin.json`.
 
 **Use it yourself:** `cp -r skills/atelier ~/.claude/skills/`, or `/plugin marketplace add Zaz106/atelier` while you have access to this repo.
 
@@ -47,7 +47,6 @@ node ../../skills/atelier/scripts/verify.mjs --page index.html --design-width 14
 | `skills/atelier/scripts/` | `ref.mjs` read the reference · `measure.mjs` spacing and type sizes (`--fit`) · `assets.mjs` photos, logos, icons, fonts, WebP · `verify.mjs` the check loop · `lib.mjs`. Only dependency: Playwright. |
 | `skills/atelier/assets/`, `templates/` | `base.css`, `tokens.css`, `atelier.js` (swipe dots, drag, arrows, progress, focus carousel, tabs, menu, reveal), a page skeleton. |
 | `examples/` | The test builds (their `base.css` and `atelier.js` are copies of the skill's). |
-| `tools/package.mjs`, `dist-src/` | Builds the paid zip; the buyer README. |
-| `docs/listing.md` | Marketplace listing copy. |
+| `tools/package.mjs`, `dist-src/` | Builds the Pro and Lite zips; their READMEs and the Lite licence. |
 | `docs/architecture.md` | The pipeline, the loop and the decisions, as Mermaid diagrams. |
 | `.claude-plugin/` | Plugin and marketplace manifests. |
