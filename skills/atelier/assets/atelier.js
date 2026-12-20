@@ -530,10 +530,13 @@
     matchMedia("(min-width: 1025px)").addEventListener("change", (m) => m.matches && toggle(false));
   });
 
-  // Reveal: [data-reveal] fades up once when it enters. Stagger with style="--i:1".
+  // Reveal: [data-reveal] rises in once when it enters. Stagger with style="--i:1".
+  // Anything already on screen at load is shown as is: the first screen never animates in by
+  // scroll (that is [data-load]'s job), so it is there at first paint.
   if (!reduce && "IntersectionObserver" in window) {
+    document.querySelectorAll("[data-reveal]").forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("isIn"); });
     document.documentElement.classList.add("reveal");
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("isIn"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
-    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    document.querySelectorAll("[data-reveal]:not(.isIn)").forEach((el) => io.observe(el));
   }
 })();

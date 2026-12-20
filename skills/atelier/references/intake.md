@@ -22,6 +22,7 @@ One block per section, top to bottom. Keep it under ~60 lines. Example:
 ```
 page: AI customer service platform landing, light, serif display + sans body, accent #ea6712
 fonts: display serif (Instrument Serif), body Inter
+motion: crisp (product site, sans, no editorial photography); hero data-load; data-reveal rise; cards data-hover="lift zoom"
 01 header   overlay on hero, logo | 5 links | login + small light button     ≤1024 menu button
 02 hero     full-bleed photo, h1 3 lines bottom-left, 1 button; glass card bottom-right  ≤1024 card under h1
             behaviour: none (no cut, no control)
@@ -33,4 +34,4 @@ fonts: display serif (Instrument Serif), body Inter
 footer     logo + newsletter; 4 link columns; legal row                      ≤768 2 cols
 ```
 
-Each line names the behaviour (references/behaviours.md: the cue you saw → the build, with the `data-…` attribute; verify.mjs checks those attributes exist and run), layout at the design width, measured gaps, the components inside, the assets it needs (photo description, logo names), and the mobile pattern (patterns.md). Anything the image can't show gets a `gap:` note. Add a `fonts:` line (identified families) and an `assets:` line.
+Each line names the behaviour (references/behaviours.md: the cue you saw → the build, with the `data-…` attribute; verify.mjs checks those attributes exist and run), layout at the design width, measured gaps, the components inside, the assets it needs (photo description, logo names), and the mobile pattern (patterns.md). Anything the image can't show gets a `gap:` note. Add a `fonts:` line (identified families), a `motion:` line (profile and why, from references/motion.md) and an `assets:` line.
