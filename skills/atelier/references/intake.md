@@ -4,7 +4,7 @@
 
 - **Image** (PNG/JPG/WebP, whole page or one section). Run `ref.mjs`. Design width is 1920 unless the image is clearly a phone (≤ 500 wide and tall → design width 390; build mobile first in that case and invent desktop with the patterns).
 - **Figma link**. If a Figma MCP is available: `get_screenshot` of the frame (save it, run `ref.mjs` on it), then `get_design_context` for structure and text, `get_variable_defs` for tokens. Treat Figma values as measurements to snap, not a spec. No Figma MCP: ask once for a PNG export at 1x; carry on with any screenshot the user has.
-- **Live URL**. Screenshot it with Playwright at 1920 (`page.screenshot({fullPage:true})`) and treat it as an image. Rebuild; don't copy their code or assets.
+- **Live URL**. Screenshot it with Playwright at the page's design width (`page.screenshot({fullPage:true})`) and treat it as an image. Rebuild; don't copy their code or assets. Live pages hide a lot from a headless capture (web-font kits, animation scripts, text that only appears on scroll), so also read the live DOM in a real browser: each section's top and height, each element's box (`getBoundingClientRect`), font family, size, weight and colour, and screenshot the page at several scroll positions to see pinned, revealed and parallax states. Build to those boxes: they are measurements, not guesses.
 
 ## Reading the image
 
