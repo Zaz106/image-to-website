@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/media/readme-banner-2400x800.png" alt="Atelier: one screenshot in, the same site out" width="100%"></p>
+
 # Atelier
 
 A Claude skill that recreates a web page **exactly as shown** in one input (a screenshot, a design image or a Figma link) as responsive production code that fits your project, with real photos, logos and fonts, and proves it with Playwright at every screen size.
@@ -6,6 +8,8 @@ A Claude skill that recreates a web page **exactly as shown** in one input (a sc
 you:    [drop landing-page.png] build this
 agent:  reads your project → measures the image → finds the real assets → builds → verify loop → report
 ```
+
+<p align="center"><img src="brand/media/compare-scroll.webp" alt="The same 736px screenshot built by Claude without a skill and with Atelier" width="100%"></p>
 
 ## What it does
 
