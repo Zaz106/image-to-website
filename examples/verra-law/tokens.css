@@ -1,0 +1,52 @@
+/* Verra tokens. Design width 1440, measured from the live reference.
+   1rem = 15.5px at 1440 and scales with the viewport above 992 (the reference does the same). */
+:root {
+  --color-bg: #d5d5d5;
+  --color-ink: #1a1818;
+  --color-accent: #f9b342;
+  --color-white: #ffffff;
+  --color-muted-inverse: #d5d5d5;
+  --color-focus: #f9b342;
+
+  --font-display: "Literata", Georgia, serif;   /* reference: New Spirit (paid), closest free soft serif */
+  --font-body: "Hanken Grotesk", system-ui, sans-serif; /* reference: Halyard Display (paid) */
+
+  --text-hero: 4.5rem;     /* 70 */
+  --text-h2: 4.25rem;      /* 66 */
+  --text-menu: 4rem;       /* 62 */
+  --text-lead: 2.25rem;    /* 35: reference 33 in a wider face; matches its line breaks */
+  --text-nav: 1.75rem;     /* 27 */
+  --text-body: 1.25rem;    /* 19 */
+  --text-small: 1rem;      /* 15.5 */
+  --text-logo: 2.625rem;
+  --text-logo-big: 7rem;
+
+  --lh-tight: 1.04;
+  --lh-display: 1.12;
+  --lh-lead: 1.22;
+  --lh-body: 1.3;
+
+  --gutter-edge: 4.625rem;  /* 72: header and footer */
+  --gutter: 6.125rem;       /* 95: page content */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --section-lg: 12rem;     /* 186 */
+
+  --radius-btn: 0.5rem;    /* 7.7 */
+  --radius-card: 2rem;     /* 31: footer card */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 200ms;
+  --dur-reveal: 900ms;
+  --dur-menu: 700ms;
+}

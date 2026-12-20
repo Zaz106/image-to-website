@@ -1,0 +1,8 @@
+- hero.webp: Pexels photo 8250202 (https://www.pexels.com/photo/8250202/)
+- hands.webp: Pexels photo 7255296 (https://www.pexels.com/photo/7255296/)
+- meeting.webp: Pexels photo 9480118 (https://www.pexels.com/photo/9480118/)
+- city.webp: Pexels photo 2587789 (https://www.pexels.com/photo/2587789/)
+- partner-1.webp: Pexels photo 35839966 (https://www.pexels.com/photo/35839966/)
+- partner-2.webp: Pexels photo 33385527 (https://www.pexels.com/photo/33385527/)
+- partner-3.webp: Pexels photo 30910157 (https://www.pexels.com/photo/30910157/)
+- crossing.webp: Pexels photo 12434670 (https://www.pexels.com/photo/12434670/)

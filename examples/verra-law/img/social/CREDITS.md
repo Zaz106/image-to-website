@@ -1,0 +1,1 @@
+- linkedin.svg: Simple Icons@latest linkedin (CC0; brand trademarks apply)
