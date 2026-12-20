@@ -177,7 +177,12 @@ for (const [w, h] of sizes) {
           const wrap = g.p.parentElement;
           const dots = (wrap && wrap.querySelector("[data-dots]")) || g.p.parentElement?.parentElement?.querySelector("[data-dots]");
           if (!dots) fails.push(`swipe row without dots: ${g.label}`);
-          else if (Math.abs(parseFloat(getComputedStyle(dots).columnGap) - 8) > 0.5) warns.push(`dots gap ${getComputedStyle(dots).columnGap} (want 0.5rem): ${g.label}`);
+          else {
+            // The gap you see, dot edge to dot edge: padded 24px buttons around 8px dots read as ~24px apart.
+            const ink = [...dots.children].slice(0, 3).map((d) => { const r = d.getBoundingClientRect(), a = getComputedStyle(d, "::before"); const iw = a.content !== "none" && parseFloat(a.width) ? parseFloat(a.width) : r.width; return { l: r.left + (r.width - iw) / 2, r: r.left + (r.width + iw) / 2 }; });
+            const seen = ink.length > 1 ? Math.min(...ink.slice(1).map((d, i) => d.l - ink[i].r)) : 8;
+            if (Math.abs(seen - 8) > 1.5) warns.push(`dots ${Math.round(seen)}px apart edge to edge (want 0.5rem: size the buttons to the dot, widen the tap area with ::after): ${g.label}`);
+          }
           if (first.width < w * (w <= 480 ? 0.6 : 0.3)) fails.push(`swipe cards are only ${Math.round(first.width)}px wide at ${w}: a later rule or nested padding shrinks them (aim 80-88% of the screen): ${g.label}`);
           if (first.width > w * 0.92) warns.push(`swipe cards are ${Math.round(first.width)}px wide: next card must peek (aim 80-88% of the screen): ${g.label}`);
           if (pad < 8) warns.push(`swipe row has no inline padding: first card should start on the page gutter: ${g.label}`);

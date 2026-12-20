@@ -53,7 +53,7 @@ This skill **builds what it is given**, not what it imagines. The reference deci
 - Fit the project first: its framework, styling, components and naming win over `assets/`.
 - Breakpoints `1600 / 1440 / 1280 / 1024 / 768 / 480 / 360`, `max-width`, desktop first. Above the design width the page scales.
 - Sizes in `rem`; spacing on `2 · 4 · 8 · 12 · 16 · 20 · 24 · 32 …`. One section padding, one gutter, one size per heading level, two button sizes.
-- 3+ cards in a row → swipe row at ≤ 768 (snap, peek, edge cards on the gutters, dots 0.5rem apart). Any row wider than the screen on desktop gets mouse drag and arrows.
+- 3+ cards in a row → swipe row at ≤ 768 (snap, peek, edge cards on the gutters, dots 0.5rem apart edge to edge). Any row wider than the screen on desktop gets mouse drag and arrows.
 - Statement sections (hero, results/CTA band) are `100svh` on desktop; content-height below 1025.
 - Cut by both screen edges with no arrows → seamless drifting loop. Cut with arrows → slider that loops. Clipped list with one item lit → ticker. Behaviours keep working on phones (touch drag), pause on hover, focus and off screen, and stop under reduced motion.
 - One `h1`, landmarks, real buttons and links, `alt` + width + height on images, `:focus-visible`, 4.5:1 contrast, reduced motion.

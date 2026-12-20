@@ -59,11 +59,11 @@ h1, h2, h3 { font-weight: 500; }
 .menuPanel { display: none; }
 
 /* ---------- Hero ---------- */
-.hero { padding: var(--inset) var(--inset) 0; }
-.heroCard { position: relative; min-height: calc(100svh - var(--inset)); border-radius: var(--radius-panel); overflow: hidden; display: grid; color: #fff; isolation: isolate; }
+.hero { padding: var(--inset); }
+.heroCard { position: relative; min-height: calc(100svh - 2 * var(--inset)); border-radius: var(--radius-panel); overflow: hidden; display: grid; color: #fff; isolation: isolate; }
 .heroImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; z-index: -2; }
-.heroCard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(112 104 150 / 0.62) 0%, rgb(126 116 162 / 0.42) 40%, rgb(126 116 162 / 0) 68%); }
-.heroContent { align-self: start; justify-self: center; text-align: center; padding: 10.25rem var(--gutter) 6rem; display: grid; justify-items: center; }
+.heroCard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(112 104 150 / 0.6) 0%, rgb(126 116 162 / 0.45) 45%, rgb(126 116 162 / 0.2) 70%, rgb(126 116 162 / 0) 90%); }
+.heroContent { align-self: center; justify-self: center; text-align: center; padding: 7rem var(--gutter); display: grid; justify-items: center; }
 .hero h1 { max-width: 60rem; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .hero h1 .line > span { display: inline-block; }
@@ -136,8 +136,9 @@ h1, h2, h3 { font-weight: 500; }
 /* Loop dots: a black dash for the current slide, small lavender dots for the rest */
 .dotsBar { grid-column: 1 / -1; display: flex; justify-content: center; gap: 0.5rem; margin-top: 2.5rem; padding-right: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
 .blog .dotsBar { padding-right: 0; }
-.dotsBar button { inline-size: 1.5rem; block-size: 1.5rem; display: grid; place-items: center; }
-.dotsBar button[aria-current="true"] { inline-size: 3rem; }
+.dotsBar { align-items: center; }
+.dotsBar button { position: relative; display: flex; align-items: center; block-size: 1.5rem; }
+.dotsBar button::after { content: ""; position: absolute; inset: 0 -0.25rem; } /* tap area reaches into the gap; the visible gap stays 0.5rem */
 .dotsBar button::before { content: ""; inline-size: 0.375rem; block-size: 0.375rem; border-radius: 999px; background: #d9d3ef; transition: inline-size var(--dur-slow) var(--ease-out), background-color var(--dur-fast) var(--ease); }
 .dotsBar button[aria-current="true"]::before { inline-size: 3rem; block-size: 0.3125rem; background: var(--color-text); }
 
@@ -240,7 +241,7 @@ h1, h2, h3 { font-weight: 500; }
   .headerInner { padding: 1rem calc(var(--gutter) - var(--inset)); }
   .logo { font-size: 2.25rem; }
   .heroCard { min-height: 40rem; }
-  .heroContent { padding-top: 8.5rem; }
+  .heroContent { padding-block: 6rem 4rem; }
   .stats { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .stat { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.5rem; align-items: center; padding: 1.5rem 0; border-top: 1px solid var(--color-line); }
   .stat:first-child { border-top: 0; padding-top: 0; }

@@ -27,7 +27,7 @@ Frameworks: run the dev server and pass its URL. Static: pass the file path. Nee
 | spacing values off the 4px scale | snap margins, paddings and gaps to 2, 4, 8, 12, 16, 20, 24, 32 … |
 | font not loaded / too many families | self-host with `assets.mjs font`; keep to 1–2 families |
 | N cards in a row but not a swipe row | apply the swipe row (patterns.md) at ≤ 768 |
-| swipe row without dots / dots gap | add `.dots[data-dots]` after the track; gap 0.5rem |
+| swipe row without dots / dots apart | add `.dots[data-dots]` after the track; dots 0.5rem apart edge to edge (buttons as wide as the dot, tap area via `::after`) |
 | cards stacked, very tall | 3+ stacked cards on mobile: swipe row unless the reference stacks them |
 | tap targets under 40x40 | padding or `min-height: 2.75rem`; for icon buttons `inline-size/block-size: 2.75rem` |
 | text under 12px | raise to 12 (labels) or 14 (body) |

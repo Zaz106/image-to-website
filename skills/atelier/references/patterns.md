@@ -9,7 +9,7 @@ No section, component or page may scroll sideways or show a horizontal scrollbar
 ## Swipe row (3+ cards in a row)
 
 At ≤ 768 any row of three or more cards becomes a horizontal snap carousel. Desktop stays a grid.
-- Cards 85% of the screen so the next one peeks. Gap 0.75rem. Dots below, centred, **0.5rem apart**, active dot elongates.
+- Cards 85% of the screen so the next one peeks. Gap 0.75rem. Dots below, centred, **0.5rem apart edge to edge** (the gap you see, not the flex gap between padded buttons: size each button to its dot and widen the tap area with `::after`), active dot elongates.
 - The track has the page gutter as `padding-inline` and `scroll-padding-inline`, and a negative margin so it runs edge to edge. First card snaps `start` (lines up with the gutter, like every other left edge on the page), last snaps `end` (right gutter), the ones between snap `center`. So a card at rest is centred, but the row never starts or ends centred.
 - Markup: `.swipeWrap > .swipe[data-swipe] > cards` plus `.dots[data-dots]` (atelier.js builds the dot buttons).
 - Nested (a swipe row inside a padded panel): bleed the panel to the screen edge on mobile, or the cards end up ~55% wide. The track's negative margin must equal its own parent's padding, not the page gutter.
