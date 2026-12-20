@@ -37,6 +37,12 @@ Frameworks: run the dev server and pass its URL. Static: pass the file path. Nee
 | images without width/height | add them (or `aspect-ratio`) to stop layout shift |
 | menu doesn't open | `aria-expanded` and `aria-controls` wired, panel `id` matches, panel visible when `[data-open]` |
 | infinite animations in reduced motion | stop them under `prefers-reduced-motion` |
+| cards cut off … but nothing moves them | the classic frozen frame: make it a loop or slider (behaviours.md) |
+| loop doesn't drift / has a gap / next stops at the end | `data-speed` set? atelier.js loaded after the markup? track is the loop's first child, items are flex `none`? |
+| ticker doesn't step, tabs don't advance | `data-interval` / `data-autoplay`, and the element is on screen (they pause off screen) |
+| count-up ends on the wrong text | the HTML must hold the final value; one number per `[data-count]` element is safest |
+| plan names data-… not on the page | a behaviour in page.plan.md wasn't built |
+| moves with reduced motion | custom animation code must check `prefers-reduced-motion` |
 | similarity / tone Δ | coarse signal only: compare.png shows which section drifts |
 
 Spacing detail: `measure.mjs --page <page> --selector .section` prints the same table as `measure.mjs` on the reference band; compare the gap column line by line.

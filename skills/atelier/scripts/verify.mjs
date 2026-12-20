@@ -11,6 +11,8 @@
  *   compare.png    reference | build at the reference's width, section lines drawn (with --ref)
  *   WxH.png        full-page shot per size (open one only when report.md points at it)
  *   menu-WxH.png   the mobile menu opened, at the smallest size with a menu button
+ * Behaviours (loops, tickers, autoplay tabs, count-ups, sequences) run once with motion on at the
+ * widest size; --plan (default .atelier/page.plan.md) behaviour: lines must name attributes on the page.
  * Exit 1 when any FAIL. Warnings don't fail the run but should be fixed or explained.
  */
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
@@ -131,11 +133,11 @@ for (const [w, h] of sizes) {
       const h2max = h2s.length ? Math.max(...h2s.map(px)) : 0;
       if (h1s.length === 1) {
         const h1 = px(h1s[0]);
-        if (w >= 1440 && h1 < body * 3.5) warns.push(`timid type: h1 ${h1}px is ${(h1 / body).toFixed(1)}x body (want >= 3.5x at desktop): check it against the reference with measure.mjs --fit`);
+        if (w >= 1440 && h1 < body * 3.5) warns.push(`timid type: h1 ${h1}px is ${(h1 / body).toFixed(2)}x body (want >= 3.5x at desktop): check it against the reference with measure.mjs --fit`);
         if (w > 360 && w <= 480 && h1 < 40) warns.push(`timid type: h1 ${h1}px on a phone (want >= 40px; let it run more lines)`);
       }
       if (h2max) {
-        if (w >= 1440 && h2max < body * 2.75) warns.push(`timid type: largest h2 ${h2max}px is ${(h2max / body).toFixed(1)}x body (want >= 2.75x at desktop)`);
+        if (w >= 1440 && h2max < body * 2.75) warns.push(`timid type: largest h2 ${h2max}px is ${(h2max / body).toFixed(2)}x body (want >= 2.75x at desktop)`);
         if (w > 360 && w <= 480 && h2max < 32) warns.push(`timid type: largest h2 ${h2max}px on a phone (want >= 32px)`);
       }
     }
@@ -149,7 +151,7 @@ for (const [w, h] of sizes) {
     // 6. Card rows: 3+ similar siblings side by side.
     const groups = [];
     for (const p of all) {
-      if (!vis(p) || p.closest("header nav, footer")) continue;
+      if (!vis(p) || p.closest("header nav, footer, [data-loop], [data-ticker]")) continue;
       const kids = [...p.children].filter(vis);
       if (kids.length < 3) continue;
       const key = (k) => k.tagName + "|" + (typeof k.className === "string" ? k.className.split(/\s+/)[0] : "");
@@ -191,6 +193,22 @@ for (const [w, h] of sizes) {
       const controls = wrap.querySelector("[data-prev], [data-next]");
       if (!controls && !e.hasAttribute("data-drag")) fails.push(`row overflows at ${w}px but has no drag or arrows: ${label(e)} (add data-drag and prev/next buttons)`);
     }
+    // 6b2. A still row that is cut off: cards clipped by an overflow-hidden box with nothing that
+    //      moves them is the commonest miss (behaviours.md). A cut row is a carousel or a loop.
+    for (const box of all) {
+      if (!vis(box) || box === document.body) continue;
+      const ox = getComputedStyle(box).overflowX;
+      if (!["hidden", "clip"].includes(ox) || box.matches("[data-loop], [data-ticker], [data-swipe]") || box.querySelector("[data-loop], [data-ticker], [data-swipe]") || box.closest("[data-loop], [data-ticker], [data-swipe]")) continue;
+      const b = box.getBoundingClientRect();
+      if (b.width < 300) continue;
+      const cut = [...box.querySelectorAll(":scope > *, :scope > * > *")].filter((k) => {
+        if (!vis(k)) return false;
+        const r = k.getBoundingClientRect();
+        return r.width >= 120 && r.height >= 120 && r.width < b.width * 0.95 && (r.right > b.right + 16 || r.left < b.left - 16);
+      });
+      if (cut.length) fails.push(`cards cut off by ${label(box)} but nothing moves them: a cut row is a slider or a loop (references/behaviours.md): ${cut.slice(0, 2).map(label).join(", ")}`);
+    }
+    // 6b3. Self-moving content must stand still in reduced motion (checked again after a wait below).
     // 6c. Placeholders and drawn stand-ins.
     const ph = [...document.querySelectorAll("[data-placeholder], img[src$='.svg']:not([src*='logo']):not([data-icon])")].filter(vis).filter((e) => e.matches("[data-placeholder]") || e.getBoundingClientRect().width > 200);
     if (ph.length) fails.push(`${ph.length} placeholder/drawn images left (${ph.slice(0, 3).map((e) => e.getAttribute("src") || label(e)).join(", ")}): use real assets (references/assets.md)`);
@@ -235,17 +253,23 @@ for (const [w, h] of sizes) {
     // 10. Interactive basics.
     const unnamed = [...document.querySelectorAll("button, a[href]")].filter((e) => vis(e) && !e.textContent.trim() && !e.getAttribute("aria-label") && !e.querySelector("img[alt]:not([alt=''])") && !e.getAttribute("title"));
     if (unnamed.length) fails.push(`buttons/links without a name: ${unnamed.slice(0, 3).map(label).join(", ")}`);
-    const menuBtn = [...document.querySelectorAll("header button[aria-expanded]")].find(vis);
+    const menuBtn = [...document.querySelectorAll("header button[data-menu], header button[aria-expanded]")].find(vis);
     return { fails: [...new Set(fails)], warns: [...new Set(warns)], height: document.documentElement.scrollHeight, hasMenu: !!menuBtn };
   }, { w, h, designW });
 
+  // Reduced motion: loops and tickers must not move on their own.
+  {
+    const pos = () => page.evaluate(() => [...document.querySelectorAll("[data-loop] > *, [data-ticker] > *")].map((t) => getComputedStyle(t).transform));
+    const a = await pos(); await page.waitForTimeout(700); const b = await pos();
+    if (a.some((t, i) => t !== b[i])) r.fails.push("a loop or ticker moves on its own with prefers-reduced-motion: atelier.js stops them; custom code must check the media query");
+  }
   const buf = await page.screenshot({ fullPage: true });
   writeFileSync(join(out, `${w}x${h}.png`), buf);
   shots.push({ w, h, buf });
 
   // Mobile menu: open it, check it shows, Escape closes it.
   if (r.hasMenu && w <= 1024) {
-    const btn = page.locator("header button[aria-expanded]").first();
+    const btn = page.locator("header button[data-menu]:visible, header button[aria-expanded]:visible").first();
     await btn.click().catch(() => {});
     await page.waitForTimeout(400);
     const open = await btn.getAttribute("aria-expanded");
@@ -259,6 +283,89 @@ for (const [w, h] of sizes) {
   }
   r.fails.push(...[...new Set(errors)].slice(0, 5));
   results.push({ w, h, ...r });
+  await ctx.close();
+}
+
+// Behaviours (references/behaviours.md): run each once with motion on, at the widest size.
+const behaviour = [];
+{
+  const [bw, bh] = sizes.reduce((a, b) => (b[0] > a[0] ? b : a));
+  const ctx = await browser.newContext({ viewport: { width: bw, height: bh }, reducedMotion: "no-preference" });
+  const page = await ctx.newPage();
+  await page.goto(url, { waitUntil: "networkidle" }).catch(() => {});
+  await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
+  const note = (ok, msg) => behaviour.push(`${ok ? "ok  " : "FAIL"} ${msg}`);
+  const count = await page.evaluate(() => ({
+    loops: document.querySelectorAll("[data-loop]").length, tickers: document.querySelectorAll("[data-ticker]:not([data-clone] *)").length,
+    counts: document.querySelectorAll("[data-count]:not([data-clone] *)").length, seqs: document.querySelectorAll("[data-sequence]:not([data-clone] *)").length,
+    tabs: document.querySelectorAll("[data-tabs][data-autoplay]").length, scrubs: document.querySelectorAll("[data-scrub]").length,
+  }));
+  const into = (sel, i) => page.evaluate(({ sel, i }) => { const e = document.querySelectorAll(sel)[i]; e.scrollIntoView({ block: "center" }); }, { sel, i });
+  for (let i = 0; i < count.loops; i++) {
+    await into("[data-loop]", i);
+    await page.waitForTimeout(300);
+    const st = () => page.evaluate((i) => {
+      const vp = document.querySelectorAll("[data-loop]")[i], tr = vp.firstElementChild;
+      const v = vp.getBoundingClientRect(), t = tr.getBoundingClientRect();
+      const name = [...vp.classList].find((c) => c !== "loop") || "loop";
+      return { name, x: t.left, covers: t.left <= v.left + 1 && t.right >= v.right - 1, speed: parseFloat(vp.dataset.speed || "0"), auto: +(vp.dataset.autoplay || 0), clones: tr.querySelectorAll("[data-clone]").length, hiddenClones: tr.querySelectorAll("[data-clone][aria-hidden=true]").length, next: !!(vp.closest(".swipeWrap") || vp.parentElement).querySelector("[data-next]") };
+    }, i);
+    const a = await st();
+    if (!a.clones) { note(false, `loop .${a.name}: no clones, so it can't be seamless (is atelier.js loaded?)`); continue; }
+    if (a.clones !== a.hiddenClones) note(false, `loop .${a.name}: clones must be aria-hidden`);
+    if (a.speed) {
+      await page.waitForTimeout(900);
+      const b = await st();
+      note(Math.abs(b.x - a.x) > 5, `loop .${a.name} drifts (${Math.round(Math.abs(b.x - a.x))}px in 0.9s)`);
+      note(a.covers && b.covers, `loop .${a.name} has no gap at the ends`);
+    }
+    if (a.next) {
+      const wrapSel = await page.evaluate((i) => { const vp = document.querySelectorAll("[data-loop]")[i]; const n = (vp.closest(".swipeWrap") || vp.parentElement).querySelector("[data-next]"); n.setAttribute("data-verify-next", i); return `[data-verify-next="${i}"]`; }, i);
+      const n0 = await page.evaluate((i) => document.querySelectorAll("[data-loop]")[i].firstElementChild.querySelectorAll(":scope > :not([data-clone])").length, i);
+      for (let k = 0; k <= n0; k++) { await page.click(wrapSel).catch(() => {}); await page.waitForTimeout(700); }
+      const c = await st();
+      const dis = await page.$eval(wrapSel, (b) => b.disabled).catch(() => true);
+      note(!dis && c.covers, `loop .${a.name}: next goes round past the last card without a gap (${n0 + 1} clicks)`);
+    }
+  }
+  for (let i = 0; i < count.tickers; i++) {
+    await into("[data-ticker]:not([data-clone] *)", i);
+    const act = () => page.evaluate((i) => { const l = document.querySelectorAll("[data-ticker]:not([data-clone] *)")[i].firstElementChild; return [...l.children].findIndex((c) => c.classList.contains("isActive")); }, i);
+    const a = await act();
+    await page.waitForTimeout(parseInt(await page.evaluate((i) => document.querySelectorAll("[data-ticker]:not([data-clone] *)")[i].dataset.interval || "2400", i), 10) + 1200);
+    const b = await act();
+    note(a >= 0 && b >= 0 && a !== b, `ticker ${i + 1} steps (active ${a} → ${b})`);
+  }
+  for (let i = 0; i < count.tabs; i++) {
+    await into("[data-tabs][data-autoplay]", i);
+    const sel = () => page.evaluate((i) => [...document.querySelectorAll("[data-tabs][data-autoplay]")[i].querySelectorAll("[role=tab]")].findIndex((t) => t.getAttribute("aria-selected") === "true"), i);
+    const a = await sel();
+    await page.waitForTimeout(parseInt(await page.evaluate((i) => document.querySelectorAll("[data-tabs][data-autoplay]")[i].dataset.autoplay, i), 10) + 1000);
+    note(a !== (await sel()), `autoplay tabs ${i + 1} advance`);
+  }
+  for (let i = 0; i < count.counts; i++) {
+    const want = await page.evaluate((i) => document.querySelectorAll("[data-count]:not([data-clone] *)")[i].textContent, i);
+    await into("[data-count]:not([data-clone] *)", i);
+    await page.waitForTimeout(2200);
+    const got = await page.evaluate((i) => document.querySelectorAll("[data-count]:not([data-clone] *)")[i].textContent, i);
+    if (got !== want) note(false, `count-up ${i + 1} ends on "${got}", not "${want}"`);
+  }
+  if (count.counts) note(!behaviour.some((l) => l.includes("count-up")), `${count.counts} count-ups end on their HTML value`);
+  for (let i = 0; i < count.seqs; i++) {
+    await into("[data-sequence]:not([data-clone] *)", i);
+    const n = await page.evaluate((i) => { const b = document.querySelectorAll("[data-sequence]:not([data-clone] *)")[i]; return b.children.length * parseInt(b.dataset.step || "900", 10) + 1200; }, i);
+    await page.waitForTimeout(n);
+    const ok = await page.evaluate((i) => [...document.querySelectorAll("[data-sequence]:not([data-clone] *)")[i].children].every((c) => +getComputedStyle(c).opacity > 0.9), i);
+    note(ok, `sequence ${i + 1} plays to its last frame (the reference)`);
+  }
+  // Plan coverage: every data-… named on a behaviour: line in page.plan.md must be on the page.
+  const planFile = args.plan || ".atelier/page.plan.md";
+  if (existsSync(planFile)) {
+    const attrs = [...new Set(readFileSync(planFile, "utf8").split("\n").filter((l) => /behaviou?r:/i.test(l)).flatMap((l) => l.match(/data-[a-z-]+/g) || []))];
+    for (const at of attrs) note(await page.evaluate((at) => !!document.querySelector(`[${at}]`), at), `plan names ${at}: on the page`);
+    if (!attrs.length) behaviour.push("warn page.plan.md has no behaviour: lines naming data-… attributes (references/behaviours.md)");
+  }
+  void count.scrubs;
   await ctx.close();
 }
 
@@ -382,7 +489,7 @@ if (args.ref && existsSync(args.ref)) {
 await browser.close();
 server.close();
 
-const failN = results.reduce((n, r) => n + r.fails.length, 0);
+const failN = results.reduce((n, r) => n + r.fails.length, 0) + behaviour.filter((l) => l.startsWith("FAIL")).length;
 const warnN = results.reduce((n, r) => n + r.warns.length, 0);
 // Copy the agent had to write (hidden tab panels, accordion answers): marked data-copy="draft".
 const draftN = /^https?:/.test(args.page) ? 0 : (readFileSync(args.page, "utf8").match(/data-copy="draft"/g) || []).length;
@@ -393,6 +500,7 @@ const report = [
   "",
   ...results.flatMap((r) => (r.fails.length || r.warns.length) ? [`## ${r.w}x${r.h} (${r.height}px tall)`, ...r.fails.map((f) => `- FAIL ${f}`), ...r.warns.map((x) => `- warn ${x}`), ""] : [`## ${r.w}x${r.h} ok`]),
   "",
+  ...(behaviour.length ? ["## Behaviours (motion on, widest size)", ...behaviour.map((l) => `- ${l}`), ""] : []),
   ...draftLines,
   ...compareLines,
 ];

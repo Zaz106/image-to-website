@@ -24,11 +24,13 @@ page: AI customer service platform landing, light, serif display + sans body, ac
 fonts: display serif (Instrument Serif), body Inter
 01 header   overlay on hero, logo | 5 links | login + small light button     ≤1024 menu button
 02 hero     full-bleed photo, h1 3 lines bottom-left, 1 button; glass card bottom-right  ≤1024 card under h1
+            behaviour: none (no cut, no control)
 03 logos    6 logos one row, grey                                            ≤768 3x2 grid
 04 features eyebrow + h2 (2 lines); 3 image cards with title + text           ≤768 swipe row
+            behaviour: 4th card cut at the gutter + arrows → data-loop data-snap data-drag, arrows loop
 05 platform split heading/text; big product UI panel; 3 small cards           ≤1024 stack; ≤768 panel scrolls inside
 ...
 footer     logo + newsletter; 4 link columns; legal row                      ≤768 2 cols
 ```
 
-Each line names: layout at the design width, measured gaps, the components inside, the assets it needs (photo description, logo names), and the mobile pattern (patterns.md). Anything the image can't show gets a `gap:` note. Add a `fonts:` line (identified families) and an `assets:` line.
+Each line names the behaviour (references/behaviours.md: the cue you saw → the build, with the `data-…` attribute; verify.mjs checks those attributes exist and run), layout at the design width, measured gaps, the components inside, the assets it needs (photo description, logo names), and the mobile pattern (patterns.md). Anything the image can't show gets a `gap:` note. Add a `fonts:` line (identified families) and an `assets:` line.

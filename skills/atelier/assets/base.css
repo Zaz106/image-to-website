@@ -92,6 +92,58 @@ p { text-wrap: pretty; }
 .reveal [data-reveal] { opacity: 0; transform: translateY(1rem); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
 .reveal [data-reveal].isIn { opacity: 1; transform: none; }
 
+/* ---- v2 behaviours (atelier.js; references/behaviours.md picks them) ---- */
+
+/* Infinite loop / marquee: <div class="loop" data-loop data-speed="32"><div class="loopTrack"> items </div></div>
+ * The viewport clips; the track is one flex row that JS translates. Items keep their own width. */
+.loop { overflow: hidden; position: relative; }
+.loopTrack { display: flex; gap: var(--gap-cards); width: max-content; will-change: transform; }
+.loopTrack > * { flex: none; }
+.loop[data-drag] { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.loop[data-drag].isDragging { cursor: grabbing; }
+.loop[data-drag].isDragging * { pointer-events: none; }
+.loop img { -webkit-user-drag: none; }
+/* Fade the ends of a marquee (logos, chips) when the reference fades them. */
+.loopFade { -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+
+/* The pause control atelier.js adds to self-moving content when the page has none: hidden
+ * until it gets keyboard focus. Style a visible [data-motion-toggle] when the design has room. */
+.motionToggle { position: absolute; z-index: 5; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.motionToggle::before { content: "Pause motion"; }
+.motionToggle[aria-pressed="true"]::before { content: "Play motion"; }
+.motionToggle:focus-visible { width: auto; height: auto; clip-path: none; margin: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 999px; background: var(--color-bg); color: var(--color-text); font-size: var(--text-small); }
+
+/* Vertical ticker: <div class="ticker" data-ticker><ul class="tickerTrack"> items </ul></div>.
+ * The window clips (give it a height); the middle item is .isActive. */
+.ticker { overflow: hidden; position: relative; }
+.tickerTrack { display: grid; gap: var(--gap-ticker, 1rem); list-style: none; padding: 0; transition: transform 800ms var(--ease-out); will-change: transform; }
+
+/* Sequence (chat bubbles, steps): visible by default; hidden only while JS plays it in. */
+[data-sequence].isPlaying > * { opacity: 0; transform: translateY(0.5rem) scale(0.98); transition: opacity 400ms var(--ease-out), transform 500ms var(--ease-out); }
+[data-sequence].isPlaying > .isOn { opacity: 1; transform: none; }
+
+/* Count-up numbers keep their width while they count. */
+[data-count] { font-variant-numeric: tabular-nums; }
+
+/* Scrub: children read --p (0 -> 1). Default is the finished frame. */
+[data-scrub] > * { opacity: calc(0.22 + 0.78 * var(--p, 1)); transition: opacity 120ms linear; }
+
+/* Dropdown menu in the header. */
+[data-dropdown] { position: relative; }
+[data-dropdown] > [id] { position: absolute; top: calc(100% + 0.5rem); left: -0.75rem; min-width: 14rem; opacity: 0; visibility: hidden; transform: translateY(-0.25rem); transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), visibility 0s linear var(--dur-fast); }
+[data-dropdown].isOpen > [id] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+[data-dropdown] > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Header states. */
+[data-header] { transition: transform 300ms var(--ease-out), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+[data-header].isHidden { transform: translateY(-100%); }
+
+/* Tab autoplay progress: put <span class="tabBar"></span> inside each tab. */
+.tabBar { display: block; height: 2px; background: color-mix(in srgb, currentColor 15%, transparent); overflow: hidden; }
+.tabBar::after { content: ""; display: block; height: 100%; background: currentColor; transform: scaleX(0); transform-origin: left; }
+[role="tab"].isTiming .tabBar::after { animation: tabFill var(--tab-duration, 6s) linear forwards; }
+@keyframes tabFill { to { transform: scaleX(1); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal [data-reveal] { opacity: 1; transform: none; }

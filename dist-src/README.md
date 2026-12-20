@@ -9,7 +9,7 @@ context of your site, with real photos, real logos and real fonts, and checked w
 **Claude Code**: unzip into your skills folder:
 
 ```
-mkdir -p ~/.claude/skills && unzip atelier-pro-v1.0.0.zip -d ~/.claude/skills/
+mkdir -p ~/.claude/skills && unzip atelier-pro-v2.0.0.zip -d ~/.claude/skills/
 ```
 
 (or `.claude/skills/` inside one project). Restart Claude Code; it loads the skill when you ask it to
@@ -34,7 +34,8 @@ Give the agent one image (a screenshot, a Dribbble shot, a Figma export or link)
 > Build this as our new landing page. Brand: Northfield. Fonts and logo are in /brand.
 
 It reads the reference, finds real assets, sets tokens on a 4px scale, builds every section with
-mobile patterns (swipe rows with dots, menus, accordions), then loops `verify.mjs` until all 8 sizes
+mobile patterns (swipe rows with dots, menus, accordions) and the behaviour the still implies
+(infinite carousels and marquees, tickers, chat sequences, count-ups, dropdowns), then loops `verify.mjs` until all 8 sizes
 pass. You get `index.html`, the CSS and JS, WebP images with credits, and a report of what it filled in.
 
 Give it your fonts, logo and photos when you have them: it uses what you give it first.

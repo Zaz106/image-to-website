@@ -13,7 +13,8 @@ agent:  reads your project → measures the image → finds the real assets → 
 2. **Measures the reference** instead of guessing: `ref.mjs` (palette, accent, sections, scale, design width) and `measure.mjs` (the real gaps, edges and column widths, on a 4px scale).
 3. **Finds real assets**: `assets.mjs` searches Pexels, Unsplash, Openverse and Wikimedia (or takes your web-search finds), shows a contact sheet to pick from, and saves WebP with srcset and credits. Real logos from Wikimedia, the brand's own site or Simple Icons. Fonts identified and self-hosted. No logo given? The brand name as text, never an invented mark.
 4. **Builds** to fixed breakpoints (`1600 / 1440 / 1280 / 1024 / 768 / 480 / 360`) with modern patterns: 3+ cards become a swipe row on phones (snap, peek, edge cards on the gutters, dots 0.5rem apart), rows wider than the screen get mouse drag and arrows on desktop, statement sections fill the screen, text on photos sits on fading scrims.
-5. **Verifies in a loop** with `verify.mjs`: 3 to 16 screen sizes with real scrollbars and touch emulation; fails any sideways overflow, stray scrollbar, placeholder image, missing font, unusable overflowing row, tiny tap target or broken menu; warns on spacing off the 4px scale; writes a contact sheet of every size and a section-by-section compare with the reference.
+5. **Builds the behaviour, not just the frame** (v2): a screenshot is one frame of a moving page, so it reads the cues (cards cut by the screen edge, a clipped list with one item lit, typing dots, big stats, chevrons) and builds what they point to: seamless infinite loops and marquees, sliders that never end, vertical tickers, chat sequences, count-ups, scroll-scrubbed text, autoplay tabs, dropdowns (`references/behaviours.md`, all in `atelier.js`).
+6. **Verifies in a loop** with `verify.mjs`: 3 to 16 screen sizes with real scrollbars and touch emulation; fails any sideways overflow, stray scrollbar, placeholder image, missing font, unusable overflowing row, tiny tap target or broken menu; fails a cut-off row that doesn't move; runs every loop, ticker, sequence and count-up with motion on to prove it moves, wraps without a gap and stops under reduced motion; warns on spacing off the 4px scale; writes a contact sheet of every size and a section-by-section compare with the reference.
 
 ## Install
 
@@ -27,7 +28,9 @@ Needs Node 18+ and Playwright (`npm i -D playwright && npx playwright install ch
 
 ## Examples
 
-Both built from one image each, with no other input.
+Each built from one image, with no other input.
+
+`examples/halden-moore/` is the v2 behaviour test from a 586px-wide screenshot of a consulting-firm landing page (brand renamed "Halden Moore"). Every moving part the still implies is built: the hero cards drift as a seamless loop (drag to throw them), both logo rows are marquees, the problem cards are an infinite slider (arrows never stop, drag, dots on phones), the chat panels play in, the "how we move" list is a vertical ticker, the industries brighten as you scroll, the stats count up, the dark client cards drift, the testimonials slide from the gutter, the nav has dropdowns. `verify.mjs` passes with its Behaviours block all ok; section heights within 3% of the reference at 1440.
 
 `examples/institute-of-health/` is the from-scratch test from a 736px-wide screenshot of a health-education landing page (brand renamed "Institute of Vitality"). 16 Pexels photos, Host Grotesk for a paid Lay Grotesk, type sizes fitted from line widths, a focus carousel, tabs with a thumbnail strip, a bleed-right testimonial row with a progress line, and a no-JS accordion. `verify.mjs --set core` passes at all 8 sizes with 0 warnings.
 
@@ -43,9 +46,9 @@ node ../../skills/atelier/scripts/verify.mjs --page index.html --design-width 14
 | Path | What |
 |---|---|
 | `skills/atelier/SKILL.md` | Workflow and rules (always loaded, ~1.5k tokens). |
-| `skills/atelier/references/` | Loaded per step: context, intake, assets, tokens, breakpoints, patterns, principles, components, motion, gaps, verify. |
+| `skills/atelier/references/` | Loaded per step: context, intake, behaviours, assets, tokens, breakpoints, patterns, principles, components, motion, gaps, verify. |
 | `skills/atelier/scripts/` | `ref.mjs` read the reference · `measure.mjs` spacing and type sizes (`--fit`) · `assets.mjs` photos, logos, icons, fonts, WebP · `verify.mjs` the check loop · `lib.mjs`. Only dependency: Playwright. |
-| `skills/atelier/assets/`, `templates/` | `base.css`, `tokens.css`, `atelier.js` (swipe dots, drag, arrows, progress, focus carousel, tabs, menu, reveal), a page skeleton. |
+| `skills/atelier/assets/`, `templates/` | `base.css`, `tokens.css`, `atelier.js` (swipe dots, drag, arrows, progress, focus carousel, infinite loops and marquees, ticker, sequence, count-up, scrub, autoplay tabs, dropdowns, header states, menu, reveal), a page skeleton. |
 | `examples/` | The test builds (their `base.css` and `atelier.js` are copies of the skill's). |
 | `tools/package.mjs`, `dist-src/` | Builds the Pro and Lite zips; their READMEs and the Lite licence. |
 | `docs/architecture.md` | The pipeline, the loop and the decisions, as Mermaid diagrams. |

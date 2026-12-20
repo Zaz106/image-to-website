@@ -13,7 +13,8 @@ flowchart TD
   C1 --> R1
   subgraph S2["2 Intake: measure, don't guess"]
     R1["ref.mjs: palette, accent, sections, scale, low-res flag"] --> R2["measure.mjs per section: gaps, edges, columns on the 4px scale"]
-    R2 --> R3["page.plan.md: one line per section, its assets and its mobile pattern"]
+    R2 --> RB["Behaviour pass: what is cut off, by what? a control? one item different? mid-change? (behaviours.md)"]
+    RB --> R3["page.plan.md: one line per section, its assets, its mobile pattern, its behaviour: line"]
   end
   R3 --> A1
   subgraph S3["3 Assets: real, never drawn"]
@@ -69,7 +70,7 @@ sequenceDiagram
 ```mermaid
 flowchart LR
   SK["SKILL.md, always loaded"] --> CX["context.md: step 1"]
-  SK --> IN["intake.md: step 2"]
+  SK --> IN["intake.md + behaviours.md: step 2"]
   SK --> AS["assets.md: step 3"]
   SK --> TK["tokens.md: step 4"]
   SK --> BU["breakpoints, patterns, principles: step 5"]

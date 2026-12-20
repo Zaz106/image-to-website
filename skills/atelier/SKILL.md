@@ -12,6 +12,7 @@ This skill **builds what it is given**, not what it imagines. The reference deci
 - Draw stand-ins: no gradient "photos", SVG blobs, grey boxes, invented logo marks. Find the real asset or use text (logos only).
 - Add sections, decoration or brand elements the reference doesn't have.
 - Let anything scroll sideways or show a horizontal scrollbar, unless the reference shows a scroller.
+- Ship a frozen frame: a row cut off by the screen, a highlighted item in a clipped list, typing dots, big stats. Those are behaviours the still is pointing at; build them (references/behaviours.md).
 - Put text on a photo over a solid band: scrims fade to transparent.
 - Use the AI-default fonts (Inter, Instrument Serif, Playfair, Fraunces, Space Grotesk, Poppins) unless the reference really uses them.
 
@@ -25,7 +26,7 @@ This skill **builds what it is given**, not what it imagines. The reference deci
 
 ```
 - [ ] 1 Context   read the project: stack, tokens, components, fonts, assets
-- [ ] 2 Intake    ref.mjs; measure.mjs per band; write page.plan.md
+- [ ] 2 Intake    ref.mjs; measure.mjs per band; behaviour pass; write page.plan.md
 - [ ] 3 Assets    photos, logos, fonts: real, WebP, credited
 - [ ] 4 Tokens    from ref.json + measurements, on the 4px scale
 - [ ] 5 Build     section by section at the design width, then every breakpoint
@@ -35,17 +36,17 @@ This skill **builds what it is given**, not what it imagines. The reference deci
 
 **1 Context.** [references/context.md](references/context.md). Reuse the project's stack, tokens, components and assets. No project → standalone HTML/CSS/JS from `assets/` and `templates/page.html`.
 
-**2 Intake.** `node scripts/ref.mjs <image> --out .atelier/ref` (palette, accent, bands, scale, low-res flag). Then `node scripts/measure.mjs .atelier/ref/ref.png --band N` for each band: real gaps, edges, column widths. Write `.atelier/page.plan.md` per [references/intake.md](references/intake.md). Figma links: the Figma path there.
+**2 Intake.** `node scripts/ref.mjs <image> --out .atelier/ref` (palette, accent, bands, scale, low-res flag). Then `node scripts/measure.mjs .atelier/ref/ref.png --band N` for each band: real gaps, edges, column widths. Then the **behaviour pass**: the image is one frame of a moving page, so for every band ask what is cut off and by what, whether there is a control, whether one item differs from its siblings, and what is caught mid-change; pick the behaviour from [references/behaviours.md](references/behaviours.md) (ref.mjs's `edges:` line starts you off). Write `.atelier/page.plan.md` per [references/intake.md](references/intake.md), one `behaviour:` line per moving section. Figma links: the Figma path there (Figma prototypes and Smart Animate state the behaviour outright: read them).
 
 **3 Assets.** [references/assets.md](references/assets.md) with `scripts/assets.mjs`: `image` / `sheet` / `pick` for photos, `logo` for logos, `icon` for social glyphs, `font` for self-hosted fonts, `webp` for anything the user gave.
 
 **4 Tokens.** [references/tokens.md](references/tokens.md). Type sizes from line widths with `measure.mjs --fit`, never from ink height. Every colour, font, radius, shadow, duration and space is a token; spaces on the 4px scale.
 
-**5 Build.** Read [references/breakpoints.md](references/breakpoints.md), [references/patterns.md](references/patterns.md) and [references/principles.md](references/principles.md) before the first section; [references/components.md](references/components.md) and [references/motion.md](references/motion.md) as needed; [references/gaps.md](references/gaps.md) where the reference is silent. After each section, `measure.mjs --page <page> --selector <section>` and compare its gaps with the reference's.
+**5 Build.** Read [references/breakpoints.md](references/breakpoints.md), [references/patterns.md](references/patterns.md) and [references/principles.md](references/principles.md) before the first section; build each section's behaviour with the section, never "later" (atelier.js: `data-loop`, `data-ticker`, `data-sequence`, `data-count`, `data-scrub`, `data-tabs data-autoplay`, `data-dropdown`, `data-header`), and make its first frame match the reference; [references/components.md](references/components.md) and [references/motion.md](references/motion.md) as needed; [references/gaps.md](references/gaps.md) where the reference is silent. After each section, `measure.mjs --page <page> --selector <section>` and compare its gaps with the reference's.
 
 **6 Verify.** `node scripts/verify.mjs --page <url|file> --ref .atelier/ref/ref.png --design-width <W> --set quick`. Fix every FAIL, fix or justify every warn, look at `contact.png` and `compare.png`. Finish with `--set core`. [references/verify.md](references/verify.md).
 
-**7 Report.** Sections built; assets and sources (CREDITS.md); logos set as text; font matches; copy written for unreadable text and hidden states (`data-copy="draft"`); values snapped > 15%; verify result and remaining warnings.
+**7 Report.** Sections built; each behaviour and the cue it came from; assets and sources (CREDITS.md); logos set as text; font matches; copy written for unreadable text and hidden states (`data-copy="draft"`); values snapped > 15%; verify result and remaining warnings.
 
 ## Rules
 
@@ -54,5 +55,6 @@ This skill **builds what it is given**, not what it imagines. The reference deci
 - Sizes in `rem`; spacing on `2 · 4 · 8 · 12 · 16 · 20 · 24 · 32 …`. One section padding, one gutter, one size per heading level, two button sizes.
 - 3+ cards in a row → swipe row at ≤ 768 (snap, peek, edge cards on the gutters, dots 0.5rem apart). Any row wider than the screen on desktop gets mouse drag and arrows.
 - Statement sections (hero, results/CTA band) are `100svh` on desktop; content-height below 1025.
+- Cut by both screen edges with no arrows → seamless drifting loop. Cut with arrows → slider that loops. Clipped list with one item lit → ticker. Behaviours keep working on phones (touch drag), pause on hover, focus and off screen, and stop under reduced motion.
 - One `h1`, landmarks, real buttons and links, `alt` + width + height on images, `:focus-visible`, 4.5:1 contrast, reduced motion.
-- Done = `verify.mjs --set core` PASS and you have looked at the images.
+- Done = `verify.mjs --set core` PASS (its Behaviours block included) and you have looked at the images.
