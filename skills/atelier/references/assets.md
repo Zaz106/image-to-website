@@ -13,6 +13,8 @@ Order for every asset: **1 what the user gave → 2 what the site already has �
 4. `node scripts/assets.mjs pick <n> --to img/hero.webp --width 2560 --aspect 16/10 --focus 0.6,0.45` → WebP plus a half-size `-1x` copy and a `CREDITS.md` line. Widths: hero 2560, half-width figures 1600, cards 900–1200, avatars 160.
 5. Use the printed `srcset`. Hero: `fetchpriority="high"`, never lazy. Everything else: `loading="lazy" decoding="async"`, width and height set.
 
+**Figma input: the file is the source.** Its illustrations, icons, logos and photos are the real assets: export them (`download_assets`: SVG for vector art, the raw image fills for photos, PNG at 2x for flattened art) instead of searching for look-alikes. Mark exported illustrations `data-art` on the `<img>` so verify knows they're the design's own art, not drawn stand-ins (and that a crop by their card is intended). The Figma Starter plan caps MCP calls: pull one `get_design_context` per section and one `download_assets` per section node (it returns every raw image and SVG under it), not one call per image.
+
 Abstract backgrounds (gradients, glows) that are clearly CSS in the reference stay CSS. Product UI stays HTML (patterns.md). Everything photographic is a real photo.
 
 ## Logos
