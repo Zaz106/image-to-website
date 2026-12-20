@@ -38,7 +38,7 @@ flowchart TD
   end
   B3 --> V1
   subgraph S6["6 Verify loop"]
-    V1["verify.mjs: shots, checks, contact sheet, compare"] --> V2{"PASS and looks right?"}
+    V1["verify.mjs: shots, checks, motion, contact sheet, visual match"] --> V2{"PASS and looks right?"}
     V2 -- "no, under 5 loops" --> V3["Fix FAILs, then what the images show"] --> V1
   end
   V2 -- yes --> OUT[/"7 Report: built, found, inferred, snapped, warnings"/]
@@ -59,7 +59,9 @@ sequenceDiagram
     V->>V: overflow, stray scrollbars, placeholders, fonts, 4px spacing, tap targets, h1, card rows, drag and arrows, gutters, heading sizes
     V->>B: open the mobile menu, press Escape
   end
+  V->>B: motion on: run behaviours, check first paint, reveals, transitions, hovers
   V->>V: contact.png (every size) and compare.png (sections matched to the reference)
+  V->>V: match.mjs: per-section visual match, where it differs, box sizes vs the reference, match-NN.png
   V-->>A: report.md, exit 1 on any FAIL
   A->>A: fix, measure.mjs the section against the reference, edit
   A->>V: run again, then the core set before done

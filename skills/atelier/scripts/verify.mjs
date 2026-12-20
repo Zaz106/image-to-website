@@ -13,11 +13,17 @@
  *   menu-WxH.png   the mobile menu opened, at the smallest size with a menu button
  * Behaviours (loops, tickers, autoplay tabs, count-ups, sequences) run once with motion on at the
  * widest size; --plan (default .atelier/page.plan.md) behaviour: lines must name attributes on the page.
+ * Motion (motion.mjs): first screen visible at once, one reveal style, no overdone hovers or transitions.
+ * With --ref, match.mjs scores each section's pixels against the reference and measures boxes:
+ *   match-NN.png   reference | build close-ups of the weakest sections, differing cells tinted
+ *   match.json     per-section scores, regions and box sizes
  * Exit 1 when any FAIL. Warnings don't fail the run but should be fixed or explained.
  */
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs, launch, serve, parseSizes, SIZE_SETS, workbench, bufToDataUrl, dataUrl, fromDataUrl } from "./lib.mjs";
+import { MATCH_FN, COLLECT_FN } from "./match.mjs";
+import { checkMotion } from "./motion.mjs";
 
 const args = parseArgs();
 if (!args.page) {
@@ -31,6 +37,7 @@ const sectionSel = args.sections || "body > header, main > section, main > *, bo
 const server = await serve(args.page);
 const url = server.url;
 const designW = parseInt(args["design-width"] || "1920", 10);
+const MATCH_WARN = parseInt(args["match-warn"] || "85", 10); // per-section visual match bar, % (15 lower for low-res refs)
 
 const browser = await launch();
 const results = [];
@@ -374,6 +381,9 @@ const behaviour = [];
   await ctx.close();
 }
 
+// Motion (references/motion.md): quiet and consistent, checked with motion on at the widest size.
+const motion = await checkMotion(browser, url, sizes.reduce((a, b) => (b[0] > a[0] ? b : a)));
+
 // Contact sheet and reference compare, drawn on a canvas.
 const bench = await workbench(browser);
 const colW = 260;
@@ -398,6 +408,7 @@ const contact = await bench.evaluate(async ({ shots, colW }) => {
 writeFileSync(join(out, "contact.png"), fromDataUrl(contact));
 
 let compareLines = [];
+let matchSummary = null;
 if (args.ref && existsSync(args.ref)) {
   // Compare at the size nearest the reference's design width (1920 by default).
   const refW = parseInt(args["design-width"] || "1920", 10);
@@ -405,6 +416,14 @@ if (args.ref && existsSync(args.ref)) {
   const ctx = await browser.newContext({ viewport: { width: shot.w, height: shot.h }, reducedMotion: "reduce" });
   const p = await ctx.newPage();
   await p.goto(url, { waitUntil: "networkidle" });
+  // Lay the page out at exactly the design width with no scrollbar, as a design frame is: a 1440
+  // frame vs 1425px of content skews every box, and a full-page shot drops the scrollbar anyway.
+  await p.addStyleTag({ content: "html { scrollbar-width: none !important; } ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }" });
+  await p.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
+  await p.evaluate(() => document.querySelectorAll("img[loading=lazy]").forEach((i) => (i.loading = "eager")));
+  await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, 0); });
+  await p.waitForLoadState("networkidle").catch(() => {});
+  await p.waitForTimeout(150);
   const secs = await p.$$eval(sectionSel, (els) => {
     const seen = new Set();
     const generic = /^(section|container|wrapper|block)$/i;
@@ -419,6 +438,8 @@ if (args.ref && existsSync(args.ref)) {
     // Drop overlays (a header sitting on the hero): anything mostly inside a taller neighbour.
     return list.filter((a) => !list.some((b) => b !== a && b.h > a.h && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > a.h * 0.5));
   });
+  const pageInfo = await p.evaluate(COLLECT_FN);
+  const matchBuf = await p.screenshot({ fullPage: true, clip: { x: 0, y: 0, width: shot.w, height: await p.evaluate(() => document.documentElement.scrollHeight) } });
   await ctx.close();
   const cmp = await bench.evaluate(async ({ ref, build, buildW, secs }) => {
     const [ri, bi] = await Promise.all([loadImg(ref), loadImg(build)]);
@@ -467,19 +488,40 @@ if (args.ref && existsSync(args.ref)) {
       g.fillStyle = "rgba(255,0,80,.85)"; g.fillRect(W + 16, 24 + y0, W, 1); g.fillRect(0, 24 + best.ry0, W, 1);
       g.font = "bold 10px sans-serif"; g.fillText(String(idx + 1), W + 18, 24 + y0 + 11); g.fillText(String(idx + 1), 2, 24 + best.ry0 + 11);
       const ca = avg(BS, y0, y0 + L), cb = avg(RS, best.ry0, best.ry0 + best.RL);
-      rows.push({ name: s.name, buildH: Math.round(s.h), refH: Math.round(best.RL / k), sim: Math.round(100 * score(y0, L, best.ry0, best.RL)), tone: Math.round(Math.hypot(ca[0] - cb[0], ca[1] - cb[1], ca[2] - cb[2])) });
+      rows.push({ name: s.name, y: s.y, h: s.h, ry0f: best.ry0 / rh, RLf: best.RL / rh, buildH: Math.round(s.h), refH: Math.round(best.RL / k), sim: Math.round(100 * score(y0, L, best.ry0, best.RL)), tone: Math.round(Math.hypot(ca[0] - cb[0], ca[1] - cb[1], ca[2] - cb[2])) });
     });
-    return { url: c.toDataURL("image/png"), rows, heightRatio: +(bh / rh).toFixed(2) };
-  }, { ref: dataUrl(args.ref), build: bufToDataUrl(shot.buf), buildW: shot.w, secs });
+    return { url: c.toDataURL("image/png"), rows, heightRatio: +(bh / rh).toFixed(2), W, bh };
+  }, { ref: dataUrl(args.ref), build: bufToDataUrl(matchBuf), buildW: shot.w, secs });
+  // Pixel match per section (match.mjs): structure score, where it differs, box sizes.
+  const refUrl = dataUrl(args.ref), buildUrl = bufToDataUrl(matchBuf);
+  const m = await bench.evaluate(MATCH_FN, { ref: refUrl, build: buildUrl, buildW: shot.w, secs: cmp.rows.map(({ name, y, h, ry0f, RLf }) => ({ name, y, h, ry0f, RLf })), ...pageInfo, maxW: 1200 });
+  cmp.rows.forEach((r, i) => { r.match = m.rows[i].score; r.regions = m.rows[i].regions; r.refH0 = r.refH; r.refH = m.rows[i].refH; });
+  const bar = m.lowRes ? MATCH_WARN - 15 : MATCH_WARN;
+  // Tint the cells that differ on the build side of compare.png.
+  cmp.url = await bench.evaluate(async ({ url, heat, W, bh }) => {
+    const im = await loadImg(url), c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const g = c.getContext("2d"); g.drawImage(im, 0, 0); g.fillStyle = "rgba(255,0,80,.35)";
+    for (const h of heat) g.fillRect(W + 16 + h.x * W, 24 + h.y * bh, Math.max(1, h.s * W), Math.max(1, h.s * W));
+    return c.toDataURL("image/png");
+  }, { url: cmp.url, heat: m.heat, W: cmp.W, bh: cmp.bh });
   writeFileSync(join(out, "compare.png"), fromDataUrl(cmp.url));
+  if (process.env.ATELIER_DEBUG) writeFileSync(join(out, "match-build.png"), matchBuf);
+  writeFileSync(join(out, "match.json"), JSON.stringify({ rows: m.rows, boxes: m.boxes }, null, 1));
+  m.crops.forEach((c, i) => writeFileSync(join(out, `match-${String(i + 1).padStart(2, "0")}.png`), fromDataUrl(c.url)));
+  const offBoxes = m.boxes.filter((b) => b.w && (Math.abs(b.w / b.rw - 1) > 0.08 || Math.abs(b.h / b.rh - 1) > 0.08) && Math.max(Math.abs(b.w - b.rw), Math.abs(b.h - b.rh)) >= 4);
+  const okBoxes = m.boxes.filter((b) => b.w).length;
+  const scored = cmp.rows.filter((r) => r.match != null);
+  const pageMatch = Math.round(scored.reduce((a, r) => a + r.match * r.buildH, 0) / Math.max(1, scored.reduce((a, r) => a + r.buildH, 0)));
+  const lowSecs = scored.filter((r) => r.match < bar);
+  matchSummary = { pageMatch, offBoxes, okBoxes, crops: m.crops.length, rows: cmp.rows, bar, lowRes: m.lowRes, warnN: lowSecs.length + offBoxes.length };
   compareLines = [
     `## Compare at ${shot.w}px vs reference`,
     `page height vs reference: x${cmp.heightRatio} ${Math.abs(cmp.heightRatio - 1) > 0.08 ? "WARN (sections too tall/short, see compare.png)" : "ok"}`,
     "",
     "Section heights in build px; ref = the matching stretch of the reference at the same width.",
-    "| # | section | build | ref | ratio | similarity | tone Δ |",
+    "| # | section | build | ref | ratio | match | tone Δ |",
     "|---|---|---|---|---|---|---|",
-    ...cmp.rows.map((r, i) => { const q = r.buildH / Math.max(1, r.refH); return `| ${i + 1} | ${r.name} | ${r.buildH} | ${r.refH} | ${q.toFixed(2)}${q < 0.8 || q > 1.25 ? " ⚠" : ""} | ${r.sim}% | ${r.tone}${r.tone > 40 ? " ⚠" : ""} |`; }),
+    ...cmp.rows.map((r, i) => { const q = r.buildH / Math.max(1, r.refH); return `| ${i + 1} | ${r.name} | ${r.buildH} | ${r.refH} | ${q.toFixed(2)}${q < 0.92 || q > 1.08 ? " ⚠" : ""} | ${r.match == null ? "photo" : `${r.match}%${r.match < matchSummary.bar ? " ⚠" : ""}`} | ${r.tone}${r.tone > 40 ? " ⚠" : ""} |`; }),
     ...(() => {
       const qs = cmp.rows.map((r) => r.buildH / Math.max(1, r.refH)).sort((a, b) => a - b);
       const med = qs[Math.floor(qs.length / 2)];
@@ -488,24 +530,33 @@ if (args.ref && existsSync(args.ref)) {
       return ["", `Most sections are x${med.toFixed(2)} the reference. Either the reference was designed ~${guess}px wide (re-run with --design-width ${guess} --sizes ${guess}x900 to compare there) or vertical spacing is off by that factor across the page.`];
     })(),
     "",
-    "Similarity is a coarse colour/layout score at 480px, not a pixel match. Use it to find the section that drifts, then look at compare.png.",
+    "",
+    `Visual match: ${matchSummary.pageMatch}% for the page; the bar is ${matchSummary.bar}% per section${matchSummary.lowRes ? " (lowered: the reference is low-res, so text is mush in it)" : ""}. Match is pixel structure (SSIM on 16px cells, each may slide 2px, so height drift counts in the ratio column, not here). Photos are left out (stand-ins can't match); "photo" = too little else to score.`,
+    ...cmp.rows.filter((r) => r.match != null && r.match < matchSummary.bar && r.regions.length).flatMap((r) => [`- ${r.name} ${r.match}%: differs most at ${r.regions.map((g) => `${g.label || "?"} (x ${g.x}, y ${g.y} in the section, ${g.w}x${g.h})`).join("; ")}`]),
+    ...(matchSummary.crops ? [`Close-ups of the ${matchSummary.crops} weakest section(s): match-01.png… (reference | build, differing cells tinted, off-size boxes outlined). Open them before changing code.`] : []),
+    "",
+    `### Boxes vs reference (${matchSummary.okBoxes} found in both, ${matchSummary.offBoxes.length} off by more than 8%${matchSummary.lowRes ? "; approximate, low-res reference" : ""})`,
+    "Each box's edges found in the reference by the same scan as in the build. Size the box to the reference (padding, min-height), not the font.",
+    ...(matchSummary.offBoxes.length ? ["| box | section | build | ref | x |", "|---|---|---|---|---|", ...matchSummary.offBoxes.slice(0, 12).map((b) => `| ${b.label} | ${b.section} | ${b.w}x${b.h} | ${b.bigger ? "≥" : ""}${b.axes.includes("w") ? b.rw : "?"}x${b.axes.includes("h") ? b.rh : "?"} | ${[b.axes.includes("w") ? `w x${(b.w / b.rw).toFixed(2)}` : "", b.axes.includes("h") ? `h x${(b.h / b.rh).toFixed(2)}` : "", b.dx ? `${b.dx > 0 ? "+" : ""}${b.dx}px across` : ""].filter(Boolean).join(", ")} |`)] : ["All boxes found in the reference are within 8% of its size."]),
   ];
 }
 await browser.close();
 server.close();
 
 const failN = results.reduce((n, r) => n + r.fails.length, 0) + behaviour.filter((l) => l.startsWith("FAIL")).length;
-const warnN = results.reduce((n, r) => n + r.warns.length, 0);
+const warnN = results.reduce((n, r) => n + r.warns.length, 0) + motion.warns.length;
 // Copy the agent had to write (hidden tab panels, accordion answers): marked data-copy="draft".
 const draftN = /^https?:/.test(args.page) ? 0 : (readFileSync(args.page, "utf8").match(/data-copy="draft"/g) || []).length;
 const draftLines = draftN ? [`Draft copy: ${draftN} element(s) marked data-copy="draft" (states the reference doesn't show). List them in the report for the user to replace.`, ""] : [];
 const report = [
   `# verify ${args.page}`,
   `${failN ? "FAIL" : "PASS"}: ${failN} fail, ${warnN} warn across ${results.length} sizes. Look at contact.png${args.ref ? " and compare.png" : ""}.`,
+  ...(matchSummary ? [`Visual match ${matchSummary.pageMatch}%: ${matchSummary.warnN ? `${matchSummary.warnN} section(s)/box(es) below the bar, see "Compare" below and match-NN.png` : "every section at the bar, every box within 8%"}.`] : []),
   "",
   ...results.flatMap((r) => (r.fails.length || r.warns.length) ? [`## ${r.w}x${r.h} (${r.height}px tall)`, ...r.fails.map((f) => `- FAIL ${f}`), ...r.warns.map((x) => `- warn ${x}`), ""] : [`## ${r.w}x${r.h} ok`]),
   "",
   ...(behaviour.length ? ["## Behaviours (motion on, widest size)", ...behaviour.map((l) => `- ${l}`), ""] : []),
+  "## Motion (motion on, widest size)", ...motion.warns.map((l) => `- warn ${l}`), ...motion.notes.map((l) => `- ${l}`), "",
   ...draftLines,
   ...compareLines,
 ];

@@ -152,6 +152,7 @@ ul { list-style: none; padding: 0; }
 .personSocial { position: absolute; top: 2.25rem; right: 2rem; width: 2.625rem; height: 2.625rem; display: grid; place-items: center; transition: transform var(--dur-fast) var(--ease); }
 .personSocial:hover { transform: scale(1.08); }
 .teamMore { display: flex; justify-content: flex-end; margin-top: 2.5rem; }
+.teamMore .btn { min-width: 17rem; } /* the reference button is 271px wide (verify: Boxes vs reference) */
 @media (min-width: 769px) { .teamGrid.swipe { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
 @media (max-width: 1024px) and (min-width: 769px) { .teamGrid.swipe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
 @media (max-width: 768px) { .teamGrid .person { padding: 2rem 1.5rem; } .personSocial { top: 1.75rem; right: 1.25rem; } .teamMore { justify-content: stretch; } .teamMore .btn { width: 100%; } }
