@@ -1,0 +1,53 @@
+/* Positivus tokens. Design width 1440 (Figma frame "Home"). 1rem = 16px at 1440. */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f3f3f3;     /* Grey */
+  --color-text: #000000;        /* Black */
+  --color-dark: #191a23;        /* Dark */
+  --color-dark-2: #292a32;      /* newsletter box */
+  --color-muted: #898989;       /* placeholders */
+  --color-line: #191a23;
+  --color-accent: #b9ff66;      /* Green */
+  --color-accent-hover: #a8f04f;
+  --color-on-accent: #000000;
+  --color-inverse-bg: #191a23;
+  --color-inverse-text: #ffffff;
+  --color-focus: #2b6cff;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --weight-display: 500;
+  --tracking-display: 0;
+  --text-display: 3.75rem;  /* 60  h1 */
+  --text-number: 3.75rem;   /* 60  process numbers */
+  --text-h2: 2.5rem;        /* 40  section labels */
+  --text-h3: 1.875rem;      /* 30  card titles */
+  --text-h4: 1.25rem;       /* 20  names, footer label */
+  --text-lead: 1.25rem;     /* 20  hero text, buttons, nav */
+  --text-body: 1.125rem;    /* 18  p */
+  --text-small: 1rem;       /* 16  field labels */
+
+  --container: 90rem;       /* 1440 */
+  --gutter: 6.25rem;        /* 100 */
+  --section-gap: 8.75rem;   /* 140 between sections */
+  --head-gap: 5rem;         /* 80 section heading -> content */
+  --gap-cards: 2.5rem;      /* 40 */
+  --pad-card: 3rem;         /* 48 (50 in Figma) */
+
+  --radius-card: 2.75rem;   /* 44 (45 in Figma) */
+  --radius-button: 0.875rem;/* 14 */
+  --radius-label: 0.5rem;   /* 8 (7 in Figma) */
+  --shadow-card: 0 0.3125rem 0 var(--color-dark); /* the design's hard 5px drop */
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-slow: 700ms;
+}
+/* Fluid display and h2 from 1024 to 1440. */
+@media (max-width: 1440px) { :root { --text-display: clamp(3rem, 1.154rem + 2.885vw, 3.75rem); --text-h2: clamp(2.25rem, 1.865rem + 0.962vw, 2.5rem); --text-number: clamp(3rem, 1.154rem + 2.885vw, 3.75rem); } }
+@media (max-width: 1280px) { :root { --gutter: 3rem; } }
+@media (max-width: 1024px) { :root { --gutter: 2rem; --section-gap: 6rem; --head-gap: 3rem; --gap-cards: 1.5rem; --text-h3: 1.625rem; } }
+@media (max-width: 768px)  { :root { --section-gap: 5rem; --head-gap: 2.5rem; --radius-card: 2rem; --pad-card: 2rem; --text-number: 2.5rem; } }
+@media (max-width: 480px)  { :root { --gutter: 1.25rem; --text-display: 2.75rem; --text-h2: 2.25rem; --text-h3: 1.5rem; --text-lead: 1.125rem; --section-gap: 4rem; --pad-card: 1.5rem; --radius-card: 1.75rem; } }
+@media (max-width: 360px)  { :root { --gutter: 1rem; --text-display: 2.5rem; --text-h2: 2rem; } }

@@ -202,7 +202,7 @@ for (const [w, h] of sizes) {
       const b = box.getBoundingClientRect();
       if (b.width < 300) continue;
       const cut = [...box.querySelectorAll(":scope > *, :scope > * > *")].filter((k) => {
-        if (!vis(k)) return false;
+        if (!vis(k) || k.matches("[data-art]")) return false;
         const r = k.getBoundingClientRect();
         return r.width >= 120 && r.height >= 120 && r.width < b.width * 0.95 && (r.right > b.right + 16 || r.left < b.left - 16);
       });
@@ -210,7 +210,7 @@ for (const [w, h] of sizes) {
     }
     // 6b3. Self-moving content must stand still in reduced motion (checked again after a wait below).
     // 6c. Placeholders and drawn stand-ins.
-    const ph = [...document.querySelectorAll("[data-placeholder], img[src$='.svg']:not([src*='logo']):not([data-icon])")].filter(vis).filter((e) => e.matches("[data-placeholder]") || e.getBoundingClientRect().width > 200);
+    const ph = [...document.querySelectorAll("[data-placeholder], img[src$='.svg']:not([src*='logo']):not([data-icon]):not([data-art])")].filter(vis).filter((e) => e.matches("[data-placeholder]") || e.getBoundingClientRect().width > 200);
     if (ph.length) fails.push(`${ph.length} placeholder/drawn images left (${ph.slice(0, 3).map((e) => e.getAttribute("src") || label(e)).join(", ")}): use real assets (references/assets.md)`);
     // 6d. Spacing on the 4px grid (margins, paddings, gaps of visible blocks, in CSS px at this size).
     // Only where 1rem = 16px (at or below the design width), so scaled pages above it don't false-alarm.

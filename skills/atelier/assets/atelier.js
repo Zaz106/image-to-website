@@ -174,6 +174,8 @@
   // the items. Items are cloned until the track is seamless at any width.
   //   data-speed="32"      px per second of drift (0 = still). Negative drifts right.
   //   data-offset="0.5"    start shifted left by this many item widths (match the reference frame)
+  //   data-center          rest with an item centred in the window (a centred slider); arrows, dots,
+  //                        drag and resize keep it centred. Overrides data-offset.
   //   data-drag            mouse/touch drag with momentum (touch keeps vertical page scroll)
   //   data-snap            settle on an item edge after drag or arrows (sliders, not marquees)
   //   data-autoplay="5000" step one item every N ms (a paging slider, not a drift)
@@ -189,7 +191,7 @@
     const speed0 = reduce ? 0 : parseFloat(vp.dataset.speed || "0");
     const autoplay = reduce ? 0 : parseInt(vp.dataset.autoplay || "0", 10);
     const snap = vp.hasAttribute("data-snap");
-    let setW = 0, step = 0, x = 0, v = 0, speed = speed0, hover = false, focus = false, paused = false, visible = true;
+    let setW = 0, step = 0, base = 0, x = 0, v = 0, speed = speed0, hover = false, focus = false, paused = false, visible = true;
     let tween = null, drag = null, last = 0, sinceUser = 0;
     const measure = () => {
       track.querySelectorAll("[data-clone]").forEach((c) => c.remove());
@@ -197,6 +199,7 @@
       const w = items.reduce((a, it) => a + it.getBoundingClientRect().width, 0) + gap * n;
       setW = w;
       step = items[0].getBoundingClientRect().width + gap;
+      base = vp.hasAttribute("data-center") ? -(vp.clientWidth - items[0].getBoundingClientRect().width) / 2 : parseFloat(vp.dataset.offset || "0") * step;
       const copies = Math.max(1, Math.ceil((vp.clientWidth + step) / Math.max(1, w)));
       for (let k = 0; k < copies; k++) items.forEach((it) => track.append(cloneOf(it)));
     };
@@ -211,7 +214,7 @@
         const b = document.createElement("button");
         b.type = "button";
         b.setAttribute("aria-label", `Slide ${i + 1} of ${n}`);
-        b.addEventListener("click", () => { sinceUser = 0; const cur = Math.round(x / step); const d = ((i - (((cur % n) + n) % n)) + n) % n; go((d > n / 2 ? d - n : d)); });
+        b.addEventListener("click", () => { sinceUser = 0; const cur = Math.round((x - base) / step); const d = ((i - (((cur % n) + n) % n)) + n) % n; go((d > n / 2 ? d - n : d)); });
         dotsBox.append(b);
         return b;
       });
@@ -219,14 +222,14 @@
     let lastDot = -1;
     function dots() {
       if (!dotBtns.length || !step) return;
-      const i = ((Math.round(x / step) % n) + n) % n;
+      const i = ((Math.round((x - base) / step) % n) + n) % n;
       if (i === lastDot) return;
       lastDot = i;
       dotBtns.forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
     }
     const to = (target, ms = 650) => { tween = { from: x, to: target, t0: performance.now(), ms: reduce ? 1 : ms }; wake(); };
-    const go = (d) => { const base = tween ? tween.to : x; to(Math.round(base / step) * step + d * step); };
-    const settle = () => { if (snap && step) to(Math.round((x + v * 0.25) / step) * step, 500); v = 0; };
+    const go = (d) => { const b = tween ? tween.to : x; to(Math.round((b - base) / step) * step + base + d * step); };
+    const settle = () => { if (snap && step) to(Math.round((x + v * 0.25 - base) / step) * step + base, 500); v = 0; };
     let raf = 0;
     const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     function tick(now) {
@@ -249,7 +252,7 @@
       if (tween || drag || Math.abs(v) > 5 || Math.abs(speed) > 0.5 || (!still && (speed0 || autoplay))) raf = requestAnimationFrame(tick);
     }
     measure();
-    x = parseFloat(vp.dataset.offset || "0") * step;
+    x = base;
     render();
     if (speed0 || autoplay) motionToggle(vp, (p) => { paused = p; wake(); });
     vp.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = true; } });
@@ -306,13 +309,13 @@
     new ResizeObserver(() => {
       if (vp.clientWidth === w0) return;
       w0 = vp.clientWidth;
-      const k = step ? x / step : 0;
+      const k = step ? (x - base) / step : 0;
       measure();
-      x = k * step;
+      x = base + k * step;
       render();
       wake();
     }).observe(vp);
-    addEventListener("load", () => { const k = step ? x / step : 0; measure(); x = k * step; render(); }, { once: true });
+    addEventListener("load", () => { const k = step ? (x - base) / step : 0; measure(); x = base + k * step; render(); }, { once: true });
     wake();
   });
 
