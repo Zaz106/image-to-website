@@ -1,0 +1,64 @@
+/* Solace tokens. Measured from the Bloom shot (design width 1440, gutter 40), snapped to the 4px scale. */
+:root {
+  /* colour */
+  --color-bg: #ffffff;
+  --color-surface: #f8f7fb;      /* review cards */
+  --color-text: #161618;
+  --color-muted: #5d5b66;
+  --color-faint: #b9b7c2;        /* (01-08) section counters */
+  --color-line: #ebe8f2;
+  --color-chip: #ebe6f9;         /* lavender tag on white */
+  --color-violet-1: #9775e5;     /* services panel, top */
+  --color-violet-2: #b69bea;
+  --color-violet-3: #efe4f8;     /* panel, bottom-right */
+  --color-violet-ink: #7a6fa3;   /* header pill */
+  --color-lime: #c2d03b;         /* the dot in every pill */
+  --color-accent: #161618;       /* dark pill */
+  --color-accent-hover: #34323a;
+  --color-on-accent: #ffffff;
+  --color-focus: #6a4fd6;
+
+  /* type */
+  --font-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", "Times New Roman", serif;
+  --weight-display: 500;
+  --tracking-display: -0.02em;
+  --text-display: 6rem;      /* 96: hero h1 */
+  --text-statement: 4.5rem;  /* 72: experts band, closing CTA */
+  --text-stat: 5rem;         /* 80: about numbers */
+  --text-h2: 2.75rem;        /* 44 */
+  --text-h3: 1.75rem;        /* 28: service rows */
+  --text-quote: 1.375rem;    /* 22: review text */
+  --text-eyebrow: 1.625rem;  /* 26: serif section labels */
+  --text-lead: 1.25rem;      /* 20 */
+  --text-body: 1rem;         /* 16 */
+  --text-small: 0.875rem;    /* 14 */
+
+  /* space and layout */
+  --container: 90rem;        /* 1440 */
+  --gutter: 2.5rem;          /* 40 */
+  --inset: 0.75rem;          /* 12: rounded panels sit this far from the screen edge */
+  --col-2: 29rem;            /* 464: right column starts at 504 = gutter + 464 */
+  --section-y: 6rem;         /* 96 */
+  --gap-cards: 1.5rem;       /* 24 */
+  --stack: 1.5rem;
+
+  /* shape */
+  --radius-panel: 1.5rem;    /* 24 */
+  --radius-card: 1rem;       /* 16 */
+  --radius-button: 999px;
+  --pill-lg: 3.5rem;         /* 56 */
+  --pill-sm: 3rem;           /* 48 */
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-slow: 800ms;
+}
+@media (max-width: 1280px) { :root { --text-display: 5rem; --text-statement: 4rem; --text-stat: 4.5rem; --col-2: 24rem; } }
+@media (max-width: 1024px) { :root { --gutter: 2rem; --text-display: 4rem; --text-statement: 3.25rem; --text-stat: 4rem; --text-h2: 2.5rem; --section-y: 5rem; --col-2: 0rem; } }
+@media (max-width: 768px)  { :root { --text-display: 3.25rem; --text-statement: 2.75rem; --text-stat: 3.5rem; --text-h2: 2.125rem; --text-h3: 1.5rem; --text-quote: 1.25rem; --text-eyebrow: 1.5rem; --section-y: 4rem; --gap-cards: 1rem; --inset: 0.5rem; } }
+@media (max-width: 480px)  { :root { --gutter: 1.25rem; --text-display: 2.75rem; --text-statement: 2.375rem; --text-h2: 1.875rem; --text-lead: 1.125rem; --section-y: 3.5rem; --radius-panel: 1.25rem; } }
+@media (max-width: 360px)  { :root { --gutter: 1rem; --text-display: 2.375rem; --text-statement: 2.125rem; --text-h2: 1.75rem; } }

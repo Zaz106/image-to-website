@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solace · Mental health clinic</title>
+  <meta name="description" content="A modern mental health clinic that helps individuals grow, heal, and thrive emotionally.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/instrument-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="page.css">
+  <script src="atelier.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <a class="srOnly" href="#main">Skip to content</a>
+
+  <header class="siteHeader">
+    <div class="headerInner">
+      <a class="logo" href="#" aria-label="Solace home">Solace</a>
+      <nav class="headerNav" aria-label="Main">
+        <ul>
+          <li data-dropdown>
+            <button type="button" aria-expanded="false" aria-controls="dd-services">Services <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="currentColor"/></svg></button>
+            <ul class="ddPanel" id="dd-services">
+              <li><a href="#services">Individual therapy</a></li>
+              <li><a href="#services">Couples</a></li>
+              <li><a href="#services">Online therapy</a></li>
+              <li><a href="#services">Group sessions</a></li>
+            </ul>
+          </li>
+          <li data-dropdown>
+            <button type="button" aria-expanded="false" aria-controls="dd-resources">Resources <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="currentColor"/></svg></button>
+            <ul class="ddPanel" id="dd-resources">
+              <li><a href="#blog">Blog</a></li>
+              <li><a href="#reviews">Patient stories</a></li>
+              <li><a href="#">Self-help guides</a></li>
+            </ul>
+          </li>
+          <li data-dropdown>
+            <button type="button" aria-expanded="false" aria-controls="dd-about">About us <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="currentColor"/></svg></button>
+            <ul class="ddPanel" id="dd-about">
+              <li><a href="#about">Our clinic</a></li>
+              <li><a href="#team">Specialists</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+        </ul>
+      </nav>
+      <a class="headerCta" href="#book">Book Consultation</a>
+      <button class="menuButton" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu">Menu</button>
+    </div>
+    <div class="menuPanel" id="menu">
+      <nav aria-label="Mobile">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#blog">Resources</a></li>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+        </ul>
+      </nav>
+      <a class="pill pillLight" href="#book"><span class="pillDot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 02 Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="heroCard">
+        <img class="heroImg" src="img/hero.webp" srcset="img/hero-1x.webp 1280w, img/hero.webp 2560w" sizes="100vw" width="2560" height="1600" alt="" fetchpriority="high">
+        <div class="heroContent">
+          <h1 class="display" id="hero-title"><span class="line"><span>Grow through</span></span> <span class="line"><span>what you go through</span></span></h1>
+          <p class="heroLead">A modern mental health clinic that focuses on helping individuals grow, heal, and thrive emotionally.</p>
+          <a class="pill pillLight" href="#book"><span class="pillDot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Book Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 About -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container split">
+        <p class="label" data-reveal>About us <span>(01-08)</span></p>
+        <h2 class="h2" id="about-title" data-reveal>A modern mental health clinic that focuses on helping individuals grow, heal, and thrive emotionally</h2>
+      </div>
+      <div class="container stats">
+        <div class="stat" data-reveal>
+          <p class="statNum" data-count>4 983</p>
+          <h3>Sessions held</h3>
+          <p>Therapy sessions completed</p>
+        </div>
+        <div class="stat" data-reveal style="--i:1">
+          <p class="statNum" data-count>97%</p>
+          <h3>Clients are expected</h3>
+          <p>To feel a positive shift from the first session</p>
+        </div>
+        <div class="stat" data-reveal style="--i:2">
+          <p class="statNum" data-count>189</p>
+          <h3>Specialists</h3>
+          <p>Verified specialists on the platform</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Services -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="panel panelViolet">
+        <div class="split">
+          <div class="splitSide">
+            <p class="label labelOnDark">Our Services <span>(02-08)</span></p>
+            <a class="pill pillLight pillSm" href="#services"><span class="pillDot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>View All Services</a>
+          </div>
+          <div class="splitMain">
+            <h2 class="h2" id="services-title" data-reveal>Find the right kind of support for whatever you’re facing</h2>
+            <ul class="chips" aria-label="What we help with" data-reveal>
+              <li>Irritability</li><li>Panic attacks</li><li>Emotional burnout</li><li>Depressive states</li><li>Anxiety</li><li>Self-esteem and self-worth</li><li>Intrusive thoughts and rituals</li><li class="chipMore"><a href="#services">+24 more</a></li>
+            </ul>
+            <div class="accordion" data-accordion>
+              <div class="svcRow isOpen">
+                <h3><button type="button" aria-expanded="true" aria-controls="svc-1" id="svc-1-btn">Individual Therapy</button></h3>
+                <div class="svcPanel" id="svc-1" role="region" aria-labelledby="svc-1-btn"><div><p>Individual therapy is your personal space to pause, reflect, and feel truly heard. Whether you’re going through a tough time or simply want to understand yourself better, we’re here to support you with care and without judgment.</p></div></div>
+                <span class="svcArrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="svcRow">
+                <h3><button type="button" aria-expanded="false" aria-controls="svc-2" id="svc-2-btn">Couples</button></h3>
+                <div class="svcPanel" id="svc-2" role="region" aria-labelledby="svc-2-btn"><div><p data-copy="draft">Couples therapy gives you both a calm place to listen, be heard and find a way forward together, whether you want to reconnect or work through a hard season.</p></div></div>
+                <span class="svcArrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="svcRow">
+                <h3><button type="button" aria-expanded="false" aria-controls="svc-3" id="svc-3-btn">Online Therapy</button></h3>
+                <div class="svcPanel" id="svc-3" role="region" aria-labelledby="svc-3-btn"><div><p data-copy="draft">The same care from wherever you feel most at ease. Meet your specialist by video at a time that suits you, with no commute and no waiting room.</p></div></div>
+                <span class="svcArrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="svcRow">
+                <h3><button type="button" aria-expanded="false" aria-controls="svc-4" id="svc-4-btn">Group Sessions</button></h3>
+                <div class="svcPanel" id="svc-4" role="region" aria-labelledby="svc-4-btn"><div><p data-copy="draft">Small, guided groups where people facing similar challenges share, learn and grow together, led by one of our experienced therapists.</p></div></div>
+                <span class="svcArrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Reviews -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container split">
+        <p class="label" data-reveal>Testimonial <span>(03-08)</span></p>
+        <h2 class="h2" id="reviews-title" data-reveal>See how our specialists have helped people overcome challenges and improve their emotional wellbeing</h2>
+      </div>
+      <div class="swipeWrap reviewsRow">
+        <div class="ratingCard">
+          <p class="rating"><span>4.9</span><small>/ 5</small></p>
+          <div class="ratingBottom">
+            <div class="trusted">
+              <span class="faces" aria-hidden="true">
+                <img src="img/avatar-1.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+                <img src="img/avatar-2.webp" width="90" height="90" alt="" loading="lazy" decoding="async">
+                <img src="img/avatar-4.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+                <img src="img/avatar-3.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+                <span class="facesMore">+1k</span>
+              </span>
+              <p><strong>Trusted</strong> by clients worldwide</p>
+            </div>
+            <a class="pill pillDark pillSm" href="#reviews"><span class="pillDot pillDotWhite" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>View All Reviews</a>
+          </div>
+        </div>
+        <div class="loop reviewsLoop" data-loop data-drag data-snap data-autoplay="6000" tabindex="0" aria-label="Patient reviews">
+          <div class="loopTrack">
+            <article class="review">
+              <header><p class="who">Eddie<span>Jun 17, 2025</span></p><p class="stars" aria-label="5 out of 5">★★★★★</p></header>
+              <p class="quote">Lana helped me understand my thoughts more clearly. She was attentive and offered a fresh perspective. I'm grateful for her support and guidance!</p>
+              <ul class="tags"><li>Individual Therapy</li><li>Online Therapy</li></ul>
+            </article>
+            <article class="review">
+              <header><p class="who">John F.<span>Jun 12, 2025</span></p><p class="stars" aria-label="5 out of 5">★★★★★</p></header>
+              <p class="quote">I’ve been working with Mary for a few months. Therapy is challenging, but her support truly helps. We’re making steady progress. Highly recommend!</p>
+              <ul class="tags"><li>Panic attacks</li><li>Online Therapy</li></ul>
+            </article>
+            <article class="review">
+              <header><p class="who">Anna<span>Jun 10, 2025</span></p><p class="stars" aria-label="5 out of 5">★★★★★</p></header>
+              <p class="quote" data-copy="draft">I’ve been seeing my therapist for a few months now. It hasn’t always been easy, but every session helps. I finally feel like myself again.</p>
+              <ul class="tags"><li>Panic attacks</li><li>Anxiety</li></ul>
+            </article>
+            <article class="review">
+              <header><p class="who">Sophia M.<span>Jun 15, 2025</span></p><p class="stars" aria-label="5 out of 5">★★★★★</p></header>
+              <p class="quote">Dr. Carter helped me rebuild my confidence during a very difficult time. Her empathy and calm presence made every session feel safe and meaningful.</p>
+              <ul class="tags"><li>Anxiety</li><li>Online Therapy</li></ul>
+            </article>
+          </div>
+        </div>
+        <div class="dotsBar" data-dots aria-label="Choose review"></div>
+      </div>
+    </section>
+
+    <!-- 06 Experts band -->
+    <section class="experts" aria-labelledby="experts-title">
+      <div class="expertsScrub" data-scrub data-from="1" data-span="0.6">
+        <div class="expertsCard">
+          <img class="expertsImg" src="img/experts.webp" srcset="img/experts-1x.webp 1280w, img/experts.webp 2560w" sizes="100vw" width="2560" height="1440" alt="A client talking with her therapist in a bright, calm room" loading="lazy" decoding="async">
+          <div class="expertsContent">
+            <h2 class="hStatement" id="experts-title" data-reveal>Over 100 experts are ready to support you starting today</h2>
+            <a class="pill pillLight" href="#book" data-reveal style="--i:1"><span class="pillDot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Book Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Specialists -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="container split">
+        <div class="splitSide">
+          <p class="label" data-reveal>Our Specialist <span>(04-08)</span></p>
+          <a class="pill pillDark pillSm" href="#team"><span class="pillDot pillDotWhite" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>View All</a>
+        </div>
+        <h2 class="h2" id="team-title" data-reveal>Our Dedicated Mental Health Professionals Clinical Psychologist With 15+ Years Of Experience</h2>
+      </div>
+      <div class="container">
+        <div class="swipeWrap">
+          <div class="swipe teamRow" data-swipe>
+            <article class="person">
+              <img src="img/specialist-1.webp" width="534" height="667" alt="Portrait of Dr. Daniel Reyes, smiling" loading="lazy" decoding="async">
+              <h3 data-copy="draft">Dr. Daniel Reyes</h3>
+              <p data-copy="draft">Clinical Psychologist · 15 years</p>
+            </article>
+            <article class="person">
+              <img src="img/specialist-2.webp" srcset="img/specialist-2-1x.webp 500w, img/specialist-2.webp 1000w" sizes="(max-width: 768px) 85vw, 28rem" width="1000" height="1250" alt="Portrait of Dr. Hanna Lind, smiling" loading="lazy" decoding="async">
+              <h3 data-copy="draft">Dr. Hanna Lind</h3>
+              <p data-copy="draft">Family Therapist · 12 years</p>
+            </article>
+            <article class="person">
+              <img src="img/specialist-3.webp" srcset="img/specialist-3-1x.webp 500w, img/specialist-3.webp 1000w" sizes="(max-width: 768px) 85vw, 28rem" width="1000" height="1250" alt="Portrait of Dr. Emily Carter in a pink shirt" loading="lazy" decoding="async">
+              <h3>Dr. Emily Carter</h3>
+              <p>Child and Adolescent Psychologist · 5 years</p>
+            </article>
+          </div>
+          <div class="dots" data-dots></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Blog -->
+    <section class="section blog" id="blog" aria-labelledby="blog-title">
+      <div class="container split">
+        <p class="label" data-reveal>Blog <span>(05-08)</span></p>
+        <h2 class="h2" id="blog-title" data-reveal>Expert Insights on Mental Wellness</h2>
+      </div>
+      <div class="container">
+        <div class="swipeWrap">
+          <div class="loop blogLoop" data-loop data-drag data-snap tabindex="0" aria-label="Blog posts">
+            <div class="loopTrack">
+              <article class="post">
+                <img src="img/blog-1.webp" srcset="img/blog-1-1x.webp 500w, img/blog-1.webp 1000w" sizes="(max-width: 768px) 80vw, 28rem" width="1000" height="1167" alt="Two lounge chairs on a lawn in a green garden" loading="lazy" decoding="async">
+                <ul class="postTags"><li>Daily Life</li><li>Self Care</li></ul>
+                <div class="postCap">
+                  <p class="postMeta">11 Jan 2025 <span>5-8 mins read</span></p>
+                  <h3><a href="#">The positive Role of Consistency in Daily Life</a></h3>
+                  <span class="postGo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </article>
+              <article class="post">
+                <img src="img/blog-2.webp" srcset="img/blog-2-1x.webp 286w, img/blog-2.webp 572w" sizes="(max-width: 768px) 80vw, 28rem" width="572" height="667" alt="A pink water lily reflected in a pond" loading="lazy" decoding="async">
+                <ul class="postTags"><li>Daily Life</li><li>Self Care</li></ul>
+                <div class="postCap">
+                  <p class="postMeta">11 Jan 2025 <span>5-8 mins read</span></p>
+                  <h3><a href="#" data-copy="draft">Small Rituals That Calm an Anxious Mind</a></h3>
+                  <span class="postGo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </article>
+              <article class="post">
+                <img src="img/blog-3.webp" srcset="img/blog-3-1x.webp 500w, img/blog-3.webp 1000w" sizes="(max-width: 768px) 80vw, 28rem" width="1000" height="1167" alt="A meadow of wildflowers under a blue sky" loading="lazy" decoding="async">
+                <ul class="postTags"><li>Mindfulness</li></ul>
+                <div class="postCap">
+                  <p class="postMeta">4 Feb 2025 <span>4-6 mins read</span></p>
+                  <h3><a href="#" data-copy="draft">Why Time Outdoors Helps You Reset</a></h3>
+                  <span class="postGo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </article>
+              <article class="post">
+                <img src="img/blog-4.webp" srcset="img/blog-4-1x.webp 286w, img/blog-4.webp 572w" sizes="(max-width: 768px) 80vw, 28rem" width="572" height="667" alt="Lavender flowers in soft focus" loading="lazy" decoding="async">
+                <ul class="postTags"><li>Sleep</li><li>Self Care</li></ul>
+                <div class="postCap">
+                  <p class="postMeta">20 Feb 2025 <span>6-8 mins read</span></p>
+                  <h3><a href="#" data-copy="draft">Building an Evening Routine for Better Sleep</a></h3>
+                  <span class="postGo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="dotsBar" data-dots aria-label="Choose post"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Closing CTA -->
+    <section class="cta" id="book" aria-labelledby="cta-title">
+      <div class="panel panelSoft ctaPanel">
+        <h2 class="hStatement" id="cta-title" data-reveal>Schedule Your Session Today</h2>
+        <p class="ctaLead" data-reveal style="--i:1">Book an appointment with our handpicked mental health and wellness experts whenever or wherever you want!</p>
+        <a class="pill pillDark" href="#" data-reveal style="--i:2"><span class="pillDot pillDotWhite" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Book Consultation</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10 Footer (not in the shot: drafted in the page's own style) -->
+  <footer class="siteFooter" id="contacts">
+    <div class="container footerTop">
+      <div class="footerBrand">
+        <a class="logo logoDark" href="#" aria-label="Solace home">Solace</a>
+        <p data-copy="draft">A calm place to grow, heal and thrive.</p>
+      </div>
+      <nav class="footerCols" aria-label="Footer">
+        <div><h3>Services</h3><ul><li><a href="#services">Individual therapy</a></li><li><a href="#services">Couples</a></li><li><a href="#services">Online therapy</a></li><li><a href="#services">Group sessions</a></li></ul></div>
+        <div><h3>Resources</h3><ul><li><a href="#blog">Blog</a></li><li><a href="#reviews">Patient stories</a></li><li><a href="#">FAQ</a></li></ul></div>
+        <div><h3>About us</h3><ul><li><a href="#about">Our clinic</a></li><li><a href="#team">Specialists</a></li><li><a href="#">Careers</a></li></ul></div>
+        <div><h3>Contacts</h3><ul><li><a href="mailto:hello@example.com">hello@example.com</a></li><li><a href="tel:+10000000000">+1 (000) 000-0000</a></li><li>Mon–Sat, 8:00–20:00</li></ul></div>
+      </nav>
+    </div>
+    <div class="container footerLegal">
+      <p>© 2025 Solace. All rights reserved.</p>
+      <p><a href="#">Privacy policy</a> <a href="#">Terms of use</a></p>
+    </div>
+  </footer>
+</body>
+</html>
