@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/media/readme-banner-2400x800.png" alt="Atelier: one screenshot in, the same site out" width="100%"></p>
+<p align="center"><img src="brand/media/social-1280x640.png" alt="Atelier: one screenshot in, the same site out" width="100%"></p>
 
 # Atelier
 
@@ -9,7 +9,7 @@ you:    [drop landing-page.png] build this
 agent:  reads your project → measures the image → finds the real assets → builds → verify loop → report
 ```
 
-<p align="center"><img src="brand/media/compare-scroll.webp" alt="The same 736px screenshot built by Claude without a skill and with Atelier" width="100%"></p>
+<p align="center"><img src="brand/media/nura-compare.webp" alt="A planner landing page screenshot next to the page Atelier built from it" width="100%"></p>
 
 ## What it does
 
@@ -36,11 +36,19 @@ Needs Node 18+ and Playwright (`npm i -D playwright && npx playwright install ch
 
 Each built from one image, with no other input.
 
+`examples/nura/` is the strongest so far: a planner-app landing page from one 867px-wide phone screenshot (a Framer template, brand kept). Four agents built 14 sections in parallel from shared tokens and fonts, then the page was joined and checked as one. Visual match 83% at 1440, section heights within 1% of the reference, `verify.mjs` PASS.
+
+<p align="center"><img src="brand/media/nura-responsive.webp" alt="Nura resized live from 1440px down to a phone" width="100%"></p>
+
+`examples/positivus/` is a Figma test: a marketing-agency home page from a Community file link. Visual match 94% at 1440, the closest build yet.
+
 `examples/verra-law/` is a live-URL test: a boutique law firm's Webflow home page, captured with Playwright and the browser (brand renamed "Verra", placeholder address). The pinned hero grows its photo from a centred portrait to full screen as you scroll, text reveals line by line, photos drift in their frames, the team portraits stagger with parallax, the header gets a progressive blur, and the Menu button opens a layered split-screen menu. Literata and Hanken Grotesk stand in for the paid New Spirit and Halyard Display; 8 Pexels photos (CREDITS.md). Page height 6789px vs the reference's 6785px at 1440; `verify.mjs` PASS at 1920, 1024 and 390.
 
 `examples/halden-moore/` is the v2 behaviour test from a 586px-wide screenshot of a consulting-firm landing page (brand renamed "Halden Moore"). Every moving part the still implies is built: the hero cards drift as a seamless loop (drag to throw them), both logo rows are marquees, the problem cards are an infinite slider (arrows never stop, drag, dots on phones), the chat panels play in, the "how we move" list is a vertical ticker, the industries brighten as you scroll, the stats count up, the dark client cards drift, the testimonials slide from the gutter, the nav has dropdowns. `verify.mjs` passes with its Behaviours block all ok; section heights within 3% of the reference at 1440.
 
 `examples/institute-of-health/` is the from-scratch test from a 736px-wide screenshot of a health-education landing page (brand renamed "Institute of Vitality"). 16 Pexels photos, Host Grotesk for a paid Lay Grotesk, type sizes fitted from line widths, a focus carousel, tabs with a thumbnail strip, a bleed-right testimonial row with a progress line, and a no-JS accordion. `verify.mjs --set core` passes at all 8 sizes with 0 warnings.
+
+<p align="center"><img src="brand/media/velora-compare.jpg" alt="A 236px screenshot, Claude without a skill, and Claude with Atelier" width="100%"></p>
 
 `examples/parloa/` is the first test build from a 236px-wide screenshot of a SaaS landing page (brand renamed "Velora"). Real photos from Pexels, real logos from Wikimedia Commons, Newsreader + Geist self-hosted. `verify.mjs --set core` passes at all 8 sizes: see `.atelier/verify/contact.png` and `report.md`, and `img/CREDITS.md` for every asset's source.
 
