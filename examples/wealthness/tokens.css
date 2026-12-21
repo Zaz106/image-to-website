@@ -1,0 +1,66 @@
+/* Wealthness tokens: measured from the 1440 reference (2160px shot at 1.5x). */
+:root {
+  /* colour */
+  --color-bg: #ffffff;
+  --color-surface: #f8f8f8;
+  --color-peach: #fae6cb;
+  --color-text: #0a0a0a;
+  --color-muted: #555555;
+  --color-line: #d9d9d9;
+  --color-accent: #0a0a0a;
+  --color-accent-hover: #2e2e2e;
+  --color-on-accent: #ffffff;
+  --color-inverse-bg: #0a0a0a;
+  --color-inverse-text: #ffffff;
+  --color-glass: rgb(74 92 92 / 0.55);
+  --color-focus: #2b6cff;
+  --gradient-care: linear-gradient(to bottom, #f7f7f6 0%, #f8eee0 30%, var(--color-peach) 70%, #fbe5c7 100%);
+
+  /* type: Inter Tight, sizes from measure.mjs --fit at 1440 */
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --weight-display: 400;
+  --tracking-display: -0.04em;
+  --text-display: 16.75rem;  /* 268: hero wordmark */
+  --text-wordmark: 11.625rem; /* 186: footer wordmark */
+  --text-h2: 3.625rem;       /* 58 */
+  --text-lead: 2.75rem;      /* 44 */
+  --text-h3: 2.125rem;       /* 34 */
+  --text-label: 1.25rem;     /* 20 */
+  --text-body: 1.0625rem;    /* 17 */
+  --text-small: 0.9375rem;   /* 15 */
+  --text-fine: 0.875rem;     /* 14 */
+
+  /* space and layout */
+  --container: 90rem;   /* 1440 */
+  --gutter: 3rem;       /* 48: header, feel row, footer */
+  --inset: 3.75rem;     /* 60: about, care grid, runner text */
+  --section-y: 7.5rem;
+  --gap-cards: 1.25rem; /* 20 */
+  --header-h: 4.5rem;
+
+  /* shape */
+  --radius-card: 1rem;
+  --radius-button: 999px;
+  --shadow-card: none;
+
+  /* motion: crisp defaults, calm profile set on <html> */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 700ms;
+  --rise: 1rem;
+  --stagger: 70ms;
+  --lift: -0.25rem;
+  --zoom: 1.04;
+}
+@media (max-width: 1280px) { :root { --gutter: 2.5rem; --inset: 2.5rem; --section-y: 6rem; } }
+@media (max-width: 1024px) { :root { --gutter: 2rem; --inset: 2rem; --text-h2: 2.75rem; --text-lead: 2rem; --text-wordmark: 8rem; --section-y: 5rem; } }
+@media (max-width: 768px)  { :root { --text-h2: 2.5rem; --text-lead: 1.75rem; --text-h3: 1.75rem; --section-y: 4.5rem; --gap-cards: 0.75rem; } }
+@media (max-width: 480px)  { :root { --gutter: 1.25rem; --inset: 1.25rem; --text-h2: 2.25rem; --text-lead: 1.5rem; --text-h3: 1.5rem; --text-label: 1.125rem; --text-body: 1rem; --section-y: 4rem; } }
+@media (max-width: 360px)  { :root { --gutter: 1rem; --inset: 1rem; --text-h2: 2rem; } }
+
+[data-motion="calm"] { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 200ms; --dur-base: 360ms; --dur-slow: 1000ms; --rise: 1.5rem; --stagger: 100ms; --lift: 0rem; --zoom: 1.03; }
