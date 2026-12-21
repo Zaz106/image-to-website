@@ -1,7 +1,7 @@
 {
   "name": "atelier",
   "description": "Recreate a page from a screenshot or Figma link as responsive, production-ready code, verified with Playwright at every breakpoint.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": { "name": "Zaz106" },
   "repository": "https://github.com/Zaz106/atelier"
 }

@@ -4,14 +4,16 @@
 // Three measures per section, on top of verify's height and spacing checks:
 //   match    structural similarity (SSIM) of the section against the stretch of the reference it
 //            was matched to, on 16px cells, each cell allowed to slide a few px so small drift
-//            doesn't count twice (heights already report it). Photos are left out: the build uses
+//            doesn't count twice (heights already report it). Rows that move on their own (loops,
+//            marquees, tickers) are first slid sideways to the frame the reference caught, so a
+//            logo strip is judged on its logos, not on where the loop happened to be. Photos are left out: the build uses
 //            stand-in stock photos, so their pixels can't match. 100% = the same picture.
 //   regions  where the section differs most: clusters of low cells, with the element under them.
 //   boxes    buttons, cards, inputs, chips: each box's edges found in the reference by scanning in
 //            from outside, exactly as in the build, so a button 15% too big shows as x1.15.
 //
 // The workbench function is plain browser JS: it gets data URLs and rectangles in build CSS px.
-export const MATCH_FN = async ({ ref, build, buildW, secs, media, labels, boxes, maxW }) => {
+export const MATCH_FN = async ({ ref, build, buildW, secs, media, labels, boxes, moving = [], maxW }) => {
   const [ri, bi] = await Promise.all([loadImg(ref), loadImg(build)]);
   // Work at the reference's width (capped): both images at the same scale, 1 work px ≈ 1 ref px.
   const W = Math.min(maxW, ri.naturalWidth);
@@ -69,6 +71,11 @@ export const MATCH_FN = async ({ ref, build, buildW, secs, media, labels, boxes,
   const inRect = (x, y, r) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
   const mediaW = media.map((m) => ({ x: m.x * k, y: m.y * k, w: m.w * k, h: m.h * k }));
   const labelsW = labels.map((l) => ({ ...l, x: l.x * k, y: l.y * k, w: l.w * k, h: l.h * k }));
+  const movingW = moving.map((m) => ({ ...m, x: m.x * k, y: m.y * k, w: m.w * k, h: m.h * k, period: (m.period || m.w) * k, dx: 0 }));
+  // Where a build cell of a moving row sits in the reference after sliding by dx: a loop repeats
+  // every period, so a cell slid off one end of the row comes back in at the other.
+  const wrapX = (m, x, dx) => { let rx = x + dx; const p = m.period; if (p > C * 2) { while (rx < m.x) rx += p; while (rx + C > m.x + m.w && rx - p >= m.x) rx -= p; } return Math.round(rx); };
+  const shiftAt = (cx, cy, x0) => { const m = movingW.find((r) => inRect(cx, cy, r)); return m ? wrapX(m, x0, m.dx) - x0 : 0; };
 
   const rows = [];
   const heat = []; // bad cells for the overlay, work px in build space
@@ -90,6 +97,21 @@ export const MATCH_FN = async ({ ref, build, buildW, secs, media, labels, boxes,
     // Smooth: a strip that jumps far from both neighbours is noise (an empty strip matches anywhere).
     const sm = offs.map((o, i) => { const a = offs[i - 1] ?? o, b = offs[i + 1] ?? o; return Math.abs(o - a) > 24 && Math.abs(o - b) > 24 ? Math.round((a + b) / 2) : o; });
     const offAt = (y) => sm[Math.min(sm.length - 1, Math.max(0, Math.floor((y - by0) / STRIP)))];
+    // 1b. Moving rows: find the sideways shift (within one loop period) that lines the row up with
+    // the reference's frame. Scored on every other cell of the row; the best shift then applies to all its cells.
+    for (const m of movingW) {
+      const my = m.y + m.h / 2; if (my < by0 || my >= by0 + L) continue;
+      const cells = [];
+      for (let y = Math.ceil(m.y / C) * C; y + C <= m.y + m.h; y += C) for (let x = Math.ceil(Math.max(0, m.x) / C) * C; x + C <= Math.min(W, m.x + m.w); x += C * 2) cells.push([x, y]);
+      if (!cells.length) continue;
+      const span = Math.min(Math.round(m.period / 2), W);
+      let best = { s: -Infinity, dx: 0 };
+      for (let dx = -span; dx <= span; dx += 2) {
+        let t = 0; for (const [x, y] of cells) t += ssim(x, y, wrapX(m, x, dx), y + offAt(y)); t /= cells.length;
+        if (t > best.s + 0.005 || (Math.abs(t - best.s) <= 0.005 && Math.abs(dx) < Math.abs(best.dx))) best = { s: Math.max(t, best.s), dx };
+      }
+      m.dx = best.dx; m.section = s.name;
+    }
     // 2. Cells.
     let sum = 0, wsum = 0, flatN = 0, mediaN = 0;
     const gw = Math.ceil(W / C), gh = Math.ceil(L / C);
@@ -99,15 +121,15 @@ export const MATCH_FN = async ({ ref, build, buildW, secs, media, labels, boxes,
       if (y0 >= BH) continue;
       const cx = x0 + C / 2, cy = y0 + C / 2;
       if (mediaW.some((m) => inRect(cx, cy, m))) { mediaN++; grid[gy * gw + gx] = -1; continue; }
-      const off = offAt(y0);
-      const sb = cellStats(BG, BH, x0, y0), sr = cellStats(RG, RH, x0, y0 + off);
+      const off = offAt(y0), mdx = shiftAt(cx, cy, x0);
+      const sb = cellStats(BG, BH, x0, y0), sr = cellStats(RG, RH, x0 + mdx, y0 + off);
       let score, w;
       if (sb.v < 30 && sr.v < 30) {
         // Flat in both (background): only the tone can differ. Light weight, or blank space dominates.
         score = Math.max(0, 1 - Math.abs(sb.m - sr.m) / 48); w = 0.15; flatN++;
       } else {
         score = -1;
-        for (let dy = -SH; dy <= SH; dy++) for (let dx = -SH; dx <= SH; dx++) score = Math.max(score, ssim(x0, y0, x0 + dx, y0 + off + dy));
+        for (let dy = -SH; dy <= SH; dy++) for (let dx = -SH; dx <= SH; dx++) score = Math.max(score, ssim(x0, y0, x0 + mdx + dx, y0 + off + dy));
         score = Math.max(0, score); w = 1;
       }
       grid[gy * gw + gx] = score;
@@ -236,7 +258,7 @@ export const MATCH_FN = async ({ ref, build, buildW, secs, media, labels, boxes,
     crops.push({ name: r.name, url: c.toDataURL("image/png") });
   }
   // Overlay for compare.png: bad cells as fractions of the build height.
-  return { rows: rows.map(({ offs, by0, L, ry0, RL, ...r }) => r), heat: heat.map((h) => ({ x: h.x / W, y: h.y / BH, s: C / W })), boxes: boxOut, crops, W, lowRes };
+  return { rows: rows.map(({ offs, by0, L, ry0, RL, ...r }) => r), heat: heat.map((h) => ({ x: h.x / W, y: h.y / BH, s: C / W })), boxes: boxOut, crops, W, lowRes, moving: movingW.filter((m) => m.section).map((m) => ({ label: m.label, section: m.section, dx: Math.round(m.dx / k) })) };
 };
 
 // What the page tells the matcher: sections, photos to leave out, element labels, boxes to measure.
@@ -268,5 +290,16 @@ export const COLLECT_FN = () => {
       return fill || border;
     })
     .slice(0, 120).map((e) => ({ label: label(e), kind: /^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName) || e.getAttribute("role") === "button" ? "control" : "box", r: parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0, ...rect(e) }));
-  return { media, labels, boxes };
+  // Rows that move on their own. Their frame in the reference is arbitrary, so the matcher slides
+  // them sideways (up to one period: the width of the original items, clones excluded) first.
+  const moving = [...document.querySelectorAll("[data-loop], [data-ticker], [data-marquee], .marquee")].filter(vis)
+    .filter((e, _, arr) => !arr.some((o) => o !== e && o.contains(e)))
+    .map((e) => {
+      const track = e.firstElementChild;
+      const items = track ? [...track.children].filter((c) => !c.hasAttribute("data-clone") && c.getAttribute("aria-hidden") !== "true") : [];
+      const gap = track ? parseFloat(getComputedStyle(track).columnGap) || 0 : 0;
+      const period = items.reduce((a, c) => a + c.getBoundingClientRect().width + gap, 0);
+      return { label: label(e), period: period || e.getBoundingClientRect().width, ...rect(e) };
+    });
+  return { media, labels, boxes, moving };
 };

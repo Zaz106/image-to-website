@@ -9,7 +9,7 @@ context of your site, with real photos, real logos and real fonts, and checked w
 **Claude Code**: unzip into your skills folder:
 
 ```
-mkdir -p ~/.claude/skills && unzip atelier-pro-v2.1.0.zip -d ~/.claude/skills/
+mkdir -p ~/.claude/skills && unzip atelier-pro-v2.1.1.zip -d ~/.claude/skills/
 ```
 
 (or `.claude/skills/` inside one project). Restart Claude Code; it loads the skill when you ask it to

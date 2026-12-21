@@ -506,14 +506,14 @@ if (args.ref && existsSync(args.ref)) {
   }, { url: cmp.url, heat: m.heat, W: cmp.W, bh: cmp.bh });
   writeFileSync(join(out, "compare.png"), fromDataUrl(cmp.url));
   if (process.env.ATELIER_DEBUG) writeFileSync(join(out, "match-build.png"), matchBuf);
-  writeFileSync(join(out, "match.json"), JSON.stringify({ rows: m.rows, boxes: m.boxes }, null, 1));
+  writeFileSync(join(out, "match.json"), JSON.stringify({ rows: m.rows, boxes: m.boxes, moving: m.moving }, null, 1));
   m.crops.forEach((c, i) => writeFileSync(join(out, `match-${String(i + 1).padStart(2, "0")}.png`), fromDataUrl(c.url)));
   const offBoxes = m.boxes.filter((b) => b.w && (Math.abs(b.w / b.rw - 1) > 0.08 || Math.abs(b.h / b.rh - 1) > 0.08) && Math.max(Math.abs(b.w - b.rw), Math.abs(b.h - b.rh)) >= 4);
   const okBoxes = m.boxes.filter((b) => b.w).length;
   const scored = cmp.rows.filter((r) => r.match != null);
   const pageMatch = Math.round(scored.reduce((a, r) => a + r.match * r.buildH, 0) / Math.max(1, scored.reduce((a, r) => a + r.buildH, 0)));
   const lowSecs = scored.filter((r) => r.match < bar);
-  matchSummary = { pageMatch, offBoxes, okBoxes, crops: m.crops.length, rows: cmp.rows, bar, lowRes: m.lowRes, warnN: lowSecs.length + offBoxes.length };
+  matchSummary = { moving: m.moving || [], pageMatch, offBoxes, okBoxes, crops: m.crops.length, rows: cmp.rows, bar, lowRes: m.lowRes, warnN: lowSecs.length + offBoxes.length };
   compareLines = [
     `## Compare at ${shot.w}px vs reference`,
     `page height vs reference: x${cmp.heightRatio} ${Math.abs(cmp.heightRatio - 1) > 0.08 ? "WARN (sections too tall/short, see compare.png)" : "ok"}`,
@@ -533,6 +533,7 @@ if (args.ref && existsSync(args.ref)) {
     "",
     `Visual match: ${matchSummary.pageMatch}% for the page; the bar is ${matchSummary.bar}% per section${matchSummary.lowRes ? " (lowered: the reference is low-res, so text is mush in it)" : ""}. Match is pixel structure (SSIM on 16px cells, each may slide 2px, so height drift counts in the ratio column, not here). Photos are left out (stand-ins can't match); "photo" = too little else to score.`,
     ...cmp.rows.filter((r) => r.match != null && r.match < matchSummary.bar && r.regions.length).flatMap((r) => [`- ${r.name} ${r.match}%: differs most at ${r.regions.map((g) => `${g.label || "?"} (x ${g.x}, y ${g.y} in the section, ${g.w}x${g.h})`).join("; ")}`]),
+    ...(matchSummary.moving.length ? [`Moving rows lined up with the reference's frame before scoring: ${matchSummary.moving.map((v) => `${v.label} (${v.section}) slid ${v.dx}px`).join("; ")}.`] : []),
     ...(matchSummary.crops ? [`Close-ups of the ${matchSummary.crops} weakest section(s): match-01.png… (reference | build, differing cells tinted, off-size boxes outlined). Open them before changing code.`] : []),
     "",
     `### Boxes vs reference (${matchSummary.okBoxes} found in both, ${matchSummary.offBoxes.length} off by more than 8%${matchSummary.lowRes ? "; approximate, low-res reference" : ""})`,
