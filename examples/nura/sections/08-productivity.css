@@ -1,0 +1,19 @@
+/* 08 productivity: no panel. Huge words alternate with rounded photo pills, cut by both screen
+ * edges: a seamless drifting text marquee (data-loop). Bleeds past main's --frame padding. */
+.prod { margin-inline: calc(var(--frame) * -1); padding-block: 9.5rem; }
+.prodTrack { list-style: none; padding: 0; gap: 3rem; align-items: center; }
+.prodPill { width: 18rem; height: 11.5rem; border-radius: 1.25rem; overflow: hidden; background: var(--color-surface); }
+.prodPill img { width: 100%; height: 100%; object-fit: cover; }
+.prodWord { font-family: var(--font-display); font-size: 7.625rem; font-weight: 500; line-height: 1; letter-spacing: -0.05em; padding-bottom: 0.08em; white-space: nowrap; color: var(--color-text); }
+@media (max-width: 1024px) {
+  .prod { padding-block: 6rem; }
+  .prodTrack { gap: 2rem; }
+  .prodPill { width: 13.5rem; height: 8.75rem; border-radius: 1rem; }
+  .prodWord { font-size: 5.5rem; }
+}
+@media (max-width: 480px) {
+  .prod { padding-block: 4rem; }
+  .prodTrack { gap: 1.25rem; }
+  .prodPill { width: 9.5rem; height: 6rem; border-radius: 0.75rem; }
+  .prodWord { font-size: 3.75rem; }
+}

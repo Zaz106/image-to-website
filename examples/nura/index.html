@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en" data-motion="calm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nura: start your day with a better plan</title>
+  <meta name="description" content="Nura is a smarter planner for tasks, priorities and daily structure.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="page.css">
+  <script src="atelier.js" defer></script>
+</head>
+<body>
+  <a class="srOnly" href="#main">Skip to content</a>
+<header class="heroHeader">
+  <a class="heroBrand" href="#main" aria-label="Nura home">NURA</a>
+  <button class="heroMenuBtn" type="button" data-menu aria-controls="hero-menu" aria-expanded="false" aria-label="Menu">
+    <span class="heroMenuIcon" aria-hidden="true"></span>
+  </button>
+  <nav class="heroMenu" id="hero-menu" aria-label="Main">
+    <ul class="heroMenuList" data-copy="draft">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#performance">Performance</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btnPrimary heroMenuCta" href="#pricing">Create your plan</a>
+  </nav>
+</header>
+<main id="main">
+<section class="panel hero" aria-labelledby="hero-title">
+  <img class="heroImg" src="img/01-hero.webp" srcset="img/01-hero-1x.webp 1280w, img/01-hero.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Young woman with long brown hair smiling among pink blossoms under a blue sky" fetchpriority="high">
+  <div class="heroContent" data-load>
+    <h1 class="heroTitle" id="hero-title">Start your day <br>with a <em>better plan</em></h1>
+    <p class="heroSub">A smarter planner for tasks <br>priorities and daily structure</p>
+    <a class="btn heroBtn" href="#pricing">Create your plan</a>
+  </div>
+</section>
+
+<section class="panel ov" id="overview" aria-labelledby="ov-title">
+  <div class="container ovIntro" data-reveal>
+    <p class="chip ovChip">Overview</p>
+    <div class="ovStatement">
+      <h2 class="ovTitle" id="ov-title">You don’t need more tasks <br>— you need a clear direction.</h2>
+      <p class="ovText">Capture tasks set priorities and <br>build a plan you can actually follow <br>every day without second guessing.</p>
+    </div>
+  </div>
+  <div class="container">
+    <figure class="ovFigure" data-reveal>
+      <img src="img/02-overview.webp" srcset="img/02-overview-1x.webp 1200w, img/02-overview.webp 2400w" sizes="(max-width: 1440px) 92vw, 1320px" width="2400" height="1043" alt="Woman in a woven straw hat with her face turned up to the sun against a blue sky" loading="lazy" decoding="async">
+    </figure>
+    <div class="loop ovStatus" data-loop data-speed="28" data-drag aria-label="Live status">
+      <ul class="loopTrack ovStatusTrack">
+        <li>Tasks organized in 2.4s //</li>
+        <li>8 tasks organized</li>
+        <li>Priorities ranked automatically</li>
+        <li>Focus window active</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="logos" aria-label="Teams that plan with Nura">
+  <div class="loop logosLoop" data-loop data-speed="36" data-drag>
+    <ul class="loopTrack logosTrack">
+      <li class="logosCard">CoreOS</li>
+      <li class="logosCard">Lightbox</li>
+      <li class="logosCard">Eightball</li>
+      <li class="logosCard">Interlock</li>
+      <li class="logosCard">Capsule</li>
+    </ul>
+  </div>
+</section>
+
+<section class="perf" id="performance" aria-labelledby="perf-title">
+  <div class="container">
+    <p class="chip perfChip" data-reveal>Performance</p>
+    <h2 class="h2 perfTitle" id="perf-title" data-reveal>Built to organize tasks, <br>priorities, and daily decisions</h2>
+    <div class="swipeWrap perfWrap">
+      <div class="swipe perfRow" data-swipe>
+        <article class="perfCard perfPhoto" data-reveal data-hover="lift">
+          <img src="img/04-perf-headphones.webp" srcset="img/04-perf-headphones-1x.webp 450w, img/04-perf-headphones.webp 900w" sizes="(max-width: 768px) 85vw, 320px" width="900" height="1350" alt="Young woman in white headphones against a blue backdrop" loading="lazy" decoding="async">
+          <p class="perfMark" aria-hidden="true">NURA</p>
+        </article>
+
+        <article class="perfCard perfPlan" data-reveal data-hover="lift" style="--i:1">
+          <h3 class="perfCardTitle">Tasks become a plan</h3>
+          <p class="perfCardText">Automatically turn everything you capture into a structured day.</p>
+          <div class="perfList" aria-label="Plans and events, April 3, 2026">
+            <p class="perfListDate">April 3, 2026</p>
+            <p class="perfListHead">Plans &amp; Events</p>
+            <ul class="perfTasks">
+              <li class="isDone"><span class="perfTime">6:30</span><span class="perfBox" aria-label="Done"></span><span class="perfTask">Morning stretch</span></li>
+              <li class="isDone"><span class="perfTime">8:25</span><span class="perfBox" aria-label="Done"></span><span class="perfTask">Review priorities</span></li>
+              <li class="isNow"><span class="perfTime">•10:48</span><span class="perfBox"></span><span class="perfTask">Focus session</span></li>
+              <li><span class="perfTime">15:40</span><span class="perfBox"></span><span class="perfTask">Workout at gym</span></li>
+              <li><span class="perfTime">18:20</span><span class="perfBox"></span><span class="perfTask">Dinner with friends</span></li>
+            </ul>
+            <p class="perfLeft"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor"/></svg>3 tasks left today</p>
+          </div>
+        </article>
+
+        <article class="perfCard perfStat" data-reveal data-hover="lift" style="--i:2">
+          <span class="perfStatIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 16l5-5 4 4 7-7M14 8h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="perfStatNum" data-count="1600">58%</p>
+          <p class="perfStatText">Tasks get completed on time when your day is clearly structured.</p>
+        </article>
+
+        <article class="perfCard perfQuote" data-reveal data-hover="lift" style="--i:3">
+          <h3 class="perfCardTitle">3× less time spent <br>planning your day</h3>
+          <div class="perfFaces" aria-hidden="true">
+            <img src="img/04-perf-face-1.webp" width="320" height="427" alt="" loading="lazy" decoding="async">
+            <img src="img/04-perf-face-3.webp" width="320" height="427" alt="" loading="lazy" decoding="async">
+            <img src="img/04-perf-face-2.webp" width="320" height="427" alt="" loading="lazy" decoding="async">
+          </div>
+          <figure class="perfReview">
+            <p class="perfStars" aria-label="5 out of 5 stars">★★★★★</p>
+            <blockquote><p>“I finally stopped overthinking my day. Everything just makes sense now, naturally.”</p></blockquote>
+            <figcaption><img src="img/04-perf-avatar.webp" width="107" height="107" alt="" loading="lazy" decoding="async">Sophie Bennett</figcaption>
+          </figure>
+        </article>
+      </div>
+      <div class="dots" data-dots></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel plan" aria-labelledby="plan-title">
+  <img class="planBg" src="img/05-planning.webp" srcset="img/05-planning-1x.webp 1080w, img/05-planning.webp 2160w" sizes="100vw" width="2160" height="1440" alt="" loading="lazy" decoding="async">
+  <div class="planGlass" data-reveal>
+    <div class="planCard">
+      <p class="chip">Planning</p>
+      <h2 class="planTitle" id="plan-title">Organize your day <br>without overthinking</h2>
+      <div class="planPhone">
+        <span class="planNotch"></span>
+        <div class="planDay">
+          <p class="planDayHead"><span>Today, <b>Mon</b></span><span>8 Apr</span></p>
+          <div class="planEvent">
+            <p class="planEventName">Prepare presentation</p>
+            <p class="planEventTime">8:40 - 9:20</p>
+            <span class="planEventLen">1h</span>
+          </div>
+        </div>
+        <p class="planRange">8 April - 20 April</p>
+        <ul class="planTasks" data-sequence data-step="700">
+          <li class="planTask isNext"><span class="planBox"></span>Schedule meeting
+            <span class="planMeta"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor"/></svg>13 Apr</span></li>
+          <li class="planTask"><span class="planBox"></span>Update project files</li>
+          <li class="planTask"><span class="planBox"></span>Project discussion
+            <span class="planMeta planFaces"><img src="img/05-avatar-1.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><img src="img/05-avatar-2.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span>+3</span></span></li>
+          <li class="planTask isDone"><span class="planBox"></span>Send draft to client</li>
+          <li class="planTask isDone"><span class="planBox"></span>Check tomorrow’s schedule</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel panelDark focus" aria-labelledby="focus-title">
+  <div class="container focusIntro" data-reveal>
+    <p class="chip focusChip">Focus</p>
+    <div class="focusText">
+      <h2 class="focusTitle" id="focus-title">See everything planned <br>for today in one clear view.</h2>
+      <p class="focusSub">See your meetings tasks and routines together and understand your day from morning to evening.</p>
+    </div>
+  </div>
+  <div class="focusStage" data-reveal>
+    <img class="focusBg" src="img/06-focus.webp" srcset="img/06-focus-1x.webp 1080w, img/06-focus.webp 2160w" sizes="(max-width: 1440px) 100vw, 1440px" width="2160" height="1350" alt="" loading="lazy" decoding="async">
+    <div class="focusWin">
+      <div class="focusBar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="focusBody">
+        <nav class="focusSide" aria-label="Nura app sections (preview)">
+          <p class="focusLogo">NURA</p>
+          <ul>
+            <li class="isOn"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M6.5 6.5V13"/></svg>Dashboard</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Schedule</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M3.5 11l3-3.5 2.5 2 4-5"/></svg>Insights</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5l1.4 3.1 3.1 1.4-3.1 1.4L8 11.5 6.6 8.4 3.5 7l3.1-1.4z"/><path d="M12.5 11v3M11 12.5h3"/></svg>Assistant</li>
+            <li class="focusSep"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5a1 1 0 0 1 1-1h3l1.5 1.5h4.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/></svg>Projects</li>
+          </ul>
+          <p class="focusSettings"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>Settings</p>
+        </nav>
+        <div class="focusMain">
+          <p class="focusTabs"><b>Overview</b><span>Calendar</span><span>Tasks</span></p>
+          <div class="focusGrid">
+            <div class="focusCard focusCal">
+              <p class="focusHead">March <span>2026</span><span class="focusSelect">Month <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3"/></svg></span></p>
+              <table class="focusMonth">
+                <caption class="srOnly">March 2026, today is the 9th</caption>
+                <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+                <tbody>
+                  <tr><td class="isOut">29</td><td class="isOut">30</td><td class="isOut">31</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+                  <tr><td>5</td><td>6</td><td>7</td><td>8</td><td class="isToday" aria-current="date">9</td><td>10</td><td>11</td></tr>
+                  <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+                  <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+                  <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td class="isOut">1</td><td class="isOut">2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="focusTodo">
+              <p class="focusHead">Todo list<span class="focusAdd">Add new <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg></span></p>
+              <ul>
+                <li class="isNext"><span class="focusBox"></span>Review priorities</li>
+                <li><span class="focusBox"></span>Plan next steps</li>
+                <li><span class="focusBox"></span>Send progress update</li>
+                <li><span class="focusBox"></span>Prepare presentation</li>
+                <li><span class="focusBox"></span>Schedule meeting<span class="focusFaces"><img src="img/05-avatar-1.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><img src="img/05-avatar-2.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><span>+3</span></span></li>
+                <li><span class="focusBox"></span>Refine task list</li>
+                <li><span class="focusBox"></span>Check tomorrow’s schedule</li>
+              </ul>
+            </div>
+            <div class="focusCard focusDay">
+              <p class="focusHead">My day<span class="focusAll">View all <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span></p>
+              <div class="focusItem">
+                <p class="focusTime"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>8:30-9:20<span class="focusCount"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 13 4.5v5a1.5 1.5 0 0 1-1.5 1.5H7l-3 2.5V11h0a1 1 0 0 1-1-1z"/></svg>3 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 9.5l2.5-2.5M6 7.5L4.5 9a2.1 2.1 0 0 0 3 3L9 10.5M10 8.5L11.5 7a2.1 2.1 0 0 0-3-3L7 5.5"/></svg>2</span></p>
+                <p>Client call with Sophie (project discussion)</p>
+              </div>
+              <div class="focusItem" data-copy="draft">
+                <p class="focusTime"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>10:30-12:00<span class="focusCount"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 13 4.5v5a1.5 1.5 0 0 1-1.5 1.5H7l-3 2.5V11h0a1 1 0 0 1-1-1z"/></svg>6 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 9.5l2.5-2.5M6 7.5L4.5 9a2.1 2.1 0 0 0 3 3L9 10.5M10 8.5L11.5 7a2.1 2.1 0 0 0-3-3L7 5.5"/></svg>8</span></p>
+                <p>Design review for the launch page</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel ml" aria-labelledby="ml-title">
+  <div class="container mlInner">
+    <div class="mlHead" data-reveal>
+      <p class="chip">Multi-language</p>
+      <h2 class="mlTitle" id="ml-title">Plan and communicate <br>without language barriers</h2>
+    </div>
+    <div class="mlCard" data-reveal>
+      <div class="mlStage">
+        <img class="mlBg" src="img/07-language.webp" srcset="img/07-language-1x.webp 607w, img/07-language.webp 1213w" sizes="(max-width: 1024px) 100vw, 52rem" width="1213" height="910" alt="" loading="lazy" decoding="async">
+        <div class="mlGlass">
+          <div class="mlPane mlTrans">
+            <p class="mlPaneHead"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 2l1.2 3.3L11 6.5 7.7 7.7 6.5 11 5.3 7.7 2 6.5l3.3-1.2zM12 9.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>AI Translation</p>
+            <p class="mlLang">English</p>
+            <p class="mlSrc">Finish presentation and share updates</p>
+            <p class="mlLang mlLangJa">Japanese</p>
+            <p class="mlOut" lang="ja">プレゼンを終えて進捗を共有する</p>
+            <p class="mlInput"><span>Write in any language...</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 2L7 9M14 2l-4.5 12L7 9 2 6.5z"/></svg></p>
+          </div>
+          <div class="mlPane mlDay">
+            <div class="mlDayCard">
+              <p class="mlDayHead"><span>Today, <b>Mon</b></span><span>27 Apr</span></p>
+              <div class="mlEvent"><p lang="ja">プレゼン準備</p><p>9:00 – 10:00</p></div>
+            </div>
+            <ul class="mlList" lang="ja">
+              <li><span class="mlBox"></span>進捗を共有する</li>
+              <li><span class="mlBox"></span>メールを確認する</li>
+              <li class="isDone"><span class="mlBox"></span>明日の予定を確認する</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mlSide">
+        <div class="mlLead">
+          <svg class="mlIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8M7 3v2M9.5 5c-.6 3-2.6 5.6-5.5 7M5.5 8c1 1.7 2.4 3 4 3.8M12.5 21l4-10 4 10M14 17.5h5"/></svg>
+          <h3 class="mlLeadTitle">Write in your language</h3>
+          <p class="mlText">Capture tasks notes and ideas <br>the way you naturally think <br>without switching or translating.</p>
+        </div>
+        <div class="mlPoints">
+          <div class="mlPoint">
+            <h3 class="mlPointTitle">Translate instantly</h3>
+            <p>Nura adapts everything across languages <br>so your plans stay clear and easy to follow.</p>
+          </div>
+          <div class="mlPoint">
+            <h3 class="mlPointTitle">Stay aligned</h3>
+            <p>Share plans and communicate with others <br>without confusion no matter the language.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="prod" aria-label="Productivity, clarity, focus and balance">
+    <div class="loop prodLoop" data-loop data-speed="60" data-drag data-offset="-0.1">
+      <ul class="loopTrack prodTrack">
+        <li class="prodPill"><img src="img/08-friends-car.webp" srcset="img/08-friends-car-1x.webp 320w, img/08-friends-car.webp 640w" sizes="18rem" width="640" height="427" alt="Friends laughing together in the back of a van" loading="lazy" decoding="async"></li>
+        <li class="prodWord">Productivity</li>
+        <li class="prodPill"><img src="img/08-friends-hats.webp" srcset="img/08-friends-hats-1x.webp 320w, img/08-friends-hats.webp 640w" sizes="18rem" width="640" height="427" alt="Three friends in hats chatting by the sea" loading="lazy" decoding="async"></li>
+        <li class="prodWord" data-copy="draft">Clarity</li>
+        <li class="prodPill"><img src="img/08-friends-beach.webp" srcset="img/08-friends-beach-1x.webp 320w, img/08-friends-beach.webp 640w" sizes="18rem" width="640" height="427" alt="Friends taking a selfie on a sunny beach" loading="lazy" decoding="async"></li>
+        <li class="prodWord" data-copy="draft">Focus</li>
+        <li class="prodPill"><img src="img/08-friends-sofa.webp" srcset="img/08-friends-sofa-1x.webp 507w, img/08-friends-sofa.webp 1013w" sizes="18rem" width="1013" height="675" alt="A group of friends taking a selfie at home" loading="lazy" decoding="async"></li>
+        <li class="prodWord" data-copy="draft">Balance</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel price" id="pricing" aria-labelledby="price-title">
+    <div class="container priceInner">
+      <div class="priceBanner" data-reveal>
+        <img class="priceBannerImg" src="img/09-banner.webp" srcset="img/09-banner-1x.webp 1000w, img/09-banner.webp 2000w" sizes="(max-width: 768px) 200vw, 100vw" width="2000" height="400" alt="" loading="lazy" decoding="async">
+        <div class="priceBannerText">
+          <h2 class="h2 priceTitle" id="price-title">Flexible plans<br> for focused work</h2>
+          <p class="priceSub">Start simple or unlock full<br> AI planning as you grow.</p>
+        </div>
+        <div class="priceToggle">
+          <label class="priceToggleLabel" for="price-yearly">Monthly</label>
+          <input class="priceSwitch" type="checkbox" role="switch" id="price-yearly" checked aria-label="Yearly (Save 20%)">
+          <label class="priceToggleLabel" for="price-yearly">Yearly (Save 20%)</label>
+        </div>
+      </div>
+      <div class="swipeWrap priceWrap">
+        <div class="swipe priceCards" data-swipe>
+        <article class="priceCard" aria-labelledby="price-starter" data-hover="lift">
+          <div class="priceTop">
+            <h3 class="priceName" id="price-starter">Starter</h3>
+            <p class="priceDesc">Start organizing your day<br> with simple, clear planning.</p>
+            <div class="priceBuy">
+              <p class="priceFigure" aria-live="polite"><span class="priceCur">$</span><span class="priceAmt">0</span><span class="pricePer">/mo</span></p>
+              <div class="priceActions">
+                <a class="btn btnPrimary priceBtn" href="#main">Get started</a>
+                <a class="priceNote" href="#faq">No credit card</a>
+              </div>
+            </div>
+          </div>
+          <div class="priceIncl">
+            <p class="priceInclTitle">What's Included:</p>
+            <ul class="priceList">
+              <li>Basic planning</li>
+              <li>Simple task lists</li>
+              <li>AI suggestions (limited)</li>
+              <li>Single language support</li>
+            </ul>
+          </div>
+        </article>
+        <article class="priceCard" aria-labelledby="price-growth" data-hover="lift">
+          <div class="priceTop">
+            <h3 class="priceName" id="price-growth">Growth</h3>
+            <p class="priceDesc">Plan your day faster with<br> full AI support and flexibility.</p>
+            <div class="priceBuy">
+              <p class="priceFigure" aria-live="polite"><span class="priceCur">$</span><span class="priceAmt priceYear">10</span><span class="priceAmt priceMonth" data-copy="draft">13</span><span class="pricePer">/mo</span></p>
+              <div class="priceActions">
+                <a class="btn btnPrimary priceBtn" href="#main">Start free trial</a>
+                <a class="priceNote" href="#faq">7 days free</a>
+              </div>
+            </div>
+          </div>
+          <div class="priceIncl">
+            <p class="priceInclTitle">What's Included:</p>
+            <ul class="priceList">
+              <li>Full AI planning</li>
+              <li>Multi-language support</li>
+              <li>Smart scheduling</li>
+              <li>Unlimited tasks</li>
+              <li>Custom routines</li>
+              <li>Priority AI processing</li>
+            </ul>
+          </div>
+        </article>
+        <article class="priceCard" aria-labelledby="price-business" data-hover="lift">
+          <div class="priceTop">
+            <h3 class="priceName" id="price-business">Business</h3>
+            <p class="priceDesc">Organize work together with<br> shared plans and collaboration.</p>
+            <div class="priceBuy">
+              <p class="priceFigure" aria-live="polite"><span class="priceCur">$</span><span class="priceAmt priceYear">26</span><span class="priceAmt priceMonth" data-copy="draft">33</span><span class="pricePer">/mo</span></p>
+              <div class="priceActions">
+                <a class="btn btnPrimary priceBtn" href="#main">Contact sales</a>
+                <a class="priceNote" href="#faq">Built for teams</a>
+              </div>
+            </div>
+          </div>
+          <div class="priceIncl">
+            <p class="priceInclTitle">What's Included:</p>
+            <ul class="priceList">
+              <li>Shared workspaces</li>
+              <li>Team collaboration</li>
+              <li>Assign and track tasks</li>
+              <li>Shared routines</li>
+              <li>Comments and updates</li>
+              <li>Admin tools &amp; permissions</li>
+            </ul>
+          </div>
+        </article>
+        </div>
+        <div class="dots" data-dots></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel testi" aria-labelledby="testi-title">
+    <div class="container testiGrid">
+      <div class="testiIntro" data-reveal>
+        <div class="testiHead">
+          <span class="chip">Testimonials</span>
+          <img class="testiPhoto" src="img/10-friends.webp" srcset="img/10-friends-1x.webp 398w, img/10-friends.webp 795w" sizes="15rem" width="795" height="795" alt="Three smiling friends with their arms around each other" loading="lazy" decoding="async">
+        </div>
+        <div class="testiFoot">
+          <h2 class="h2 testiTitle" id="testi-title">Your days finally<br> start working for you</h2>
+          <a class="btn btnPrimary testiBtn" href="#pricing">Plan your day</a>
+        </div>
+      </div>
+
+      <figure class="testiQuote" data-reveal style="--i:1">
+        <div class="testiStars" role="img" aria-label="Rated 5 out of 5">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7z"/></svg>
+        </div>
+        <blockquote class="testiText"><p>“I stopped overthinking every little thing. Now my days just flow the way they should.”</p></blockquote>
+        <figcaption class="testiAuthor">
+          <img class="testiAvatar" src="img/10-mira.webp" srcset="img/10-mira-1x.webp 80w, img/10-mira.webp 160w" sizes="3.75rem" width="160" height="160" alt="" loading="lazy" decoding="async">
+          <span><span class="testiName">Mira Rossi</span><span class="testiRole">Active User</span></span>
+        </figcaption>
+      </figure>
+
+      <figure class="testiVideo" data-reveal style="--i:2">
+        <img class="testiVideoImg" src="img/10-sophie.webp" srcset="img/10-sophie-1x.webp 342w, img/10-sophie.webp 683w" sizes="(max-width: 768px) 100vw, 23.25rem" width="683" height="1067" alt="Sophie Laurent smiling outdoors with a coffee cup" loading="lazy" decoding="async">
+        <button class="testiPlay" type="button" popovertarget="testi-video-note" aria-label="Play Sophie Laurent's video story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+        <figcaption class="testiVideoCap"><span class="testiName">Sophie Laurent</span><span class="testiRole">Beta User</span></figcaption>
+      </figure>
+      <div class="testiNote" id="testi-video-note" popover data-copy="draft">
+        <p class="testiNoteTitle">Sophie’s story is on its way</p>
+        <p>Her video review is being edited. Until then: “Nura plans my mornings before my first coffee is done.”</p>
+        <button class="btn btnPrimary btnSmall" type="button" popovertarget="testi-video-note" popovertargetaction="hide">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panelDark asst" aria-labelledby="asst-title">
+    <div class="container">
+      <div class="asstHead" data-reveal>
+        <span class="chip">Assistant</span>
+        <div class="asstText">
+          <h2 class="asstTitle" id="asst-title">Your day stays clear<br> even as things change.</h2>
+          <p class="asstSub">Stay in control without constant<br> updates. Your plan evolves<br> with you throughout the day.</p>
+        </div>
+      </div>
+
+      <div class="asstStage" data-reveal>
+        <img class="asstBg" src="img/11-assistant-light.webp" srcset="img/11-assistant-light-1x.webp 1280w, img/11-assistant-light.webp 2560w" sizes="(max-width: 1440px) 92vw, 1312px" width="2560" height="1440" alt="" loading="lazy" decoding="async">
+
+        <div class="asstPhone" role="img" aria-label="Nura app on a phone: Friday 8 April 2026. Good morning, Sophie! Today you have 3 meetings, 2 routines and 4 tasks; you'll have time to get things done after 6 pm.">
+          <div class="asstScreen" aria-hidden="true">
+            <div class="asstStatus">
+              <span class="asstTime">9:41</span>
+              <span class="asstIsland"></span>
+              <span class="asstSys">
+                <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                <svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.2-4.3L2.4 5.8a8 8 0 0 1 11.2 0l-1.4 1.4a6 6 0 0 0-8.4 0ZM.6 4 0 3.4a11.3 11.3 0 0 1 16 0L15.4 4A10.4 10.4 0 0 0 .6 4Z"/></svg>
+                <svg viewBox="0 0 27 12" width="27" height="12"><rect x="0.5" y="0.5" width="23" height="11" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="25" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg>
+              </span>
+            </div>
+
+            <div class="asstDay">
+              <span class="asstDayName">Fri <i class="asstDot"></i></span>
+              <span class="asstDate">8 Apr, 2026</span>
+            </div>
+            <p class="asstGreet">Good morning, <b>Sophie!</b></p>
+            <p class="asstSummary">Today you have
+              <b><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>3 meetings,</b><br>
+              <b><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>2 routines</b> and
+              <b><svg viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>4 tasks,</b><br>
+              you’ll have time <b>to get things</b><br> done after 6 pm.</p>
+
+            <div class="asstJoin">
+              <span class="asstAvatars">
+                <img src="img/11-avatar-1.webp" width="107" height="107" alt="" loading="lazy" decoding="async">
+                <img src="img/11-avatar-2.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+                <img src="img/11-avatar-3.webp" width="107" height="107" alt="" loading="lazy" decoding="async">
+                <img src="img/11-avatar-4.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+                <img src="img/11-avatar-5.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
+              </span>
+              <span>Join 5,350 + Nura users</span>
+            </div>
+            <span class="asstCta">Create your plan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel faq" id="faq" aria-labelledby="faq-title">
+    <div class="container faqGrid">
+      <div class="faqIntro" data-reveal>
+        <div class="faqHead">
+          <span class="chip">FAQ</span>
+          <h2 class="h2 faqTitle" id="faq-title">Everything you might<br> be wondering about</h2>
+        </div>
+        <a class="faqAsk" href="mailto:hello@nura.example" data-hover="nudge">Ask a question
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="faqList" data-reveal>
+        <details class="faqItem" name="faq">
+          <summary>How is this different from a regular to-do app?<span class="faqPlus" aria-hidden="true"></span></summary>
+          <p data-copy="draft">A to-do app keeps a list. Nura turns that list into a day: it weighs your meetings, routines and tasks, finds the time each one needs and keeps the plan current as things move.</p>
+        </details>
+        <details class="faqItem" name="faq">
+          <summary>Do I need to plan everything manually?<span class="faqPlus" aria-hidden="true"></span></summary>
+          <p data-copy="draft">No. Add what matters and Nura drafts the plan for you. You can accept it as is, drag things around, or tell it what to move, and it fills in the rest.</p>
+        </details>
+        <details class="faqItem" name="faq">
+          <summary>Can I change my plan during the day?<span class="faqPlus" aria-hidden="true"></span></summary>
+          <p data-copy="draft">Any time. When a meeting runs long or something new comes up, Nura rearranges what is left of your day so the important things still get done.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel cta" aria-labelledby="cta-title">
+    <img class="ctaBg" src="img/13-cta-flowers.webp" srcset="img/13-cta-flowers-1x.webp 1280w, img/13-cta-flowers.webp 2560w" sizes="100vw" width="2560" height="1441" alt="" loading="lazy" decoding="async">
+    <div class="ctaScrim" aria-hidden="true"></div>
+    <div class="container ctaInner">
+      <div class="ctaTop" data-reveal>
+        <p class="ctaLogo" aria-hidden="true">NURA</p>
+        <h2 class="h2 ctaTitle" id="cta-title">When everything<br> feels unclear, make<br> your day simple again</h2>
+      </div>
+      <div class="ctaBottom" data-reveal>
+        <ul class="ctaTags" aria-label="What Nura helps with">
+          <li>Daily Planning</li>
+          <li>Smart Routines</li>
+          <li>Progress Tracking</li>
+          <li>Focus Sessions</li>
+        </ul>
+        <div class="ctaAction">
+          <p>Everything stays organized around what<br> matters now, not what was planned earlier.</p>
+          <a class="btn ctaBtn" href="#main">Plan your day</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="panel foot">
+  <div class="container footInner">
+    <div class="footTop">
+      <div class="footBrand">
+        <p class="footHeading">Focus on today</p>
+        <p class="footBlurb">Nura helps you organize your day<br> around what actually matters.</p>
+        <ul class="footSocial" aria-label="Nura on social media">
+          <li><a href="https://x.com" aria-label="X"><svg class="footIcon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></li>
+          <li><a href="https://www.threads.net" aria-label="Threads"><svg class="footIcon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a></li>
+          <li><a href="https://www.instagram.com" aria-label="Instagram"><svg class="footIcon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+          <li><a href="https://www.linkedin.com" aria-label="LinkedIn"><svg class="footIcon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footCols">
+        <nav class="footCol" aria-labelledby="foot-explore">
+          <p class="footHeading" id="foot-explore">Explore</p>
+          <ul>
+            <li><a href="#main">Home</a></li>
+            <li><a href="#main">Features</a></li>
+            <li><a href="#main">Product</a></li>
+            <li><a href="#main">Pricing</a></li>
+          </ul>
+        </nav>
+        <nav class="footCol" aria-labelledby="foot-company">
+          <p class="footHeading" id="foot-company">Company</p>
+          <ul>
+            <li><a href="#main">About</a></li>
+            <li><a href="#main">Careers</a></li>
+            <li><a href="#main">Insights</a></li>
+            <li><a href="#main">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footCol" aria-labelledby="foot-legal">
+          <p class="footHeading" id="foot-legal">Legal</p>
+          <ul>
+            <li><a href="#main">Privacy Policy</a></li>
+            <li><a href="#main">Terms of Service</a></li>
+            <li><a href="#main">404</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="loop footMark" data-loop data-speed="50" data-drag>
+      <div class="loopTrack footMarkTrack" aria-hidden="true">
+        <span class="footMarkItem">NURA<svg viewBox="0 0 24 24" width="36" height="36"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"/></svg></span>
+      </div>
+    </div>
+
+    <div class="footLegal">
+      <p>© 2026 Nura. All rights reserved.</p>
+      <p>Created by <span class="footCredit">Liana Tudakova</span> <span aria-hidden="true">•</span> Built in <span class="footCredit">Framer</span></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Nura tokens. Design width 1440 (reference 867px wide, x1.661). Sections own their
+ * local sizes in sections/NN-*.css; shared values live here only. */
+:root {
+  --color-page: #ffffff;        /* gaps between panels */
+  --color-bg: #ffffff;
+  --color-surface: #f7f7f7;     /* light panels */
+  --color-card: #ffffff;        /* cards on light panels */
+  --color-chip: #ececec;        /* eyebrow chips on light */
+  --color-text: #1a1a1a;
+  --color-muted: #7a7a7a;
+  --color-line: #e8e8e8;
+  --color-accent: #1a1a1a;      /* primary buttons are near-black */
+  --color-accent-hover: #333333;
+  --color-on-accent: #ffffff;
+  --color-signal: #e4573d;      /* checkboxes, today, dots */
+  --color-star: #f5b82e;
+  --color-inverse-bg: #1a1a1a;
+  --color-inverse-card: #242424;
+  --color-inverse-chip: #2a2a2a;
+  --color-inverse-text: #f5f5f5;
+  --color-inverse-muted: #9a9a9a;
+  --color-focus: #2b6cff;
+
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-body: "Geist", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;   /* hero italic only */
+  --weight-display: 400;
+  --tracking-display: -0.035em;
+  --text-display: 6.5rem;    /* 104: hero h1 */
+  --text-h2: 2.75rem;        /* 44: section headings, fit 43-45 */
+  --text-lead: 1.75rem;      /* 28: overview statements */
+  --text-h3: 1.5rem;         /* 24: card titles */
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-tiny: 0.75rem;
+
+  --container: 90rem;        /* 1440 */
+  --frame: 0.75rem;          /* 12: white margin around and between the rounded panels */
+  --gutter: 4rem;            /* 64 from the viewport edge to content */
+  --section-y: 8rem;
+  --gap-cards: 0.75rem;
+
+  --radius-panel: 1.5rem;    /* 24: the big rounded section panels */
+  --radius-card: 1rem;       /* 16 */
+  --radius-chip: 0.375rem;
+  --radius-button: 0.625rem; /* 10 */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 700ms;
+  --rise: 1rem;
+  --stagger: 70ms;
+  --lift: -0.25rem;
+  --zoom: 1.04;
+}
+@media (max-width: 1440px) { :root { --text-display: clamp(4.5rem, 1.42rem + 4.81vw, 6.5rem); --text-h2: clamp(2.25rem, 1.481rem + 1.202vw, 2.75rem); } }
+@media (max-width: 1280px) { :root { --gutter: 3rem; } }
+@media (max-width: 1024px) { :root { --gutter: 2rem; --section-y: 6rem; --text-lead: 1.5rem; } }
+@media (max-width: 768px)  { :root { --text-display: 3.75rem; --text-h2: 2rem; --section-y: 5rem; --radius-panel: 1.25rem; } }
+@media (max-width: 480px)  { :root { --frame: 0.5rem; --gutter: 1.25rem; --text-display: 3rem; --text-h2: 1.75rem; --text-lead: 1.25rem; --section-y: 4rem; } }
+@media (max-width: 360px)  { :root { --gutter: 1rem; --text-display: 2.625rem; } }
+[data-motion="calm"] { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 200ms; --dur-base: 360ms; --dur-slow: 1000ms; --rise: 1.5rem; --stagger: 100ms; --lift: 0rem; --zoom: 1.03; }
