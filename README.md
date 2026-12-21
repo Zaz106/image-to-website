@@ -24,7 +24,7 @@ agent:  reads your project → measures the image → finds the real assets → 
 
 ## Install
 
-Atelier comes in two editions. **Pro** (paid, single-user licence in `LICENSE.md`) is the whole skill. **Lite** (free, MIT) is the workflow, the references and the verify loop, without the asset finder (`assets.mjs`) and the measuring tools (`measure.mjs`). Each zip has a `README.md` with install steps.
+Atelier comes in two editions. **Pro** (paid, single-user licence in `LICENSE.md`) is the whole skill: [get it on Agensi](https://www.agensi.io/skills/atelier-screenshot-to-website). **[Lite](https://github.com/Zaz106/atelier-light)** (free, MIT) is the workflow, the references and the verify loop, without the asset finder (`assets.mjs`) and the measuring tools (`measure.mjs`). Each zip has a `README.md` with install steps.
 
 **Build the zips:** `node tools/package.mjs` writes `dist/atelier-pro-v<version>.zip` and `dist/atelier-lite-v<version>.zip` (each one `atelier/` folder with `SKILL.md` at its top, plus a README and licence). The version comes from `.claude-plugin/plugin.json`.
 
