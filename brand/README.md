@@ -9,6 +9,7 @@ An **A** that is half pixels, half vector. The left leg is the screenshot you ha
 | `logo/atelier-mark.svg` | App icon, avatars, listings (dark tile) |
 | `logo/atelier-mark-light.svg`, `atelier-mark-orange.svg` | Same mark on a cream or orange tile |
 | `logo/atelier-mark-simple.svg`, `favicon.svg`, `favicon.ico` | 64px and below: no anchor points, they turn to noise |
+| `logo/a/` | The A on its own, no tile, 512×512 with even padding: ink, paper and orange, with or without anchor points |
 | `logo/atelier-logo.svg`, `atelier-logo-on-dark.svg` | Mark + wordmark, on light or dark |
 | `logo/atelier-wordmark*.svg` | Wordmark alone (outlined, no font needed) |
 | `logo/png/` | PNG exports, `apple-touch-icon-180.png` |
