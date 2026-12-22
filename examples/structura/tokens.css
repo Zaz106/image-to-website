@@ -1,0 +1,63 @@
+/* Structura tokens. Design width 1440 (reference 2000px wide, x0.72). Sections own their
+ * local sizes in sections/NN-*.css; shared values live here only. */
+:root {
+  /* colour */
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-text: #1c0908;         /* warm near-black: headings, links, buttons */
+  --color-body: #5c5c5c;         /* hero sub, projects lead, captions, footer text */
+  --color-muted: #757575;        /* about paragraph (reference #909090, darkened to 4.5:1) */
+  --color-dim: #949494;          /* unlit services, large type only (reference #a7a7a7, darkened to 3:1) */
+  --color-line: #ebebeb;
+  --color-accent: #1c0908;
+  --color-accent-hover: #3d2320;
+  --color-on-accent: #ffffff;
+  --color-focus: #1c0908;
+
+  /* type: one family */
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --weight-display: 400;
+  --weight-text: 360;        /* running text: the reference sits between light and regular */
+  --tracking: -0.02em;
+  --tracking-display: -0.02em;
+  --text-cta: 5.125rem;      /* 82: "Ready to build something?" */
+  --text-display: 3.375rem;  /* 54, weight 500: hero h1 */
+  --text-h2: 2.625rem;       /* 42: services list */
+  --text-lead: 1.25rem;      /* 20: about paragraph, projects lead */
+  --text-label: 1.125rem;    /* 18: section labels, hero sub, "Contact us" */
+  --text-body: 1rem;         /* 16: captions, footer text */
+  --text-small: 0.9375rem;   /* 15: nav, buttons, small links */
+
+  /* space and layout */
+  --container: 90rem;        /* 1440 */
+  --gutter: 2.5rem;          /* 40 */
+  --section-y: 5rem;         /* 80 top and bottom of every section */
+  --gap-cards: 1rem;         /* 16 */
+
+  /* shape: everything is square */
+  --radius-card: 0;
+  --radius-button: 0;
+  --shadow-card: none;
+
+  /* motion: calm, hovers only (no scroll or load animation on this page) */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-base: 360ms;
+  --dur-slow: 700ms;
+  --rise: 0rem;
+  --stagger: 0ms;
+  --lift: 0rem;
+  --zoom: 1.03;
+}
+@media (max-width: 1440px) { :root {
+  --text-display: clamp(2.75rem, 1.21rem + 2.404vw, 3.375rem);
+  --text-h2: clamp(2.25rem, 1.327rem + 1.442vw, 2.625rem);
+  --text-cta: clamp(4rem, 1.231rem + 4.327vw, 5.125rem); } }
+@media (max-width: 1024px) { :root { --gutter: 2rem; --section-y: 4rem; } }
+@media (max-width: 768px)  { :root { --text-cta: 3.5rem; --text-h2: 2.125rem; --gap-cards: 0.75rem; } }
+@media (max-width: 480px)  { :root { --gutter: 1.25rem; --section-y: 3.5rem; --text-display: 2.5rem; --text-cta: 3rem; --text-h2: 2rem; --text-lead: 1.125rem; } }
+@media (max-width: 360px)  { :root { --gutter: 1rem; --text-cta: 2.75rem; } }

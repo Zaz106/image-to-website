@@ -1,0 +1,28 @@
+/* The background is the photo's own overcast sky colour: the photo sits on the bottom edge and its flat sky runs on upwards. */
+.hero { --hero-sky: #edebe9; position: relative; overflow: hidden; --hero-h: max(100vh, 48rem); min-height: var(--hero-h); background: var(--hero-sky); text-align: center; }
+/* On short, wide screens the ground is cropped rather than the house rising into the text. */
+.heroPhoto { position: absolute; bottom: min(0px, var(--hero-h) - 52.5rem); left: 0; width: 100%; max-width: none; }
+.heroText { position: relative; padding-top: 8.875rem; }
+.heroTitle { font-size: var(--text-display); letter-spacing: -0.0265em; font-weight: 500; line-height: 1.1667; }
+.heroSub { margin-top: 1.25rem; font-size: var(--text-label); font-weight: var(--weight-text); line-height: 1.2222; color: var(--color-body); }
+.heroBtn { margin-top: 2rem; width: 8.375rem; padding: 0; }
+
+@media (max-width: 1024px) {
+  .hero { min-height: 56rem; }
+  .heroPhoto { bottom: 0; width: 120%; left: -14%; }
+  .heroText { padding-top: 8rem; }
+  .heroTitle { max-width: 40rem; margin-inline: auto; }
+  .heroTitle br, .heroSub br { display: none; }
+  .heroSub { max-width: 34rem; margin-inline: auto; line-height: 1.4; text-wrap: balance; }
+}
+@media (max-width: 768px) {
+  .hero { min-height: 50rem; }
+  .heroPhoto { width: 56rem; left: calc(50% - 26rem); }
+}
+@media (max-width: 480px) {
+  .hero { min-height: max(100svh, 48rem); }
+  .heroText { padding-top: 6.5rem; }
+  .heroSub { font-size: 1rem; }
+  .heroPhoto { width: 54rem; left: -25rem; }
+}
+@media (max-width: 360px) { .hero { min-height: max(100svh, 52rem); } }

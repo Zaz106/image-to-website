@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-motion="calm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Structura: architecture that blends function, emotion and timeless form</title>
+  <meta name="description" content="Structura is an architecture studio designing residential retreats and commercial landmarks rooted in purpose and place.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="page.css">
+  <script src="atelier.js" defer></script>
+</head>
+<body>
+  <a class="srOnly" href="#main">Skip to content</a>
+  <!-- Mark traced from the reference; reused with <use href="#mark"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 27 56"><path fill="currentColor" d="M0 0H27V10L12 23H27V33L0 56V45L25.500 24H11L0 33V22L25.500 1H0Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 18 14"><path d="M0 7h17M10.500 1c.6 3.400 2.800 5.400 6.500 6-3.700.6-5.900 2.600-6.500 6" fill="none" stroke="currentColor" stroke-width="1.500"/></symbol>
+  </svg>
+<header class="head">
+  <div class="container headRow">
+    <a class="logo headLogo" href="#main" aria-label="Structura, home"><svg viewBox="0 0 27 56" aria-hidden="true"><use href="#mark"/></svg><span>STRUCTURA</span></a>
+    <nav class="headNav" aria-label="Main">
+      <a href="#main" aria-current="page">HOME</a>
+      <a href="#projects">PROJECT</a>
+      <a href="#services">HOW WE WORK</a>
+      <a href="#about">ABOUT US</a>
+    </nav>
+    <a class="arrowLink headCta" href="#contact" data-hover="nudge"><span>GET IN TOUCH</span><svg viewBox="0 0 18 14" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="headToggle" type="button" data-menu aria-controls="headMenu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  </div>
+  <div class="headMenu" id="headMenu">
+    <nav class="headMenuLinks" aria-label="Mobile">
+      <a href="#main">HOME</a>
+      <a href="#projects">PROJECT</a>
+      <a href="#services">HOW WE WORK</a>
+      <a href="#about">ABOUT US</a>
+    </nav>
+    <a class="btn btnPrimary" href="#contact">GET IN TOUCH</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="heroTitle">
+  <img class="heroPhoto" src="img/02-hero.webp" srcset="img/02-hero-1x.webp 1440w, img/02-hero.webp 2880w" sizes="(max-width: 768px) 1020px, (max-width: 1024px) 1230px, 100vw" width="2880" height="1217" fetchpriority="high" alt="Long single-storey house clad in dark timber under a flat roof with a deep overhang, on a winter morning under an overcast sky">
+  <div class="container heroText">
+    <h1 class="heroTitle" id="heroTitle">A dream home is no longer an illusion, <br>but a place slowly unfolding into reality.</h1>
+    <p class="heroSub">Structura creates architecture that blends function, emotion, and timeless form. <br>From residential retreats to commercial landmarks, every structure tells a story rooted in purpose and place.</p>
+    <a class="btn btnPrimary heroBtn" href="#contact">GET IN TOUCH</a>
+  </div>
+</section>
+
+<section class="about section" id="about" aria-labelledby="aboutTitle">
+  <div class="container aboutGrid">
+    <div class="aboutText">
+      <h2 class="label" id="aboutTitle">ABOUT</h2>
+      <p class="aboutLead">STRUCTURA sees architecture not merely as building, but as the craft of designing environments that move people. Each project is shaped through thoughtful design, context-driven decisions, and visual storytelling.</p>
+    </div>
+    <div class="aboutPair">
+      <figure class="aboutPhoto" data-hover="zoom"><div><img src="img/03-curtains.webp" srcset="img/03-curtains-1x.webp 328w, img/03-curtains.webp 656w" sizes="(max-width: 1024px) 46vw, 328px" width="656" height="800" loading="lazy" decoding="async" alt="Quiet white room with floor-length sheer curtains and a warm wooden floor"></div></figure>
+      <figure class="aboutPhoto" data-hover="zoom"><div><img src="img/03-sofa.webp" srcset="img/03-sofa-1x.webp 328w, img/03-sofa.webp 656w" sizes="(max-width: 1024px) 46vw, 328px" width="656" height="800" loading="lazy" decoding="async" alt="Long low linen sofa in front of tall windows with beige curtains"></div></figure>
+    </div>
+    <figure class="aboutPhoto aboutTall" data-hover="zoom"><div><img src="img/03-thatch.webp" srcset="img/03-thatch-1x.webp 443w, img/03-thatch.webp 886w" sizes="(max-width: 1024px) 92vw, 443px" width="886" height="1480" loading="lazy" decoding="async" alt="White thatched-roof house among dune grass under a pale sky"></div></figure>
+  </div>
+</section>
+
+<section class="serv" id="services" aria-labelledby="serv-title">
+  <div class="container">
+    <h2 class="label" id="serv-title">Services</h2>
+    <div class="servGrid" data-tabs>
+      <div class="servMedia">
+        <div class="servPanel" role="tabpanel" id="serv-photography" aria-labelledby="serv-tab-photography" hidden>
+          <img src="img/04-photography.webp" srcset="img/04-photography-1x.webp 672w, img/04-photography.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="Curved concrete museum facade under a cloudy sky" loading="lazy" decoding="async">
+        </div>
+        <div class="servPanel" role="tabpanel" id="serv-direction" aria-labelledby="serv-tab-direction" hidden>
+          <img src="img/04-direction.webp" srcset="img/04-direction-1x.webp 672w, img/04-direction.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="Stone, marble and wood samples on a table beside a sketchbook and a floor plan on a laptop" loading="lazy" decoding="async">
+        </div>
+        <div class="servPanel" role="tabpanel" id="serv-render" aria-labelledby="serv-tab-render">
+          <img src="img/04-render.webp" srcset="img/04-render-1x.webp 672w, img/04-render.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="3D render of a two-storey concrete house with a car port under a pale grey sky" loading="lazy" decoding="async">
+        </div>
+        <div class="servPanel" role="tabpanel" id="serv-editorial" aria-labelledby="serv-tab-editorial" hidden>
+          <img src="img/04-editorial.webp" srcset="img/04-editorial-1x.webp 672w, img/04-editorial.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="Open architecture magazine on a round wooden stool" loading="lazy" decoding="async">
+        </div>
+        <div class="servPanel" role="tabpanel" id="serv-documentation" aria-labelledby="serv-tab-documentation" hidden>
+          <img src="img/04-documentation.webp" srcset="img/04-documentation-1x.webp 672w, img/04-documentation.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="Printed floor plans spread over a desk" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="servList" role="tablist" aria-orientation="vertical" aria-labelledby="serv-title">
+        <button class="servTab" type="button" role="tab" id="serv-tab-photography" aria-controls="serv-photography" aria-selected="false" tabindex="-1">Architectural Photography</button>
+        <button class="servTab" type="button" role="tab" id="serv-tab-direction" aria-controls="serv-direction" aria-selected="false" tabindex="-1">Creative Direction</button>
+        <button class="servTab" type="button" role="tab" id="serv-tab-render" aria-controls="serv-render" aria-selected="true">3D Visualization &amp; Renders</button>
+        <button class="servTab" type="button" role="tab" id="serv-tab-editorial" aria-controls="serv-editorial" aria-selected="false" tabindex="-1">Editorial Design &amp; Layout</button>
+        <button class="servTab" type="button" role="tab" id="serv-tab-documentation" aria-controls="serv-documentation" aria-selected="false" tabindex="-1">Project Documentation</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Hovering a service with a mouse selects it, same as a click (atelier.js runs the tabs).
+    document.querySelectorAll(".servTab").forEach((tab) => {
+      tab.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") tab.click(); });
+    });
+  </script>
+</section>
+
+<section class="proj" id="projects" aria-labelledby="proj-title">
+  <div class="container">
+    <div class="projHead">
+      <h2 class="label" id="proj-title">Project we’ve done</h2>
+      <p class="projLead">Each project is a dialogue between site, material, and intent. <br>We work closely with our clients to craft spaces that endure visually, structurally, and emotionally.</p>
+    </div>
+    <div class="swipeWrap">
+      <div class="swipe projGrid" data-swipe aria-label="Projects" role="group">
+        <figure class="projCard projCard-a" data-hover="zoom">
+          <div class="projMedia"><img src="img/05-a.webp" srcset="img/05-a-1x.webp 666w, img/05-a.webp 1332w" sizes="(max-width: 768px) 80vw, (max-width: 1024px) 31vw, 33vw" width="1332" height="1020" alt="Thatched house with a glazed ground floor opening onto a lawn" loading="lazy" decoding="async"></div>
+          <figcaption class="projMeta"><span>Design</span><span aria-hidden="true">|</span><span>Object</span><span aria-hidden="true">|</span><span>2025</span></figcaption>
+        </figure>
+        <figure class="projCard projCard-b" data-hover="zoom">
+          <div class="projMedia"><img src="img/05-b.webp" srcset="img/05-b-1x.webp 568w, img/05-b.webp 1136w" sizes="(max-width: 768px) 80vw, (max-width: 1024px) 31vw, 21vw" width="1136" height="1136" alt="White farmhouse with a thatched roof and chimney on a green lawn" loading="lazy" decoding="async"></div>
+          <figcaption class="projMeta"><span>Design</span><span aria-hidden="true">|</span><span>Object</span><span aria-hidden="true">|</span><span>2025</span></figcaption>
+        </figure>
+        <figure class="projCard projCard-c" data-hover="zoom">
+          <div class="projMedia"><img src="img/05-c.webp" srcset="img/05-c-1x.webp 540w, img/05-c.webp 1080w" sizes="(max-width: 768px) 80vw, (max-width: 1024px) 31vw, 20vw" width="1080" height="1080" alt="Small white house with a tiled roof and dark timber shutters in a tropical garden" loading="lazy" decoding="async"></div>
+          <figcaption class="projMeta"><span>Design</span><span aria-hidden="true">|</span><span>Object</span><span aria-hidden="true">|</span><span>2025</span></figcaption>
+        </figure>
+        <figure class="projCard projCard-d" data-hover="zoom">
+          <div class="projMedia"><img src="img/05-d.webp" srcset="img/05-d-1x.webp 568w, img/05-d.webp 1136w" sizes="(max-width: 768px) 80vw, (max-width: 1024px) 31vw, 21vw" width="1136" height="1136" alt="Two-storey house with a pale facade, a timber door and a paved path under a blue sky" loading="lazy" decoding="async"></div>
+          <figcaption class="projMeta"><span>Design</span><span aria-hidden="true">|</span><span>Object</span><span aria-hidden="true">|</span><span>2025</span></figcaption>
+        </figure>
+        <figure class="projCard projCard-e" data-hover="zoom">
+          <div class="projMedia"><img src="img/05-e.webp" srcset="img/05-e-1x.webp 568w, img/05-e.webp 1136w" sizes="(max-width: 768px) 80vw, (max-width: 1024px) 31vw, 21vw" width="1136" height="1136" alt="Single-storey house with a grey tiled gable roof beside tall trees" loading="lazy" decoding="async"></div>
+          <figcaption class="projMeta"><span>Design</span><span aria-hidden="true">|</span><span>Object</span><span aria-hidden="true">|</span><span>2025</span></figcaption>
+        </figure>
+        <figure class="projCard projCard-f" data-hover="zoom">
+          <div class="projMedia"><img src="img/05-f.webp" srcset="img/05-f-1x.webp 568w, img/05-f.webp 1136w" sizes="(max-width: 768px) 80vw, (max-width: 1024px) 31vw, 21vw" width="1136" height="1136" alt="Two gabled timber cabins among autumn trees" loading="lazy" decoding="async"></div>
+          <figcaption class="projMeta"><span>Design</span><span aria-hidden="true">|</span><span>Object</span><span aria-hidden="true">|</span><span>2025</span></figcaption>
+        </figure>
+      </div>
+      <div class="dots" data-dots></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <img class="ctaArt" src="img/06-drawing.webp" width="2880" height="1328" alt="" loading="lazy" decoding="async">
+  <div class="ctaBody container">
+    <h2>Ready to build something?</h2>
+    <a class="arrowLink ctaLink" href="mailto:hello@structura.example" data-hover="nudge"><span>Contact us</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="container">
+    <div class="footTop">
+      <div class="footIntro">
+        <a class="logo footLogo" href="#main" aria-label="Structura, back to top"><svg viewBox="0 0 27 56" aria-hidden="true"><use href="#mark"/></svg><span>STRUCTURA</span></a>
+        <p>Let’s collaborate on your next build residential, commercial, or visionary. Our team is ready to bring clarity, creativity, and craft to your idea.</p>
+        <a class="btn btnPrimary" href="#contact">GET IN TOUCH</a>
+      </div>
+      <nav class="footCol" aria-labelledby="footNav">
+        <h2 id="footNav">NAVIGATION</h2>
+        <ul>
+          <li><a href="#main">HOME</a></li>
+          <li><a href="#projects">PROJECT</a></li>
+          <li><a href="#services">HOW WE WORK</a></li>
+          <li><a href="#about">ABOUT US</a></li>
+        </ul>
+      </nav>
+      <nav class="footCol" aria-labelledby="footSocial">
+        <h2 id="footSocial">SOCIAL MEDIA</h2>
+        <ul>
+          <li><a href="#">FACEBOOK</a></li>
+          <li><a href="#">INSTAGRAM</a></li>
+          <li><a href="#">LINKEDIN</a></li>
+          <li><a href="#">X</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footBar">
+      <p>COPYRIGHT 2024 STRUCTURA</p>
+      <ul>
+        <li><a href="#">PRIVACY</a></li>
+        <li><a href="#">POLICY</a></li>
+        <li><a href="#">TERM AND CONDITION</a></li>
+      </ul>
+    </div>
+    <!-- Live text in an SVG: the letters, gradient and inner shadow scale together, gutter to gutter. -->
+    <svg class="footWord" viewBox="0 0 1360 221" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="footFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="221"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+        <filter id="footInset" filterUnits="userSpaceOnUse" x="-10" y="-10" width="1380" height="320" color-interpolation-filters="sRGB">
+          <feComponentTransfer in="SourceAlpha" result="outside"><feFuncA type="linear" slope="-1" intercept="1"/></feComponentTransfer>
+          <feGaussianBlur in="outside" stdDeviation="6"/>
+          <feOffset dy="6" result="soft"/>
+          <feFlood flood-color="#000" flood-opacity="0.085"/>
+          <feComposite in2="soft" operator="in"/>
+          <feComposite in2="SourceAlpha" operator="in" result="inset"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inset"/></feMerge>
+        </filter>
+      </defs>
+      <text x="-6" y="288" fill="url(#footFade)" filter="url(#footInset)">STRCTR</text>
+    </svg>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* Shared page chrome. The page is square-cornered, white, and scales above the design width. */
+@media (min-width: 1441px) { html { font-size: 1.11111vw; } }
+body { letter-spacing: var(--tracking); }
+main { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* Section label: "ABOUT", "Services", "Project we've done". They are the section h2s. */
+.label { font-size: var(--text-label); font-weight: 400; line-height: 1.25; }
+.btn { font-weight: 400; min-height: 2.625rem; letter-spacing: var(--tracking); font-size: var(--text-small); }
+@media (max-width: 1024px) { .btn { min-height: 2.75rem; } }
+/* Logo: mark traced from the reference + wordmark as text. Size it with font-size on .logo (header 1.75rem, footer 1.375rem). */
+.logo { display: inline-flex; align-items: center; gap: 0.2em; font-weight: 500; line-height: 1; letter-spacing: var(--tracking); }
+.logo svg { width: auto; height: 1.43em; }
+/* Underlined text link with an arrow: "GET IN TOUCH ->", "Contact us ->". */
+.arrowLink { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; }
+.arrowLink span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.arrowLink svg { width: 1.125rem; height: 0.875rem; }

@@ -1,0 +1,37 @@
+<section class="serv" id="services" aria-labelledby="serv-title">
+  <div class="container">
+    <h2 class="label" id="serv-title">Services</h2>
+    <div class="servGrid" data-tabs>
+      <div class="servMedia">
+        <div class="servPanel" role="tabpanel" id="serv-photography" aria-labelledby="serv-tab-photography" hidden>
+          <img src="img/04-photography.webp" srcset="img/04-photography-1x.webp 672w, img/04-photography.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="Curved concrete museum facade under a cloudy sky" loading="lazy" decoding="async">
+        </div>
+        <div class="servPanel" role="tabpanel" id="serv-direction" aria-labelledby="serv-tab-direction" hidden>
+          <img src="img/04-direction.webp" srcset="img/04-direction-1x.webp 672w, img/04-direction.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="Stone, marble and wood samples on a table beside a sketchbook and a floor plan on a laptop" loading="lazy" decoding="async">
+        </div>
+        <div class="servPanel" role="tabpanel" id="serv-render" aria-labelledby="serv-tab-render">
+          <img src="img/04-render.webp" srcset="img/04-render-1x.webp 672w, img/04-render.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="3D render of a two-storey concrete house with a car port under a pale grey sky" loading="lazy" decoding="async">
+        </div>
+        <div class="servPanel" role="tabpanel" id="serv-editorial" aria-labelledby="serv-tab-editorial" hidden>
+          <img src="img/04-editorial.webp" srcset="img/04-editorial-1x.webp 672w, img/04-editorial.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="Open architecture magazine on a round wooden stool" loading="lazy" decoding="async">
+        </div>
+        <div class="servPanel" role="tabpanel" id="serv-documentation" aria-labelledby="serv-tab-documentation" hidden>
+          <img src="img/04-documentation.webp" srcset="img/04-documentation-1x.webp 672w, img/04-documentation.webp 1344w" sizes="(max-width: 1024px) 92vw, 47vw" width="1344" height="1166" alt="Printed floor plans spread over a desk" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="servList" role="tablist" aria-orientation="vertical" aria-labelledby="serv-title">
+        <button class="servTab" type="button" role="tab" id="serv-tab-photography" aria-controls="serv-photography" aria-selected="false" tabindex="-1">Architectural Photography</button>
+        <button class="servTab" type="button" role="tab" id="serv-tab-direction" aria-controls="serv-direction" aria-selected="false" tabindex="-1">Creative Direction</button>
+        <button class="servTab" type="button" role="tab" id="serv-tab-render" aria-controls="serv-render" aria-selected="true">3D Visualization &amp; Renders</button>
+        <button class="servTab" type="button" role="tab" id="serv-tab-editorial" aria-controls="serv-editorial" aria-selected="false" tabindex="-1">Editorial Design &amp; Layout</button>
+        <button class="servTab" type="button" role="tab" id="serv-tab-documentation" aria-controls="serv-documentation" aria-selected="false" tabindex="-1">Project Documentation</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Hovering a service with a mouse selects it, same as a click (atelier.js runs the tabs).
+    document.querySelectorAll(".servTab").forEach((tab) => {
+      tab.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") tab.click(); });
+    });
+  </script>
+</section>

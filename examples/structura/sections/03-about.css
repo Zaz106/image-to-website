@@ -1,0 +1,18 @@
+.about .aboutGrid { display: grid; grid-template-columns: 42rem 27.6875rem; grid-template-rows: auto 1fr; justify-content: space-between; }
+.aboutLead { max-width: 39.5rem; margin-top: 1.5rem; font-size: var(--text-lead); font-weight: var(--weight-text); line-height: 1.2; color: var(--color-muted); }
+.aboutPair { align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-cards); }
+.aboutTall { grid-area: 1 / 2 / 3 / 3; }
+.aboutPhoto > div { overflow: hidden; }
+.aboutPhoto img { width: 100%; height: 100%; object-fit: cover; }
+.aboutPair .aboutPhoto > div { aspect-ratio: 328 / 400; }
+.aboutTall > div { aspect-ratio: 443 / 740; }
+
+@media (max-width: 1280px) { .about .aboutGrid { grid-template-columns: minmax(0, 42rem) minmax(0, 24rem); column-gap: 3rem; } }
+@media (max-width: 1024px) {
+  .about .aboutGrid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--gap-cards); }
+  .aboutPair { margin-top: 2rem; }
+  .aboutTall { grid-area: auto; }
+  .aboutTall > div { aspect-ratio: 4 / 5; }
+  .aboutTall img { object-position: 50% 80%; }
+}
+@media (max-width: 768px) { .aboutLead { line-height: 1.35; } }
