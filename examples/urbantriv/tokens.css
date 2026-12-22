@@ -1,0 +1,62 @@
+/* Urbantriv tokens: measured from the 1440 reference (2160px shot at 1.5x). */
+:root {
+  /* colour */
+  --color-bg: #020202;
+  --color-text: #020202;
+  --color-muted: #b4b4b4;
+  --color-accent: #46f3a7;
+  --color-accent-hover: #7cf8c2;
+  --color-on-accent: #020202;
+  --color-accent-deep: #183a27;   /* small lists on green */
+  --color-watermark: #42e19b;     /* giant letters behind the product list */
+  --color-inverse-bg: #020202;
+  --color-inverse-text: #ffffff;
+  --color-cream: #efffda;         /* footer text */
+  --color-focus: #2b6cff;
+
+  /* One design pixel-rem: 1rem at 1440 and up, shrinks with the screen below it. Use it for display type,
+     photo sizes and offsets on > 768px, so the poster layout keeps its shape. Never for small text. */
+  --u: min(1rem, 1.1111vw);
+
+  /* type: Anton for everything heavy, Figtree for the rest (sizes from measure.mjs --fit) */
+  --font-display: "Anton", "Haettenschweiler", "Arial Narrow", sans-serif;
+  --font-body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --weight-display: 400;
+  --tracking-display: -0.01em;
+  --tracking-body: -0.02em;
+  --text-display: calc(10 * var(--u));  /* 160 */
+  --text-h2: calc(6 * var(--u));        /* 96 */
+  --text-h3: 2rem;                      /* 32: heavy labels */
+  --text-nav: 1.125rem;                 /* 18 */
+  --text-body: 1.0625rem;               /* 17 */
+  --text-small: 0.875rem;               /* 14 */
+
+  /* space and layout */
+  --container: 90rem;
+  --gutter: 2.875rem;   /* 46 */
+  --section-y: 5rem;
+  --gap-cards: 1.25rem;
+
+  /* shape: square everything, pills for the form and arrows */
+  --radius-card: 0;
+  --radius-button: 999px;
+  --shadow-card: none;
+
+  /* motion: crisp */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 700ms;
+  --rise: 1rem;
+  --stagger: 70ms;
+  --lift: 0rem;
+  --zoom: 1.03;
+}
+@media (max-width: 1280px) { :root { --gutter: 2.5rem; --text-h3: 1.75rem; } }
+@media (max-width: 1024px) { :root { --gutter: 2rem; --text-h3: 1.5rem; --text-body: 1rem; } }
+@media (max-width: 768px)  { :root { --text-display: 16.5vw; --text-h2: 14vw; --section-y: 4rem; } }
+@media (max-width: 480px)  { :root { --gutter: 1.25rem; --section-y: 3.5rem; } }
+@media (max-width: 360px)  { :root { --gutter: 1rem; } }

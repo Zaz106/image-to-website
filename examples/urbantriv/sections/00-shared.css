@@ -1,0 +1,18 @@
+/* Above the 1440 design width the whole poster scales with the screen. */
+@media (min-width: 1441px) { html { font-size: 1.1111vw; } }
+body { letter-spacing: var(--tracking-body); background: var(--color-bg); }
+.band { position: relative; overflow: clip; }
+.bandDark { background: var(--color-inverse-bg); color: var(--color-inverse-text); }
+.bandGreen { background: var(--color-accent); color: var(--color-on-accent); }
+/* Heavy poster type. The hairline stroke brings Anton up to the reference's weight. */
+.mega, .heavy { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-display); -webkit-text-stroke: 0.012em currentColor; paint-order: stroke fill; }
+.mega { font-size: var(--text-display); line-height: 1.1125; }   /* 178 / 160 */
+.heavy { font-size: var(--text-h3); line-height: 1; }
+.megaLine { display: block; white-space: nowrap; }
+/* Small caps-lock lists: 2022 / DONEC VELMI SIT … (28px pitch, 48 between groups). */
+.meta { font-size: var(--text-small); line-height: 1.25rem; text-transform: uppercase; }
+.meta ul { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.meta ul + ul { margin-top: 1.75rem; }
+.bandGreen .meta { color: var(--color-accent-deep); }
+.tag { font-size: var(--text-small); font-style: italic; font-weight: 500; text-transform: uppercase; }   /* URBANTRIV */
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; }

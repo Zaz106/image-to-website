@@ -1,0 +1,70 @@
+<section class="band bandDark slide" id="work" aria-labelledby="slide-title">
+  <div class="slideStage" id="slide-photos" role="group" aria-roledescription="carousel" aria-label="Lookbook photos">
+    <img class="photo isOn" src="img/03-drink.webp" srcset="img/03-drink-1x.webp 700w, img/03-drink.webp 1400w" sizes="(max-width: 768px) 100vw, 45vw" width="1400" height="1969" loading="lazy" alt="Woman in profile drinking from a glass bottle">
+    <img class="photo" src="img/03-cap.webp" srcset="img/03-cap-1x.webp 700w, img/03-cap.webp 1400w" sizes="(max-width: 768px) 100vw, 45vw" width="1400" height="1969" loading="lazy" aria-hidden="true" alt="Woman with long hair in a green cap and green fleece">
+    <img class="photo" src="img/03-crouch.webp" srcset="img/03-crouch-1x.webp 700w, img/03-crouch.webp 1400w" sizes="(max-width: 768px) 100vw, 45vw" width="1400" height="1969" loading="lazy" aria-hidden="true" alt="Woman in a black cap and green-sleeved sweatshirt sitting by a tree">
+  </div>
+  <p class="tag slideTag">Urbantriv</p>
+  <p class="tag slideTag slideTag2" aria-hidden="true">Urbantriv</p>
+  <h2 class="heavy slideTitle" id="slide-title"><span class="megaLine">Where style</span> <span class="megaLine">meets</span> <span class="megaLine">sustainable</span></h2>
+  <p class="slideText">
+    <span>Your ultimate <i style="--gap: 3rem"></i>destination for</span>
+    <span>all things fashion. Our mission is</span>
+    <span>to empower you to express your</span>
+    <span>individuality through clothing</span>
+    <span>and accessories <i style="--gap: 2.375rem"></i>that</span>
+    <span>resonate with your unique style.</span>
+    <span>Whether you're looking for</span>
+    <span>everyday essentials or statement</span>
+    <span>pieces for <i style="--gap: 1.9375rem"></i>special occasions,</span>
+    <span>we've got you covered.</span>
+  </p>
+  <div class="slidePeek" aria-hidden="true">
+    <img class="photo" src="img/03-drink-1x.webp" width="700" height="985" loading="lazy" alt="">
+    <img class="photo isOn" src="img/03-cap-1x.webp" srcset="img/03-cap-1x.webp 700w, img/03-cap.webp 1400w" sizes="27vw" width="700" height="985" loading="lazy" alt="">
+    <img class="photo" src="img/03-crouch-1x.webp" width="700" height="985" loading="lazy" alt="">
+  </div>
+  <div class="slideNav">
+    <button class="slideBtn slidePrev" type="button" aria-label="Previous photo" aria-controls="slide-photos"><svg viewBox="0 0 12 21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 1.25 1.25 10.5l9.25 9.25"/></svg></button>
+    <button class="slideBtn slideNext" type="button" aria-label="Next photo" aria-controls="slide-photos"><svg viewBox="0 0 12 21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.25 9.25 9.25-9.25 9.25"/></svg></button>
+  </div>
+  <p class="srOnly slideStatus" role="status" aria-live="polite"></p>
+</section>
+<script>
+  // Slider: one index drives the large photo (i) and the peeking one (i + 1); both wrap forever.
+  (() => {
+    const root = document.querySelector(".slide");
+    const stage = root.querySelector(".slideStage");
+    const big = [...stage.children], peek = [...root.querySelector(".slidePeek").children];
+    const status = root.querySelector(".slideStatus");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const n = big.length;
+    let i = 0;
+    const show = (set, k) => {
+      set.forEach((img, j) => {
+        img.classList.toggle("wasOn", j !== k && img.classList.contains("isOn")); // stays under the fade
+        img.classList.toggle("isOn", j === k);
+      });
+      const ms = parseFloat(getComputedStyle(root).getPropertyValue("--dur-base")) || 0;
+      if (!calm.matches) set[k].animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: "ease-out" });
+    };
+    const go = (dir) => {
+      i = (i + dir + n) % n;
+      show(big, i);
+      show(peek, (i + 1) % n);
+      big.forEach((img, j) => (j === i ? img.removeAttribute("aria-hidden") : img.setAttribute("aria-hidden", "true")));
+      status.textContent = `Photo ${i + 1} of ${n}: ${big[i].alt}`;
+    };
+    root.querySelector(".slidePrev").addEventListener("click", () => go(-1));
+    root.querySelector(".slideNext").addEventListener("click", () => go(1));
+    let from = null;
+    stage.addEventListener("pointerdown", (e) => { from = e.pointerType === "touch" ? [e.clientX, e.clientY] : null; });
+    stage.addEventListener("pointercancel", () => { from = null; });
+    stage.addEventListener("pointerup", (e) => {
+      if (!from) return;
+      const x = e.clientX - from[0], y = e.clientY - from[1];
+      from = null;
+      if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) go(x < 0 ? 1 : -1);
+    });
+  })();
+</script>

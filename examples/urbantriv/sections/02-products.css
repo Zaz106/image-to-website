@@ -1,0 +1,31 @@
+/* 02 products: 900-tall green poster, four giant links over a cropped watermark. */
+.prod { height: calc(56.25 * var(--u)); }
+.prodMark { position: absolute; left: calc(55.94 * var(--u)); top: calc(-32.25 * var(--u)); font-family: var(--font-display); font-size: calc(60.1 * var(--u)); line-height: 1; letter-spacing: var(--tracking-display); white-space: nowrap; color: var(--color-watermark); -webkit-text-stroke: 0.03em currentColor; pointer-events: none; user-select: none; }
+.prodFace { position: absolute; left: calc(1.5625 * var(--u)); top: calc(1.5625 * var(--u)); width: calc(28.5625 * var(--u)); height: calc(20.4375 * var(--u)); }
+.prodList { position: absolute; left: calc(31.4 * var(--u)); top: calc(0.625 * var(--u)); list-style: none; padding: 0; letter-spacing: 0.009em; word-spacing: -0.035em; }
+.prodList li { white-space: nowrap; }
+.prodList a { position: relative; display: block; width: max-content; transition: color var(--dur-fast) var(--ease); }
+.prodLabel { position: absolute; left: 100%; top: calc(1 * var(--u)); margin-left: calc(0.65 * var(--u)); font-size: calc(1.875 * var(--u)); letter-spacing: -0.03em; }
+.prodText { position: absolute; left: calc(31.4375 * var(--u)); top: calc(47.875 * var(--u)); width: 34rem; font-size: var(--text-small); line-height: 1.25rem; text-transform: uppercase; text-wrap: wrap; }
+.prodMeta { position: absolute; left: calc(2.875 * var(--u)); bottom: calc(3.125 * var(--u)); }
+.prodKnit { position: absolute; right: calc(1.5625 * var(--u)); bottom: calc(1.5625 * var(--u)); width: calc(13.1875 * var(--u)); height: calc(9.375 * var(--u)); }
+
+@media (hover: hover) and (pointer: fine) { .prodList a:hover { color: var(--color-inverse-text); } }
+
+@media (min-width: 769px) and (max-width: 1200px) { .prodText { width: calc(41.5 * var(--u)); } }
+@media (min-width: 769px) and (max-width: 1024px) {
+  .prodText { top: calc(46.25 * var(--u)); font-size: 0.75rem; line-height: 1rem; }
+  .prodMeta { font-size: 0.75rem; line-height: 1rem; }
+}
+
+@media (max-width: 768px) {
+  .prod { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; align-items: end; padding: var(--gutter) var(--gutter) 2.5rem; }
+  .prodFace, .prodList, .prodText, .prodMeta, .prodKnit { position: relative; inset: auto; width: 100%; height: auto; }
+  .prodFace, .prodList, .prodText { grid-column: 1 / -1; }
+  .prodFace { aspect-ratio: 1000 / 716; }
+  .prodKnit { aspect-ratio: 600 / 427; }
+  .prodList { font-size: 19vw; line-height: 1.08; }
+  .prodLabel { top: 0.45em; margin-left: 0.5rem; font-size: clamp(1rem, 4.6vw, 2rem); }
+  .prodText { max-width: 34rem; }
+  .prodMark { left: 42vw; top: 40vw; font-size: 130vw; }
+}

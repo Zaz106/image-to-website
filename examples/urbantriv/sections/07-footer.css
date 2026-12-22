@@ -1,0 +1,34 @@
+.foot { --foot-gutter: 1.25rem; --foot-line: #939c86; --foot-cream: #efffda; height: 22.3125rem; padding-top: 3.9375rem; color: var(--foot-cream); }
+.foot ul { list-style: none; padding: 0; }
+.foot a { display: inline-flex; align-items: center; transition: color var(--dur-fast) var(--ease); }
+.foot a:hover { color: var(--color-accent); }
+/* Column starts at 20 / 322 / 636 / 960 of 1440. */
+.footCols { display: grid; grid-template-columns: 21.571% 22.429% 23.143% auto; padding-inline: var(--foot-gutter); }
+.footHead { font-size: 1.0625rem; line-height: 1.25rem; letter-spacing: -0.03em; word-spacing: -0.03em; }
+.footCol ul { margin-top: 0.9375rem; }
+.footCol a { min-height: 2.65rem; font-size: 1.1875rem; line-height: 1.5rem; letter-spacing: 0.01em; text-transform: uppercase; }
+.footCol .footHandle { text-transform: none; }
+.footCol .footPhone { letter-spacing: -0.03em; }
+.footEmoji { font-size: 0.9rem; line-height: 1; }
+.footRule { position: absolute; left: 1rem; right: 1rem; top: 17.5rem; height: 1px; background: var(--foot-line); }
+.footRule::before, .footRule::after { content: ""; position: absolute; top: -0.1875rem; width: 0.4375rem; height: 0.4375rem; border: 1px solid var(--foot-line); border-radius: 999px; background: var(--color-bg); }
+.footRule::before { left: -0.1875rem; }
+.footRule::after { right: -0.1875rem; }
+.footLegal { position: absolute; inset: 18.5rem 0 auto; height: 2.75rem; display: flex; align-items: center; padding-inline: var(--foot-gutter) 1.9375rem; font-size: 0.9375rem; letter-spacing: 0.048em; text-transform: uppercase; }
+.footLegal p { position: absolute; left: 45.07%; }
+.footLegal ul { display: flex; gap: 2.875rem; margin-left: auto; }
+.footLegal a { min-height: 2.75rem; }
+.foot .footBrand { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; text-transform: none; color: var(--color-inverse-text); }
+@media (max-width: 1024px) {
+  .footLegal p { left: 34%; }
+  .footLegal ul { gap: 1.5rem; }
+}
+@media (max-width: 768px) {
+  .foot { --foot-gutter: var(--gutter); height: auto; padding-block: 3rem 1.5rem; }
+  .footCols { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
+  .footCol a { min-height: 2.75rem; font-size: 1.125rem; }
+  .footRule { position: relative; left: auto; right: auto; top: auto; margin: 2.5rem var(--gutter) 1.5rem; }
+  .footLegal { position: static; height: auto; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding-inline: var(--gutter); }
+  .footLegal p { position: static; }
+  .footLegal ul { flex: 1 0 100%; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; }
+}

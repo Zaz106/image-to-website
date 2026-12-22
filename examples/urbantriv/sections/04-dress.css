@@ -1,0 +1,34 @@
+/* 04 dress: six staggered lines, cut by the band's edges; the photo covers the start of line 3. */
+.dress { height: calc(56.25 * var(--u)); }
+.dress > *, .dressTitle .megaLine { position: absolute; }
+.dressTitle { inset: 0; }
+/* Per-line tracking brings Anton to the reference's line widths. */
+.dressTitle .megaLine { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
+.dressTitle :nth-child(1) { --x: 39.8; --y: -1.25; letter-spacing: 0.002em; }
+.dressTitle :nth-child(2) { --x: 39.875; --y: 8.68; letter-spacing: -0.015em; transform: scaleX(0.983); transform-origin: 0 50%; }
+.dressTitle :nth-child(3) { --x: 27.44; --y: 18.2; letter-spacing: 0.001em; }
+.dressTitle :nth-child(4) { --x: 30.65; --y: 27.47; letter-spacing: -0.003em; }
+.dressTitle :nth-child(5) { --x: 25.87; --y: 36.8; letter-spacing: -0.004em; }
+.dressTitle :nth-child(6) { --x: 19.75; --y: 46.8; letter-spacing: 0.007em; }
+.dressPhoto { left: calc(2.875 * var(--u)); top: calc(11.75 * var(--u)); width: calc(27.3125 * var(--u)); height: calc(23.8125 * var(--u)); }
+.dressLabel { right: calc(2.875 * var(--u)); top: calc(4 * var(--u)); letter-spacing: -0.03em; }
+.dressMeta { left: calc(67.25 * var(--u)); bottom: calc(3.0625 * var(--u)); }
+
+/* The list keeps its text size, so it tightens to stay under CRAFTING FASHION. */
+@media (max-width: 1280px) { .dressMeta { line-height: 1.125rem; bottom: calc(2 * var(--u)); } .dressMeta ul { gap: 0.25rem; } .dressMeta ul + ul { margin-top: 1.25rem; } }
+@media (max-width: 1024px) { .dressMeta { font-size: 0.75rem; line-height: 1rem; bottom: calc(1 * var(--u)); } .dressMeta ul { gap: 0.125rem; } .dressMeta ul + ul { margin-top: 0.75rem; } }
+
+@media (max-width: 768px) {
+  .dress { --photo-h: 66vw; height: auto; display: grid; padding: var(--section-y) var(--gutter); }
+  .dress > *, .dressTitle .megaLine { position: static; }
+  .dressLabel { grid-area: 1 / 1; justify-self: start; margin-top: 0.25rem; }
+  .dressTitle { grid-area: 1 / 1; font-size: 13.6vw; line-height: 1; }
+  .dressTitle .megaLine { margin-left: calc(var(--in, 0) * 1em); }
+  .dressTitle :nth-child(1), .dressTitle :nth-child(2) { --in: 2.7; }
+  .dressTitle :nth-child(3) { --in: 1.6; margin-top: calc(var(--photo-h) + 0.3em); }
+  .dressTitle :nth-child(5) { --in: 0.8; }
+  .dressPhoto { grid-area: 1 / 1; width: calc(var(--photo-h) * 1.147); height: var(--photo-h); margin: calc(27.2vw + 0.75rem) 0 0 calc(var(--gutter) * -1); }
+  .dressMeta { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2rem; margin-top: 2rem; font-size: var(--text-small); line-height: 1.25rem; }
+  .dressMeta ul { align-content: start; gap: 0.5rem; }
+  .dressMeta ul + ul { margin-top: 0; }
+}

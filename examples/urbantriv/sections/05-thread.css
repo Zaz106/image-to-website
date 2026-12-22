@@ -1,0 +1,37 @@
+/* --p is one design pixel (1440 reference); offsets are measured poster positions. */
+.thread { --p: calc(var(--u) / 16); height: calc(900 * var(--p)); }
+.threadText { position: absolute; left: calc(160 * var(--p)); top: calc(99 * var(--p)); width: 34rem; font-size: var(--text-small); line-height: 1.25rem; letter-spacing: -0.026em; text-transform: uppercase; }
+.threadRow { position: absolute; inset-inline: 0; }
+.threadRow1 { top: calc(255.5 * var(--p)); z-index: 1; }
+.threadRow2 { top: calc(433.5 * var(--p)); z-index: 3; }
+.threadRow .loop { color: var(--color-accent); letter-spacing: -0.035em; white-space: nowrap; }
+.threadRow .loopTrack { gap: 0; }
+/* --color-bg and --color-text are both black here, so the pause control needs its own ground. */
+.thread .motionToggle:focus-visible { background: var(--color-inverse-text); }
+.threadPhrase { display: flex; }
+/* Anton's words run a little wider than the reference face: --w is the word's pitch in design px
+   (space included, so the loop repeats evenly), --sx trims the letters to it. */
+.threadWord { flex: none; width: calc(var(--w) / 160 * 1em); transform: scaleX(var(--sx)); transform-origin: 0 50%; }
+.threadDrink, .threadCap { position: absolute; z-index: 2; }
+.threadDrink { left: calc(100% - 596 * var(--p)); top: calc(38 * var(--p)); width: calc(480 * var(--p)); height: calc(412 * var(--p)); }
+.threadCap { left: calc(187 * var(--p)); top: calc(431 * var(--p)); width: calc(329 * var(--p)); height: calc(282 * var(--p)); }
+.threadMeta { position: absolute; left: calc(100% - 596 * var(--p)); top: calc(648 * var(--p)); }
+/* The small type keeps its size while the poster shrinks, so the lists go side by side. */
+@media (max-width: 1280px) {
+  .threadMeta { display: flex; gap: 2rem; }
+  .threadMeta ul + ul { margin-top: 0; }
+  .threadMeta ul { align-content: start; }
+}
+@media (max-width: 1024px) {
+  .threadText { left: var(--gutter); top: calc(60 * var(--p)); width: calc(100% - 596 * var(--p) - var(--gutter) - 1.5rem); }
+}
+@media (max-width: 768px) {
+  .thread { height: auto; padding-block: var(--section-y); }
+  .threadText, .threadRow, .threadDrink, .threadCap, .threadMeta { position: relative; inset: auto; }
+  .threadText { width: auto; margin-inline: var(--gutter); }
+  .threadRow1 { margin-top: 2.5rem; }
+  .threadDrink { width: 80%; height: auto; aspect-ratio: 480 / 412; margin: 0.25rem 0 0 auto; }
+  .threadRow2 { margin-top: 0.5rem; }
+  .threadCap { width: 72%; height: auto; aspect-ratio: 329 / 282; margin: -13vw 0 0 var(--gutter); }
+  .threadMeta { margin: 2.5rem var(--gutter) 0; }
+}

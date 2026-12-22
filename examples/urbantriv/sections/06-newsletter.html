@@ -1,0 +1,27 @@
+<section class="band bandGreen news" id="newsletter" aria-labelledby="news-title">
+  <p class="heavy newsLabel">Urbantriv</p>
+  <div class="newsCap">
+    <img class="photo" src="img/06-cap.webp" srcset="img/06-cap-1x.webp 600w, img/06-cap.webp 1200w" sizes="(max-width: 768px) 80vw, 39vw" width="1200" height="827" alt="Close-up of a model in a black cap and glasses" loading="lazy">
+  </div>
+  <div class="newsCrouch">
+    <img class="photo" src="img/06-crouch.webp" srcset="img/06-crouch-1x.webp 850w, img/06-crouch.webp 1700w" sizes="(max-width: 768px) 100vw, 54vw" width="1700" height="1145" alt="Model in a green cap, T-shirt and cargo trousers sitting on a ledge" loading="lazy">
+  </div>
+  <h2 class="mega newsTitle" id="news-title">Newsletter</h2>
+  <div class="newsSide">
+    <p class="newsText"><span>Your ultimate <span class="newsGap">destination</span></span> <span>for all things fashion. Our mission</span> <span>is to empower you to express you</span></p>
+    <form class="newsForm" action="#newsletter" method="post">
+      <label class="srOnly" for="news-email">Email address</label>
+      <input id="news-email" name="email" type="email" autocomplete="email" required>
+      <button type="submit">Send</button>
+    </form>
+    <p class="newsNote" role="status" aria-live="polite"></p>
+  </div>
+  <script>
+    document.querySelector(".newsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.target.reset();
+      document.querySelector(".newsNote").textContent = "Thank you. You're on the list.";
+    });
+  </script>
+</section>
+</main>
