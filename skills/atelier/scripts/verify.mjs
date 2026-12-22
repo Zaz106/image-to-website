@@ -467,9 +467,11 @@ writeFileSync(join(out, "contact.png"), fromDataUrl(contact));
 let compareLines = [];
 let matchSummary = null;
 if (args.ref && existsSync(args.ref)) {
-  // Compare at the size nearest the reference's design width (1920 by default).
+  // Compare at the reference's design width (1920 by default), whatever set was asked for: "quick" has
+  // no 1440, and 1024 against a 1440 design says nothing. With --sizes, at the nearest size given.
   const refW = parseInt(args["design-width"] || "1920", 10);
-  const shot = shots.reduce((a, b) => (Math.abs(b.w - refW) < Math.abs(a.w - refW) ? b : a));
+  const near = shots.reduce((a, b) => (Math.abs(b.w - refW) < Math.abs(a.w - refW) ? b : a));
+  const shot = args.sizes ? near : { w: refW, h: near.w === refW ? near.h : 900 };
   const ctx = await browser.newContext({ viewport: { width: shot.w, height: shot.h }, reducedMotion: "reduce" });
   const p = await ctx.newPage();
   await p.goto(url, { waitUntil: "networkidle" });

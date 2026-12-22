@@ -1,8 +1,8 @@
 # Verify loop
 
 ```
-node scripts/verify.mjs --page <url|file> --ref .atelier/ref/ref.png --set quick    # each loop
-node scripts/verify.mjs --page <url|file> --ref .atelier/ref/ref.png --set core     # before done
+node scripts/verify.mjs --page <url|file> --ref .atelier/ref/ref.png --design-width <W> --set quick    # each loop
+node scripts/verify.mjs --page <url|file> --ref .atelier/ref/ref.png --design-width <W> --set core     # before done
 ```
 
 Frameworks: run the dev server and pass its URL. Static: pass the file path. Needs Playwright (`npm i -D playwright && npx playwright install chromium` if missing).
