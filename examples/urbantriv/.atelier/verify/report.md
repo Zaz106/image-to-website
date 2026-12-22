@@ -1,9 +1,8 @@
 # verify index.html
-FAIL: 4 fail, 63 warn across 8 sizes. Look at contact.png and compare.png.
-Visual match 78%: 6 section(s)/box(es) below the bar, see "Compare" below and match-NN.png.
+PASS: 0 fail, 63 warn across 8 sizes. Look at contact.png and compare.png.
+Visual match 90%: every section at the bar, every box within 8%, every checked word reads right.
 
 ## 1440x900 (5781px tall)
-- FAIL cards cut off by section#work.band.bandDark but nothing moves them: a cut row is a slider or a loop (references/behaviours.md): img.photo.isOn
 - warn text wider than its box: h1#heroTitle.mega.heroTitle > span.megaLine
 - warn text wider than its box: li "CroptopGemesh" > a "CroptopGemesh"
 - warn text wider than its box: li "PantsLuxury" > a "PantsLuxury"
@@ -14,7 +13,6 @@ Visual match 78%: 6 section(s)/box(es) below the bar, see "Compare" below and ma
 - warn h2 in 3 sizes: 25.5px, 101.759px, 159.998px
 
 ## 1920x1080 (7708px tall)
-- FAIL cards cut off by section#work.band.bandDark but nothing moves them: a cut row is a slider or a loop (references/behaviours.md): img.photo.isOn
 - warn text wider than its box: h1#heroTitle.mega.heroTitle > span.megaLine
 - warn text wider than its box: li "CroptopGemesh" > a "CroptopGemesh"
 - warn text wider than its box: li "PantsLuxury" > a "PantsLuxury"
@@ -24,7 +22,6 @@ Visual match 78%: 6 section(s)/box(es) below the bar, see "Compare" below and ma
 - warn h2 in 3 sizes: 33.9997px, 135.679px, 213.331px
 
 ## 1280x800 (5202px tall)
-- FAIL cards cut off by section#work.band.bandDark but nothing moves them: a cut row is a slider or a loop (references/behaviours.md): img.photo.isOn
 - warn text wider than its box: h1#heroTitle.mega.heroTitle > span.megaLine
 - warn text wider than its box: li "CroptopGemesh" > a "CroptopGemesh"
 - warn text wider than its box: li "PantsLuxury" > a "PantsLuxury"
@@ -35,7 +32,6 @@ Visual match 78%: 6 section(s)/box(es) below the bar, see "Compare" below and ma
 - warn h2 in 3 sizes: 25.5px, 90.4524px, 142.221px
 
 ## 1024x768 (4286px tall)
-- FAIL cards cut off by section#work.band.bandDark but nothing moves them: a cut row is a slider or a loop (references/behaviours.md): img.photo.isOn
 - warn text wider than its box: h1#heroTitle.mega.heroTitle > span.megaLine
 - warn text wider than its box: li "CroptopGemesh" > a "CroptopGemesh"
 - warn text wider than its box: li "PantsLuxury" > a "PantsLuxury"
@@ -93,6 +89,7 @@ Visual match 78%: 6 section(s)/box(es) below the bar, see "Compare" below and ma
 - ok   loop .mega has no gap at the ends
 - ok   plan names data-loop: on the page
 - ok   plan names data-offset: on the page
+- ok   slider section#work.band.bandDark: "Next photo" changes the photo or card
 
 ## Motion (motion on, widest size)
 - profile: crisp; 0 reveal(s), 0 load-in, 2 self-moving
@@ -104,26 +101,21 @@ page height vs reference: x1 ok
 Section heights in build px; ref = the matching stretch of the reference at the same width.
 | # | section | build | ref | ratio | match | tone Δ |
 |---|---|---|---|---|---|---|
-| 1 | about | 924 | 924 | 1.00 | 76% ⚠ | 7 |
-| 2 | services | 900 | 900 | 1.00 | 86% | 6 |
-| 3 | work | 900 | 865 | 1.04 | 65% ⚠ | 5 |
-| 4 | section.band | 900 | 900 | 1.00 | 70% ⚠ | 5 |
-| 5 | story | 900 | 900 | 1.00 | 80% ⚠ | 2 |
-| 6 | newsletter | 900 | 900 | 1.00 | 81% ⚠ | 3 |
+| 1 | about | 924 | 924 | 1.00 | 90% | 7 |
+| 2 | services | 900 | 900 | 1.00 | 95% | 6 |
+| 3 | work | 900 | 898 | 1.00 | 86% | 5 |
+| 4 | section.band | 900 | 896 | 1.00 | 85% | 5 |
+| 5 | story | 900 | 900 | 1.00 | 93% | 2 |
+| 6 | newsletter | 900 | 900 | 1.00 | 91% | 3 |
 | 7 | footer.band | 357 | 356 | 1.00 | 96% | 1 |
 
 
-Visual match: 78% for the page; the bar is 85% per section. Match is pixel structure (SSIM on 16px cells, each may slide 2px, so height drift counts in the ratio column, not here). Photos are left out (stand-ins can't match); "photo" = too little else to score.
-- about 76%: differs most at span.megaLine "signature style" (x 710, y 230 in the section, 288x154); span.megaLine "signature style" (x 403, y 230 in the section, 230x154); span.megaLine "signature style" (x 192, y 230 in the section, 173x154)
-- work 65%: differs most at span.megaLine "sustainable" (x 826, y 403 in the section, 326x115); span "pieces for special occas" (x 806, y 691 in the section, 326x77); span.megaLine "meets" (x 730, y 307 in the section, 154x96)
-- section.band 70%: differs most at span.megaLine "crafting fashion" (x 1056, y 442 in the section, 384x173); span.megaLine "identity" (x 480, y 768 in the section, 173x134); span.megaLine "impress" (x 710, y 154 in the section, 154x154)
-- story 80%: differs most at span.threadWord "Embrace" (x 0, y 269 in the section, 269x154); img.photo "Model in a cap and green" (x 173, y 653 in the section, 346x96); li "Amet elit phareri" (x 826, y 672 in the section, 154x77)
-- newsletter 81%: differs most at h2#news-title.mega.newsTitle "Newsletter" (x 192, y 672 in the section, 192x154); h2#news-title.mega.newsTitle "Newsletter" (x 403, y 672 in the section, 134x154); img.photo "Model in a green cap, T-" (x 1056, y 595 in the section, 250x19)
+Visual match: 90% for the page; the bar is 85% per section. Match is pixel structure (SSIM on 16px cells, each may slide 2px, up to 8px on big type, so height drift counts in the ratio column, not here). Photos are left out (stand-ins can't match); "photo" = too little else to score.
 Moving rows lined up with the reference's frame before scoring: div.loop.mega "Embrace Every Thread Of " (story) slid 1px; div.loop.mega "Embrace Every Thread Of " (story) slid 1px.
-Close-ups of the 3 weakest section(s): match-01.png… (reference | build, differing cells tinted, off-size boxes outlined). Open them before changing code.
 
-### Boxes vs reference (2 found in both, 1 off by more than 8%)
+### Boxes vs reference (4 found in both, 0 off by more than 8%)
 Each box's edges found in the reference by the same scan as in the build. Size the box to the reference (padding, min-height), not the font.
-| box | section | build | ref | x |
-|---|---|---|---|---|
-| a.heroStart "Get started" | about | 146x146 | 146x223 | w x1.00, h x0.65 |
+All boxes found in the reference are within 8% of its size.
+
+### Words vs reference
+245 words checked (3+ letters, not on photos or in moving rows), 0 look different in the reference. Short or similar words (meets/makes) can slip through.

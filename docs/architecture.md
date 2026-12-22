@@ -61,7 +61,7 @@ sequenceDiagram
   end
   V->>B: motion on: run behaviours, check first paint, reveals, transitions, hovers
   V->>V: contact.png (every size) and compare.png (sections matched to the reference)
-  V->>V: match.mjs: per-section visual match, where it differs, box sizes vs the reference, match-NN.png
+  V->>V: match.mjs: per-section visual match, where it differs, box sizes and words vs the reference, match-NN.png
   V-->>A: report.md, exit 1 on any FAIL
   A->>A: fix, measure.mjs the section against the reference, edit
   A->>V: run again, then the core set before done
