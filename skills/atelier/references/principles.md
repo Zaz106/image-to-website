@@ -36,6 +36,15 @@ A recreation that plays safe looks amateur next to its reference. Match the refe
 - Every section's content shares the page gutter. Left-align body text; centre only short headings.
 - Same radius and shadow everywhere (1–2 radii + pill, 2–3 elevations).
 
+## Lines
+
+A line is its own element, never a border on something else.
+- Horizontal: `<hr class="hairline">` between the blocks. Vertical: `<span class="hairline hairlineV" aria-hidden="true">` between the columns, in the same flex or grid row. Colour with `--hairline`, thickness with `height` (`width` when vertical).
+- Why: a border takes its box's length, padding and corner radius, so it bends at rounded corners and can't be inset, moved or shortened on its own.
+- Rows of items (FAQ, stats, link lists): a line element between the items. Inside a swipe row, loop or list, put it **in** the item: those scripts count direct children as cards.
+- Splits that stack on small screens: turn the vertical line horizontal (`width: 100%; height: 1px`) or hide it.
+- Borders are for outlining a whole box: inputs, outline buttons, icon tiles, cards. Real `<table>` cells may keep theirs. Text links underline with `text-decoration`.
+
 ## Images
 
 - Same ratio inside one component (all cards 4:5, or all 10:7). Never stretch: crop (`object-fit: cover`).

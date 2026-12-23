@@ -286,6 +286,27 @@ for (const [w, h] of sizes) {
       }
       if (off.size) warns.push(`${off.size} spacing values off the 4px scale (2, 4, 8, 12, 16, 20, 24...): ${[...off.keys()].slice(0, 4).join(", ")}`);
     }
+    // 6d2. Lines are elements, never borders (principles.md, Lines): a border on 1-3 sides, or a
+    //      one-sided hard shadow, is a line in disguise. Full outlines and real tables are fine.
+    {
+      const lines = new Set();
+      const seenColour = (c) => c !== "transparent" && !/(,|\/) ?0\)$/.test(c);
+      for (const e of all) {
+        if (!vis(e) || e.closest("svg, table, hr")) continue;
+        const b = e.getBoundingClientRect();
+        for (const pseudo of [null, "::before", "::after"]) {
+          const cs = getComputedStyle(e, pseudo);
+          if (pseudo && (cs.content === "none" || cs.content === "normal" || cs.display === "none")) continue;
+          if (/^matrix\(/.test(cs.transform) && Math.abs(parseFloat(cs.transform.split(",")[1])) > 0.01) continue; // rotated: a bubble tail or chevron
+          const bw = pseudo ? parseFloat(cs.width) || 0 : b.width, bh = pseudo ? parseFloat(cs.height) || 0 : b.height;
+          const on = ["Top", "Right", "Bottom", "Left"].filter((s) => parseFloat(cs[`border${s}Width`]) > 0 && cs[`border${s}Style`] !== "none" && seenColour(cs[`border${s}Color`]));
+          const long = on.some((s) => (s === "Top" || s === "Bottom" ? bw : bh) >= 24); // small carets and spinners are shapes
+          const shadow = cs.boxShadow.split(/,(?![^(]*\))/).some((s) => { const c = s.match(/[a-z-]+\([^)]*\)/)?.[0] || ""; const [x, y, blur, spread] = (s.replace(c, "").match(/-?[\d.]+px/g) || []).map(parseFloat); return seenColour(c) && blur === 0 && spread === 0 && (x === 0) !== (y === 0) && Math.abs(x + y) <= 2 && (x ? bh : bw) >= 24; }); // thicker offsets are the chunky card look
+          if ((on.length && on.length < 4 && long) || shadow) lines.add(`${label(e)}${pseudo || ""} (${shadow ? "shadow" : on.join(", ").toLowerCase()})`);
+        }
+      }
+      if (lines.size) fails.push(`${lines.size} line(s) drawn with a border: ${[...lines].slice(0, 5).join("; ")}. Use a real element, <hr class="hairline"> (references/principles.md, Lines)`);
+    }
     // 6e. Fonts: two families at most, and the declared ones actually loaded.
     const fams = new Set(all.filter(vis).map((e) => getComputedStyle(e).fontFamily.split(",")[0].replace(/["']/g, "").trim()));
     // A text wordmark may have its own face: it doesn't count towards the page's 1-2 families.

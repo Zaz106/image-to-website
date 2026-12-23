@@ -36,7 +36,7 @@ Then pick from the table. No cue → no motion beyond motion.md's defaults. **Ne
 | A stack of large lines (industries, values) over a photo or dark band | Lines brighten as they scroll past | `[data-scrub]` on the stack |
 | Paragraph with some words dark and the rest pale | Text fills as you scroll | `[data-scrub]` on word spans |
 | Nav link with a chevron (Pages ▾) | Dropdown menu | `[data-dropdown]` |
-| Announcement bar above a light header | Header sticks, bar scrolls away; header gains a border when scrolled | `position: sticky` + `[data-header]` |
+| Announcement bar above a light header | Header sticks, bar scrolls away; header gains a line along its bottom (a `.hairline` element that fades in) when scrolled | `position: sticky` + `[data-header]` |
 | Header over a hero, very long page | Header hides on scroll down, returns on scroll up | `[data-header="hide"]` |
 | Rows with `+` / chevrons | Accordion | `<details name>` (patterns.md) |
 | Play button on a photo/card | Video: plays inline muted, or opens a dialog | `<video>` / `<dialog>`; no video given → no play button (a fake control) |

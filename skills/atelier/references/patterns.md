@@ -49,7 +49,7 @@ Anything cut off by the screen edges, or a slider that should never end. `.loop[
 
 ## Stats / numbers
 
-4 → 2 × 2 at ≤ 768, 3 → stacked rows with a divider at ≤ 480. Numbers keep `font-variant-numeric: tabular-nums`.
+4 → 2 × 2 at ≤ 768, 3 → stacked rows with a `.hairline` between them at ≤ 480. Numbers keep `font-variant-numeric: tabular-nums`.
 
 ## Product UI / dashboard panel
 
@@ -76,7 +76,7 @@ Rebuild bubbles, avatar labels, typing dots and the input as HTML on the referen
 
 ## Stats band
 
-`[data-count]` on each number (count-up once). Rows with a label left and a big number right keep their dividers; ≤ 768 the number drops under the label.
+`[data-count]` on each number (count-up once). Rows with a label left and a big number right keep their dividers (`.hairline` elements); ≤ 768 the number drops under the label.
 
 ## Accordion / FAQ
 

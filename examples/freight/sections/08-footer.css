@@ -5,8 +5,9 @@
 .footGrid { display: grid; grid-template-columns: 710fr 202fr 145fr max-content; row-gap: 1.6875rem; padding-top: 2.4375rem; }
 .footGrid p.label, .footLegal { color: var(--color-inverse-muted); }
 .footStart { display: flex; align-items: center; margin-top: 0.5rem; }
-.footStart .h3 { position: relative; font-size: var(--text-sub); letter-spacing: -0.03em; padding-right: 1.0625rem; margin-right: 1.0625rem; white-space: nowrap; }
-.footStart .h3::after { content: ""; position: absolute; right: 0; top: 50%; width: 1px; height: 1.25rem; margin-top: -0.625rem; background: rgb(255 255 255 / 0.45); }
+.footStart .h3 { font-size: var(--text-sub); letter-spacing: -0.03em; white-space: nowrap; }
+.footStart .hairline, .footLegal .hairline { --hairline: rgb(255 255 255 / 0.45); align-self: center; }
+.footStart .hairline { height: 1.25rem; margin-inline: 1rem 1.0625rem; }
 .footBtn { background: #424242; color: #fff; letter-spacing: -0.02em; }
 .footBtn:hover { background: #565656; }
 .footAddress address { display: block; margin-top: 0.5rem; font-style: normal; line-height: 1; }
@@ -19,7 +20,7 @@
 .footQuick a:hover { background: rgb(255 255 255 / 0.12); }
 .footQuick img { width: 1.125rem; height: 1.125rem; }
 .footLegal { display: flex; align-items: center; gap: 0.5rem; margin-top: 4rem; }
-.footLegal span + span { padding-left: 0.5rem; border-left: 1px solid rgb(255 255 255 / 0.45); line-height: 1.375rem; }
+.footLegal .hairline { height: 1.375rem; }
 
 /* Wordmark. --m is one design px of the reference's 1168-wide wordmark, so it always runs edge to edge. */
 .footMark { --m: calc((100vw - 2 * var(--edge)) / 1168); position: relative; height: calc(135 * var(--m)); margin-top: 0.75rem; color: var(--color-wordmark); white-space: nowrap; }
@@ -45,8 +46,6 @@
 }
 @media (max-width: 480px) {
   .footStart { flex-direction: column; align-items: stretch; gap: 1rem; }
-  .footStart .h3 { margin: 0; padding: 0; }
-  .footStart .h3::after { display: none; }
+  .footStart .hairline, .footLegal .hairline { display: none; }
   .footLegal { flex-direction: column; align-items: flex-start; gap: 0; }
-  .footLegal span + span { padding: 0; border: 0; }
 }

@@ -13,6 +13,7 @@ This skill **builds what it is given**, not what it imagines. The reference deci
 - Add sections, decoration or brand elements the reference doesn't have.
 - Let anything scroll sideways or show a horizontal scrollbar, unless the reference shows a scroller.
 - Ship a frozen frame: a row cut off by the screen, a highlighted item in a clipped list, typing dots, big stats. Those are behaviours the still is pointing at; build them (references/behaviours.md).
+- Draw a line with a border. A divider, rule or separator is its own element (`<hr class="hairline">`), never `border-top`/`-right`/`-bottom`/`-left` or a one-sided shadow on the thing beside it. Borders only outline a whole box.
 - Put text on a photo over a solid band: scrims fade to transparent.
 - Use the AI-default fonts (Inter, Instrument Serif, Playfair, Fraunces, Space Grotesk, Poppins) unless the reference really uses them.
 
