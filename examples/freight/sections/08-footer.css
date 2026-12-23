@@ -1,0 +1,52 @@
+/* 08 footer: contact row, address, links, socials, legal line, edge-to-edge wordmark */
+.foot { background: var(--color-inverse-bg); color: var(--color-inverse-text); padding: 4rem var(--edge) 1rem; overflow: clip; }
+.foot .label, .footNav a { letter-spacing: 0.03em; }
+.foot ul { list-style: none; padding: 0; }
+.footGrid { display: grid; grid-template-columns: 710fr 202fr 145fr max-content; row-gap: 1.6875rem; padding-top: 2.4375rem; }
+.footGrid p.label, .footLegal { color: var(--color-inverse-muted); }
+.footStart { display: flex; align-items: center; margin-top: 0.5rem; }
+.footStart .h3 { position: relative; font-size: var(--text-sub); letter-spacing: -0.03em; padding-right: 1.0625rem; margin-right: 1.0625rem; white-space: nowrap; }
+.footStart .h3::after { content: ""; position: absolute; right: 0; top: 50%; width: 1px; height: 1.25rem; margin-top: -0.625rem; background: rgb(255 255 255 / 0.45); }
+.footBtn { background: #424242; color: #fff; letter-spacing: -0.02em; }
+.footBtn:hover { background: #565656; }
+.footAddress address { display: block; margin-top: 0.5rem; font-style: normal; line-height: 1; }
+.footNav ul { margin-top: 0.375rem; }
+.footNav a { display: flex; align-items: center; min-height: 1.625rem; font-family: var(--font-mono); font-size: var(--text-label); text-transform: uppercase; white-space: nowrap; transition: color var(--dur-fast) var(--ease); }
+.footNav a:hover { color: var(--color-inverse-muted); }
+.footQuick { grid-column: 1; }
+.footQuick ul { display: flex; gap: 0.28125rem; margin-top: 0.5625rem; }
+.footQuick a { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--color-inverse-line); transition: background-color var(--dur-fast) var(--ease); }
+.footQuick a:hover { background: rgb(255 255 255 / 0.12); }
+.footQuick img { width: 1.125rem; height: 1.125rem; }
+.footLegal { display: flex; align-items: center; gap: 0.5rem; margin-top: 4rem; }
+.footLegal span + span { padding-left: 0.5rem; border-left: 1px solid rgb(255 255 255 / 0.45); line-height: 1.375rem; }
+
+/* Wordmark. --m is one design px of the reference's 1168-wide wordmark, so it always runs edge to edge. */
+.footMark { --m: calc((100vw - 2 * var(--edge)) / 1168); position: relative; height: calc(135 * var(--m)); margin-top: 0.75rem; color: var(--color-wordmark); white-space: nowrap; }
+.footMark span { position: absolute; line-height: 1; transform-origin: 0 0; }
+.footWord { font-size: calc(159.3 * var(--m)); letter-spacing: 0.085em; top: -0.146em; left: -0.0486em; transform: scaleX(1.07); -webkit-text-stroke: calc(15.5 * var(--m)) currentColor; }
+.footWord b { font-weight: inherit; letter-spacing: 0.015em; } /* the reference sets the H tighter to the G */
+.footReg { right: 0; top: 0; display: grid; place-items: center; width: calc(49 * var(--m)); height: calc(51 * var(--m)); border: calc(5.5 * var(--m)) solid; border-radius: 50%; font-family: var(--font-body); font-size: calc(35 * var(--m)); -webkit-text-stroke: calc(3 * var(--m)) currentColor; }
+
+@media (min-width: 1201px) { .footMark { --m: calc(var(--u) / 16); } }
+@media (min-width: 1025px) {
+  .foot { display: flex; flex-direction: column; height: calc(48.5625 * var(--u)); padding: calc(4.875 * var(--u)) var(--edge) calc(0.8125 * var(--u)); }
+  .footLegal { margin-top: auto; }
+}
+@media (max-width: 1024px) {
+  .footGrid { grid-template-columns: minmax(0, 1fr) auto auto auto; column-gap: 2rem; }
+  .footNav a { min-height: 2.75rem; }
+  .footNav ul { margin-top: 0; }
+}
+@media (max-width: 768px) {
+  .footGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; padding-top: 2rem; }
+  .footContact, .footQuick { grid-column: 1 / -1; }
+  .footMain { grid-area: 2 / 1 / span 2; }
+}
+@media (max-width: 480px) {
+  .footStart { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .footStart .h3 { margin: 0; padding: 0; }
+  .footStart .h3::after { display: none; }
+  .footLegal { flex-direction: column; align-items: flex-start; gap: 0; }
+  .footLegal span + span { padding: 0; border: 0; }
+}

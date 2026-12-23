@@ -1,0 +1,53 @@
+/* Header: overlays the hero; the menu panel sits behind the bar, so the same button closes it. */
+.head { position: absolute; inset: 0 0 auto; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 4.5rem; padding-inline: var(--edge); color: var(--color-inverse-text); }
+.head:has(.headPanel[data-open]) { position: fixed; }
+.headLogo { display: flex; align-items: flex-start; justify-self: start; padding-block: 1rem; font-size: 1.125rem; }
+.headLogo sup { margin: 0.0625rem 0 0 0.125rem; font: 400 0.625rem/1 var(--font-body); -webkit-text-stroke: 0; }
+.headMenu { position: relative; width: 2.75rem; height: 2.75rem; }
+.headMenu span { position: absolute; left: 50%; top: 50%; width: 1.25rem; height: 0.09375rem; margin: -0.046875rem 0 0 -0.625rem; background: currentColor; transform: translateY(-0.28125rem); transition: transform var(--dur-base) var(--ease); }
+.headMenu span + span { transform: translateY(0.28125rem); }
+.headMenu[aria-expanded="true"] span { transform: rotate(45deg); }
+.headMenu[aria-expanded="true"] span + span { transform: rotate(-45deg); }
+.headQuote { justify-self: end; min-height: 2.75rem; letter-spacing: 0.03em; margin-right: -0.03em; }
+
+.headPanel { position: fixed; inset: 0; z-index: -1; overflow-y: auto; overscroll-behavior: contain; padding: 7rem var(--gutter) 2rem; background: var(--color-inverse-bg); opacity: 0; visibility: hidden; transition: opacity var(--dur-base) var(--ease), visibility 0s linear var(--dur-base); }
+/* Only opacity moves on opening: visible at once, so the script can focus the first link. */
+.headPanel[data-open] { opacity: 1; visibility: visible; transition: opacity var(--dur-base) var(--ease); }
+/* Inherited visibility must not run a transition of its own (reduced motion sets a duration on everything). */
+.headPanel * { transition-property: color, background-color; }
+.headNav { display: flex; flex-direction: column; min-height: 100%; }
+.headNav .rule { flex: none; margin-top: 0.8125rem; }
+.headLinks { list-style: none; padding: 0; margin-block: 1.5rem 2rem; font-family: var(--font-display); font-size: clamp(2rem, 9svh, var(--text-display)); line-height: 1.15; letter-spacing: var(--tracking-display); }
+.headLinks a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.headContact { align-self: flex-start; margin-top: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .headQuote, .headLinks a { transition: color var(--dur-fast) var(--ease); }
+  .headQuote:hover, .headLinks a:hover { color: var(--color-accent); }
+}
+/* While the menu is open the page behind it, and the bar's quote link, leave the tab order. */
+body:has(.headPanel[data-open]) > :is(main, footer, .srOnly), .head:has(.headPanel[data-open]) > :is(.headLogo, .headQuote) { visibility: hidden; }
+body:has(.headPanel[data-open]) > :is(main, footer) { transition: visibility 0s linear var(--dur-base); }
+
+/* Hero */
+.hero .display { letter-spacing: -0.064em; }
+.hero { --shade: linear-gradient(rgb(16 12 8 / 0.45), rgb(14 9 8 / 0.5) 28%, rgb(12 7 8 / 0.62) 52%, rgb(10 6 7 / 0.72) 78%, rgb(6 4 5 / 0.84)); display: flex; flex-direction: column; justify-content: flex-end; min-height: min(calc(52.1875 * var(--u)), max(100svh, 42rem)); padding: 6rem var(--gutter) calc(3.6875 * var(--u)); }
+.hero .photo { filter: saturate(0.7); }
+.heroLabel { display: flex; }
+.heroLabel svg, .headNav .label svg { margin-left: 0.21875rem; }
+.hero .rule { margin-top: 0.8125rem; }
+.heroRow { display: grid; grid-template-columns: calc(50.375 * var(--u)) minmax(0, 1fr); margin-top: calc(4.9375 * var(--u)); }
+.heroAside { position: relative; padding: calc(1.8125 * var(--u)) 0 0 1.625rem; }
+.heroTurn { position: absolute; left: 0; margin-top: 0.4375rem; width: 0.625rem; }
+.heroSub { font-size: var(--text-sub); line-height: 1.2273; letter-spacing: -0.034em; }
+.heroAside .btn { margin-top: 2.0625rem; padding-inline: 1.5625rem; letter-spacing: -0.03em; }
+
+@media (max-width: 1024px) {
+  .hero { min-height: min(100svh, 52rem); padding: 9rem var(--gutter) 3rem; }
+  .heroRow { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 2.5rem; }
+  .heroAside { padding-top: 0; }
+}
+@media (max-width: 480px) {
+  .hero h1 br, .heroSub br { display: none; }
+}
+@media (min-width: 1025px) and (max-width: 1199px) { .hero { --text-sub: calc(1.375 * var(--u)); } }
+@media (min-width: 1025px) { .heroSub { white-space: nowrap; } }

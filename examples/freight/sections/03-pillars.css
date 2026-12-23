@@ -1,0 +1,15 @@
+/* Three photo panels, edge to edge; a snap row with dots on phones. */
+.pillRow { list-style: none; }
+.pillCard { --shade: linear-gradient(rgb(0 0 0 / 0.68) 35%, rgb(0 0 0 / 0.42)); display: flex; flex-direction: column; align-items: flex-start; min-height: calc(31.125 * var(--u)); padding: calc(3.875 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)); }
+.pillNum { position: relative; display: grid; place-items: center; width: 2.3125rem; height: 2.3125rem; margin-bottom: 1.0625rem; font-size: var(--text-label); line-height: 1; letter-spacing: 0; }
+.pillNum svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgb(255 255 255 / 0.5); stroke-dasharray: 2 2.04; }
+.pillText { max-width: 20.75rem; margin-top: 1rem; color: #d9d9d9; }
+@media (min-width: 769px) { .pillRow { gap: 0; padding: 0; } }
+@media (min-width: 1025px) { .pillText { text-wrap: wrap; } }
+@media (max-width: 1024px) { .pillCard { min-height: 28rem; padding: 3rem 1.5rem; } }
+@media (max-width: 768px) {
+  .pill { padding-bottom: 3rem; }
+  .pillRow { margin-inline: 0; padding-block: 0; } /* the section has no gutter to pull out of */
+  .pillCard { min-height: 26rem; padding: 2rem 1.5rem; border-radius: var(--radius-card); }
+  .pill .dots button::after { inset: -0.625rem -0.25rem; } /* 44px tall tap area */
+}
