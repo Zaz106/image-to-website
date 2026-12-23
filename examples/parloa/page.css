@@ -195,12 +195,14 @@
 .ctaSide { max-width: 26rem; justify-self: end; font-size: var(--text-small); }
 .ctaActions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
 .ctaStats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.ctaStats .hairline { display: none; }
 .ctaStats dt { font-family: var(--font-display); font-weight: 300; font-size: var(--text-stat); line-height: 1; }
 .ctaStats dd { font-size: var(--text-small); margin-top: 0.75rem; opacity: 0.9; }
 @media (max-width: 1024px) { .ctaInner { padding-block: 5rem 4rem; } .ctaHead { grid-template-columns: 1fr; gap: 1.5rem; } .ctaSide { justify-self: start; } }
 @media (max-width: 480px) {
   .ctaStats { grid-template-columns: 1fr; gap: 0; }
-  .ctaStats div { padding-block: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.35); }
+  .ctaStats div { padding-block: 1.25rem; position: relative; }
+  .ctaStats .hairline { display: block; position: absolute; top: 0; --hairline: rgb(255 255 255 / 0.35); }
   .ctaActions { flex-direction: column; }
   .ctaActions .btn { width: 100%; }
 }
@@ -219,7 +221,7 @@
 .footerCols h3 { font-family: var(--font-body); font-size: var(--text-small); font-weight: 500; letter-spacing: 0; margin-bottom: 1rem; }
 .footerCols ul { list-style: none; padding: 0; display: grid; gap: 0.5rem; color: var(--color-muted); }
 .footerCols a:hover, .footerLegal a:hover { color: var(--color-text); }
-.footerLegal { display: flex; justify-content: space-between; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 0.75rem; }
+.footerLegal { display: flex; justify-content: space-between; gap: 1rem; padding-top: 2rem; color: var(--color-muted); font-size: 0.75rem; }
 .footerLegal ul { list-style: none; padding: 0; display: flex; gap: 1.5rem; }
 .footerLegal a, .footerCols a { min-width: 2.75rem; }
 @media (max-width: 1280px) { .footerCols { margin-left: 0; padding-left: 0; } }

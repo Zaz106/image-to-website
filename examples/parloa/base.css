@@ -34,6 +34,12 @@ p { text-wrap: pretty; }
 .lead { font-size: var(--text-lead); color: var(--color-muted); }
 .small { font-size: var(--text-small); }
 
+/* Lines are real elements, never borders: <hr class="hairline"> between blocks, <span class="hairline"
+ * aria-hidden="true"> where an hr can't go, plus .hairlineV in a flex or grid row for a vertical one.
+ * Recolour with --hairline; the space around it is margin or gap. */
+.hairline { display: block; flex: none; width: 100%; height: 1px; margin: 0; border: 0; background: var(--hairline, var(--color-line)); }
+.hairlineV { width: 1px; height: auto; align-self: stretch; }
+
 /* Buttons: two sizes only. */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.25rem; border-radius: var(--radius-button); font-size: var(--text-small); font-weight: 500; line-height: 1; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
 .btn:active { transform: translateY(1px); }

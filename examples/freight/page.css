@@ -25,8 +25,8 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); }
 .photoBox { position: relative; overflow: clip; isolation: isolate; color: var(--color-inverse-text); background: var(--color-inverse-bg); }
 .photoBox > .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .photoBox::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shade, rgb(0 0 0 / 0.5)); }
-/* Hairline whose ends curl down, as in the hero and footer. */
-.rule { height: 0.5rem; border: 1px solid var(--color-inverse-line); border-bottom: 0; border-radius: 0.5rem 0.5rem 0 0; -webkit-mask-image: linear-gradient(#000 20%, transparent); mask-image: linear-gradient(#000 20%, transparent); }
+/* Line under the hero label, in the menu and across the footer. */
+.rule { margin-bottom: 0.4375rem; --hairline: var(--color-inverse-line); }
 
 /* ---- sections/01-hero.css ---- */
 /* Header: overlays the hero; the menu panel sits behind the bar, so the same button closes it. */
@@ -92,8 +92,7 @@ body:has(.headPanel[data-open]) > :is(main, footer) { transition: visibility 0s 
 .whatCards { grid-column: 2; min-height: calc(21.375 * var(--u)); margin: calc(7.5 * var(--u)) 0 0 calc(-0.4375 * var(--u)); }
 .whatRow { list-style: none; padding: 0; }
 .whatCard { position: relative; padding-left: 1.625rem; }
-/* Hairline whose ends curl left. */
-.whatCard::before { content: ""; position: absolute; inset: 0 auto 0 -0.4375rem; width: 0.5rem; border: 1px solid var(--color-line); border-left: 0; border-radius: 0 0.5rem 0.5rem 0; -webkit-mask-image: linear-gradient(to left, #000 20%, transparent); mask-image: linear-gradient(to left, #000 20%, transparent); }
+.whatLine { position: absolute; inset: 0 auto 0 0; }
 .whatIcon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-button); background: var(--color-surface); }
 .whatIcon svg { width: 1.125rem; height: 1.125rem; }
 .whatCard .h3 { max-width: 12rem; margin-top: 1.625rem; letter-spacing: -0.02em; }
@@ -216,8 +215,9 @@ body:has(.headPanel[data-open]) > :is(main, footer) { transition: visibility 0s 
 .footGrid { display: grid; grid-template-columns: 710fr 202fr 145fr max-content; row-gap: 1.6875rem; padding-top: 2.4375rem; }
 .footGrid p.label, .footLegal { color: var(--color-inverse-muted); }
 .footStart { display: flex; align-items: center; margin-top: 0.5rem; }
-.footStart .h3 { position: relative; font-size: var(--text-sub); letter-spacing: -0.03em; padding-right: 1.0625rem; margin-right: 1.0625rem; white-space: nowrap; }
-.footStart .h3::after { content: ""; position: absolute; right: 0; top: 50%; width: 1px; height: 1.25rem; margin-top: -0.625rem; background: rgb(255 255 255 / 0.45); }
+.footStart .h3 { font-size: var(--text-sub); letter-spacing: -0.03em; white-space: nowrap; }
+.footStart .hairline, .footLegal .hairline { --hairline: rgb(255 255 255 / 0.45); align-self: center; }
+.footStart .hairline { height: 1.25rem; margin-inline: 1rem 1.0625rem; }
 .footBtn { background: #424242; color: #fff; letter-spacing: -0.02em; }
 .footBtn:hover { background: #565656; }
 .footAddress address { display: block; margin-top: 0.5rem; font-style: normal; line-height: 1; }
@@ -230,7 +230,7 @@ body:has(.headPanel[data-open]) > :is(main, footer) { transition: visibility 0s 
 .footQuick a:hover { background: rgb(255 255 255 / 0.12); }
 .footQuick img { width: 1.125rem; height: 1.125rem; }
 .footLegal { display: flex; align-items: center; gap: 0.5rem; margin-top: 4rem; }
-.footLegal span + span { padding-left: 0.5rem; border-left: 1px solid rgb(255 255 255 / 0.45); line-height: 1.375rem; }
+.footLegal .hairline { height: 1.375rem; }
 
 /* Wordmark. --m is one design px of the reference's 1168-wide wordmark, so it always runs edge to edge. */
 .footMark { --m: calc((100vw - 2 * var(--edge)) / 1168); position: relative; height: calc(135 * var(--m)); margin-top: 0.75rem; color: var(--color-wordmark); white-space: nowrap; }
@@ -256,9 +256,7 @@ body:has(.headPanel[data-open]) > :is(main, footer) { transition: visibility 0s 
 }
 @media (max-width: 480px) {
   .footStart { flex-direction: column; align-items: stretch; gap: 1rem; }
-  .footStart .h3 { margin: 0; padding: 0; }
-  .footStart .h3::after { display: none; }
+  .footStart .hairline, .footLegal .hairline { display: none; }
   .footLegal { flex-direction: column; align-items: flex-start; gap: 0; }
-  .footLegal span + span { padding: 0; border: 0; }
 }
 

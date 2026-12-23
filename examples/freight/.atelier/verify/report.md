@@ -1,4 +1,4 @@
-# verify index.html
+# verify examples/freight/index.html
 PASS: 0 fail, 27 warn across 8 sizes. Look at contact.png and compare.png.
 Visual match 87%: 32 section(s)/box(es)/word(s) off, see "Compare" below and match-NN.png.
 
@@ -35,12 +35,12 @@ Visual match 87%: 32 section(s)/box(es)/word(s) off, see "Compare" below and mat
 - warn 3 font families in use (Geist, Michroma, Geist Mono): keep to 1-2 (a .logo wordmark may add one)
 - warn h2 in 4 sizes: 32px, 40px, 44px, 52px
 
-## 390x844 (5079px tall)
+## 390x844 (5073px tall)
 - warn text under 12px: sup "®" 10px, span.footReg 10.488px
 - warn 3 font families in use (Geist, Michroma, Geist Mono): keep to 1-2 (a .logo wordmark may add one)
 - warn h2 in 4 sizes: 28px, 36px, 40px, 44px
 
-## 360x740 (4977px tall)
+## 360x740 (4971px tall)
 - warn text under 12px: sup "®" 10px, span.footReg 9.82877px
 - warn 3 font families in use (Geist, Michroma, Geist Mono): keep to 1-2 (a .logo wordmark may add one)
 - warn h2 in 3 sizes: 28px, 36px, 40px
@@ -48,11 +48,6 @@ Visual match 87%: 32 section(s)/box(es)/word(s) off, see "Compare" below and mat
 
 ## Behaviours (motion on, widest size)
 - ok   loop .newsLoop: next goes round past the last card without a gap (6 clicks)
-- ok   plan names data-scrub: on the page
-- ok   plan names data-loop: on the page
-- ok   plan names data-snap: on the page
-- ok   plan names data-drag: on the page
-- ok   plan names data-offset: on the page
 
 ## Motion (motion on, widest size)
 - profile: crisp; 0 reveal(s), 0 load-in, 0 self-moving
