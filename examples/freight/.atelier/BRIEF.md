@@ -1,0 +1,14 @@
+# Brief for section agents (Freight, Atelier skill)
+You are one of 3 agents rebuilding one landing page from a screenshot. Skill: /home/user/atelier/skills/atelier/SKILL.md (skim it, plus references/patterns.md; behaviours are documented in comments in assets/atelier.js and base.css).
+Working dir: /home/user/atelier/examples/freight
+- Reference at design scale: .atelier/ref/ref.png (1200x6633). Section tops: hero 0, what 835, pillars 1803, tech 2301, road 2978, news 4047, cta 5056, footer 5856, end 6633. Crop your part and look at it. Measured numbers: .atelier/page.plan.md. Build to them, within 2-3px at 1200 wide, and match the line breaks.
+- Shared, DO NOT EDIT: tokens.css, base.css, atelier.js, fonts/, sections/00-shared.css, .atelier/*, img/ photos (already chosen and cropped; every one has a half-size `-1x.webp` for srcset), other agents' files. Need a change? Do it inside your own section css and report it.
+- You own ONLY sections/NN-name.html + .css for your numbers. Fragments are concatenated in order into <body>. 01-hero.html holds <header> then opens `<main id="main">` and the hero section; 08-footer.html closes `</main>` first, then <footer>.
+- Class prefix per section: head/hero, what, pill, tech, road, news, cta, foot. Reuse .display .leadText .h3 .label (with <svg><use href="#plus"/></svg>) .btn .btnInk .btnGlass .logoText .photoBox > img.photo (set --shade) .rule. Symbols: #plus #arrow #chevron #feather. Page has a single h1 (hero).
+- Units: at >1200 wide, section heights and big offsets use calc(N * var(--u)) (N = design px / 16) so sections keep the reference's proportions; small things use rem. At 1200, --u = 1rem = 16px. At ≤1024 let sections size to content with --section-y padding, no fixed heights, nothing absolute that could collide.
+- HARD RULE from the owner: no scroll animations (no data-reveal, data-load, sticky, parallax). Only the behaviours named in the plan, colour hovers, data-hover="zoom" on photo cards and data-hover="nudge" on arrows. Reduced motion must be respected.
+- Owner's taste: scrims are gradients that fade out, never solid bands; no horizontal page scrollbar ever; phone card rows are snap rows with dots 0.5rem apart; tap targets ≥ 44px on touch sizes; spacing in multiples of 4 (measured odd positions are fine as noted).
+- Images: width/height attributes, alt, srcset (-1x at half width), lazy below the hero, fetchpriority high on the hero.
+- Preview without clobbering others: copy the example dir to /tmp/fr-<letter>, symlink or copy your sections in, run `sh .atelier/assemble.sh` there. Screenshot with Playwright (`require('playwright')`, chromium.launch()) at 1200, compare to the reference crop side by side, then check 1920, 1440, 1024, 768, 390, 360.
+- Keep every script under a minute. Do NOT git commit or push. Don't spawn agents.
+- Reply briefly: files, section heights at 1200 vs the plan, anything not matched or worth the lead knowing.

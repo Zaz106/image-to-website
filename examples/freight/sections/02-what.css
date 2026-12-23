@@ -1,0 +1,35 @@
+.what { display: grid; grid-template-columns: calc(17.375 * var(--u)) minmax(0, 1fr); align-content: start; min-height: calc(60.5 * var(--u)); padding: calc(7.75 * var(--u)) 0 0 var(--gutter); }
+.whatLabel { align-self: start; }
+.whatLabel svg { margin-left: 0.21875rem; }
+.whatLead { letter-spacing: -0.032em; padding-right: 1rem; }
+/* The rules sit 7px left of the statement and the button 10px left of them, as measured. */
+.whatCards { grid-column: 2; min-height: calc(21.375 * var(--u)); margin: calc(7.5 * var(--u)) 0 0 calc(-0.4375 * var(--u)); }
+.whatRow { list-style: none; padding: 0; }
+.whatCard { position: relative; padding-left: 1.625rem; }
+/* Hairline whose ends curl left. */
+.whatCard::before { content: ""; position: absolute; inset: 0 auto 0 -0.4375rem; width: 0.5rem; border: 1px solid var(--color-line); border-left: 0; border-radius: 0 0.5rem 0.5rem 0; -webkit-mask-image: linear-gradient(to left, #000 20%, transparent); mask-image: linear-gradient(to left, #000 20%, transparent); }
+.whatIcon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-button); background: var(--color-surface); }
+.whatIcon svg { width: 1.125rem; height: 1.125rem; }
+.whatCard .h3 { max-width: 12rem; margin-top: 1.625rem; letter-spacing: -0.02em; }
+.whatCard p { max-width: 14.125rem; margin-top: 0.75rem; text-wrap: wrap; }
+.whatMore { grid-column: 2; justify-self: start; margin-left: calc(-1.0625 * var(--u)); padding-inline: 1.5625rem; letter-spacing: -0.03em; }
+@media (min-width: 1025px) {
+  .whatRow { grid-auto-flow: row; grid-template-columns: repeat(2, calc(19.25 * var(--u))) minmax(0, 1fr); gap: 0; align-items: start; }
+  .whatCard p { max-width: calc(14.125 * var(--u)); }
+  .whatCard:last-child p { max-width: calc(13.5 * var(--u)); }
+}
+@media (max-width: 1024px) {
+  .what { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: var(--section-y) var(--gutter); }
+  .whatLead { margin-top: 1.5rem; padding-right: 0; }
+  .whatLead br { display: none; }
+  .whatCards, .whatMore { grid-column: 1; }
+  .whatCards { min-height: 0; margin: 4rem 0 0; }
+  .whatRow { gap: 1.5rem; }
+  .whatMore { margin: 3rem 0 0; }
+}
+@media (max-width: 768px) {
+  .whatCards { margin-top: 3rem; }
+  .whatRow { padding-inline: var(--gutter); gap: 0.75rem; }
+  .whatCard p { max-width: 18rem; }
+  .whatMore { margin-top: 2rem; }
+}

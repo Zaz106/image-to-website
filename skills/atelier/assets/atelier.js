@@ -191,6 +191,8 @@
     const speed0 = reduce ? 0 : parseFloat(vp.dataset.speed || "0");
     const autoplay = reduce ? 0 : parseInt(vp.dataset.autoplay || "0", 10);
     const snap = vp.hasAttribute("data-snap");
+    // Dots count from the first item in the markup, so data-offset="3" lights the fourth dot.
+    const lead = vp.hasAttribute("data-center") ? 0 : Math.floor(parseFloat(vp.dataset.offset || "0"));
     let setW = 0, step = 0, base = 0, x = 0, v = 0, speed = speed0, hover = false, focus = false, paused = false, visible = true;
     let tween = null, drag = null, last = 0, sinceUser = 0;
     const measure = () => {
@@ -214,7 +216,7 @@
         const b = document.createElement("button");
         b.type = "button";
         b.setAttribute("aria-label", `Slide ${i + 1} of ${n}`);
-        b.addEventListener("click", () => { sinceUser = 0; const cur = Math.round((x - base) / step); const d = ((i - (((cur % n) + n) % n)) + n) % n; go((d > n / 2 ? d - n : d)); });
+        b.addEventListener("click", () => { sinceUser = 0; const cur = Math.round((x - base) / step) + lead; const d = ((i - (((cur % n) + n) % n)) + n) % n; go((d > n / 2 ? d - n : d)); });
         dotsBox.append(b);
         return b;
       });
@@ -222,7 +224,7 @@
     let lastDot = -1;
     function dots() {
       if (!dotBtns.length || !step) return;
-      const i = ((Math.round((x - base) / step) % n) + n) % n;
+      const i = (((Math.round((x - base) / step) + lead) % n) + n) % n;
       if (i === lastDot) return;
       lastDot = i;
       dotBtns.forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
