@@ -1,0 +1,60 @@
+/* tokens.css: Calder legal AI landing page. Design width 1440. */
+@font-face { font-family: "Commissioner"; src: url("fonts/commissioner-var.woff2") format("woff2"); font-weight: 200 600; font-display: swap; }
+/* The wordmark: Commissioner with its flare axis at 100, five letters only. */
+@font-face { font-family: "Commissioner Flare"; src: url("fonts/commissioner-flare-word.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root {
+  --color-bg: #fcfcfa;
+  --color-surface: #e6e6e5;
+  --color-text: #0d0f16;
+  --color-muted: #5e5e5e;
+  --color-line: #c9c9c7;
+  --color-accent: #013c26;
+  --color-accent-hover: #0a5a3c;
+  --color-accent-bright: #025232;
+  --color-on-accent: #ffffff;
+  --color-sand: #e1ddda;
+  --color-inverse-bg: #0d1018;
+  --color-inverse-text: #f6f6f4;
+  --color-inverse-line: #343740;
+  --color-focus: #2b6cff;
+  --color-pill: rgb(104 104 104 / 0.92);
+
+  --font-display: "Commissioner", system-ui, sans-serif;
+  --font-body: "Commissioner", system-ui, sans-serif;
+  --font-word: "Commissioner Flare", "Commissioner", serif;
+  --weight-display: 400;
+  --tracking-display: -0.01em;
+  --text-display: 3.25rem;  /* 52 */
+  --text-h2: 2.375rem;      /* 38 */
+  --text-h3: 1.9375rem;     /* 31 */
+  --text-lead: 1.3125rem;   /* 21 */
+  --text-body: 1.0625rem;   /* 17 */
+  --text-small: 0.875rem;   /* 14 */
+  --text-tiny: 0.75rem;     /* 12 */
+  --text-stat: 5.625rem;    /* 90 */
+
+  --container: 90rem;
+  --gutter: 1.5rem;
+  --section-y: 5rem;
+  --gap-cards: 2rem;
+
+  --radius-card: 1rem;
+  --radius-pill: 1.25rem;
+  --radius-button: 999px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 700ms;
+  --rise: 1rem;
+  --stagger: 70ms;
+  --lift: -0.25rem;
+  --zoom: 1.04;
+}
+@media (max-width: 1024px) { :root { --gutter: 2rem; --text-display: 3rem; --text-h2: 2.5rem; --text-h3: 1.875rem; --gap-cards: 1.5rem; } }
+@media (max-width: 768px)  { :root { --text-display: 2.75rem; --text-h2: 2.25rem; --text-stat: 5rem; } }
+@media (max-width: 480px)  { :root { --gutter: 1.25rem; --text-display: 2.5rem; --text-h2: 2rem; --text-h3: 1.625rem; --text-lead: 1.1875rem; --section-y: 4rem; } }
+@media (max-width: 360px)  { :root { --gutter: 1rem; --text-display: 2.375rem; } }
