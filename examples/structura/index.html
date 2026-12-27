@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="page.css">
-  <script src="atelier.js" defer></script>
+  <script src="behaviours.js" defer></script>
 </head>
 <body>
   <a class="srOnly" href="#main">Skip to content</a>
@@ -98,7 +98,7 @@
     </div>
   </div>
   <script>
-    // Hovering a service with a mouse selects it, same as a click (atelier.js runs the tabs).
+    // Hovering a service with a mouse selects it, same as a click (behaviours.js runs the tabs).
     document.querySelectorAll(".servTab").forEach((tab) => {
       tab.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") tab.click(); });
     });

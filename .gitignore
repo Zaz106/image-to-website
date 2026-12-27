@@ -4,10 +4,8 @@ site-kit/tools/node_modules/
 site-kit/figma/shots/
 site-kit/figma/diff/
 # Verify output: keep the report and contact sheet, not every full-size shot.
-**/.atelier/verify/*
-!**/.atelier/verify/report.md
-!**/.atelier/verify/contact.png
+**/.page-build/verify/*
+!**/.page-build/verify/report.md
+!**/.page-build/verify/contact.png
 # Reference images are the user's input; don't publish them.
-**/.atelier/ref/
-# Packaged zip (tools/package.mjs)
-dist/
+**/.page-build/ref/

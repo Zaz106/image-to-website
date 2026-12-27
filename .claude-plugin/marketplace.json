@@ -1,9 +1,9 @@
 {
-  "name": "atelier",
+  "name": "image-to-website",
   "owner": { "name": "Zaz106" },
   "plugins": [
     {
-      "name": "atelier",
+      "name": "image-to-website",
       "source": "./",
       "description": "Image or Figma link to a responsive page, checked with Playwright at every breakpoint."
     }

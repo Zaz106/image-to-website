@@ -1,6 +1,6 @@
 # Architecture
 
-How Atelier turns one input (an image or a Figma link) into the same page, built with real assets and working at every screen size. The diagrams are Mermaid: they render on GitHub, and paste straight into Miro (Creation bar > Formats > Diagram > Build with code, or paste onto the board).
+How image-to-website turns one input (an image or a Figma link) into the same page, built with real assets and working at every screen size. The diagrams are Mermaid: they render on GitHub, and paste straight into Miro (Creation bar > Formats > Diagram > Build with code, or paste onto the board).
 
 ## 1. Pipeline
 
