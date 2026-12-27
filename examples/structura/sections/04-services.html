@@ -29,7 +29,7 @@
     </div>
   </div>
   <script>
-    // Hovering a service with a mouse selects it, same as a click (atelier.js runs the tabs).
+    // Hovering a service with a mouse selects it, same as a click (behaviours.js runs the tabs).
     document.querySelectorAll(".servTab").forEach((tab) => {
       tab.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") tab.click(); });
     });

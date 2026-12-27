@@ -1,4 +1,4 @@
-/* Atelier base: reset, page scaling, gutters, section rhythm, the swipe row.
+/* Base styles: reset, page scaling, gutters, section rhythm, the swipe row.
  * Copy into the project once (standalone builds) or port the rules to the
  * project's own system (Tailwind, CSS modules). tokens.css defines the --vars. */
 
@@ -101,9 +101,9 @@ p { text-wrap: pretty; }
 
 /* Load-in: the hero's children arrive in order once, on load (CSS only, no JS needed).
  * <div data-load> eyebrow, h1, lead, buttons, media </div>: 5 steps at most. */
-@keyframes atelierIn { from { opacity: 0; transform: translateY(calc(var(--rise) * 0.75)); } }
+@keyframes loadIn { from { opacity: 0; transform: translateY(calc(var(--rise) * 0.75)); } }
 @media (prefers-reduced-motion: no-preference) {
-  [data-load] > * { animation: atelierIn var(--dur-slow) var(--ease-out) both; animation-delay: calc(80ms + min(var(--i, 0), 4) * var(--stagger)); }
+  [data-load] > * { animation: loadIn var(--dur-slow) var(--ease-out) both; animation-delay: calc(80ms + min(var(--i, 0), 4) * var(--stagger)); }
   [data-load] > :nth-child(2) { --i: 1; } [data-load] > :nth-child(3) { --i: 2; } [data-load] > :nth-child(4) { --i: 3; } [data-load] > :nth-child(n + 5) { --i: 4; }
 }
 
@@ -118,7 +118,7 @@ p { text-wrap: pretty; }
 }
 [data-hover~="zoom"] :has(> img), [data-hover~="zoom"] picture { overflow: hidden; }
 
-/* ---- v2 behaviours (atelier.js; references/behaviours.md picks them) ---- */
+/* ---- v2 behaviours (behaviours.js; references/behaviours.md picks them) ---- */
 
 /* Infinite loop / marquee: <div class="loop" data-loop data-speed="32"><div class="loopTrack"> items </div></div>
  * The viewport clips; the track is one flex row that JS translates. Items keep their own width. */
@@ -132,7 +132,7 @@ p { text-wrap: pretty; }
 /* Fade the ends of a marquee (logos, chips) when the reference fades them. */
 .loopFade { -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
 
-/* The pause control atelier.js adds to self-moving content when the page has none: hidden
+/* The pause control behaviours.js adds to self-moving content when the page has none: hidden
  * until it gets keyboard focus. Style a visible [data-motion-toggle] when the design has room. */
 .motionToggle { position: absolute; z-index: 5; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .motionToggle::before { content: "Pause motion"; }

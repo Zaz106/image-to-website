@@ -1,4 +1,4 @@
-/* Atelier base: reset, page scaling, gutters, section rhythm, the swipe row.
+/* Base styles: reset, page scaling, gutters, section rhythm, the swipe row.
  * Copy into the project once (standalone builds) or port the rules to the
  * project's own system (Tailwind, CSS modules). tokens.css defines the --vars. */
 

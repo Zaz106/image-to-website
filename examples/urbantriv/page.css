@@ -1,4 +1,4 @@
-/* Urbantriv page styles: built from sections/*.css by .atelier/assemble.sh */
+/* Urbantriv page styles: built from sections/*.css by .page-build/assemble.sh */
 /* ---- sections/00-shared.css ---- */
 /* Above the 1440 design width the whole poster scales with the screen. */
 @media (min-width: 1441px) { html { font-size: 1.1111vw; } }

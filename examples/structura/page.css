@@ -1,4 +1,4 @@
-/* Structura page styles: built from sections/*.css by .atelier/assemble.sh */
+/* Structura page styles: built from sections/*.css by .page-build/assemble.sh */
 /* ---- sections/00-shared.css ---- */
 /* Shared page chrome. The page is square-cornered, white, and scales above the design width. */
 @media (min-width: 1441px) { html { font-size: 1.11111vw; } }

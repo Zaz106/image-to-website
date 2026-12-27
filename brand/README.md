@@ -1,5 +1,7 @@
 # Atelier brand
 
+Kept from when the skill was called Atelier and was for sale. The skill is now `image-to-website`.
+
 ## The mark
 
 An **A** that is half pixels, half vector. The left leg is the screenshot you hand in (pixels on a 32px grid); the right leg is the page Atelier builds (a clean path, with its two anchor points in orange). One image in, the same page out.
@@ -13,8 +15,6 @@ An **A** that is half pixels, half vector. The left leg is the screenshot you ha
 | `logo/atelier-logo.svg`, `atelier-logo-on-dark.svg` | Mark + wordmark, on light or dark |
 | `logo/atelier-wordmark*.svg` | Wordmark alone (outlined, no font needed) |
 | `logo/png/` | PNG exports, `apple-touch-icon-180.png` |
-| `media/social-1280x640.png` | README header and GitHub social preview (Settings → Social preview) |
-| `media/*.webp`, `velora-compare.jpg` | README demos: reference vs no skill vs Atelier, a live resize |
 
 Rules: keep clear space of half the tile's height around the mark. Don't recolour the pixels, round them, or put the mark on a photo. Below 64px use the simple mark.
 

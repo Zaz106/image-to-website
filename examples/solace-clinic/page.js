@@ -1,4 +1,4 @@
-/* Solace page behaviour that atelier.js doesn't cover: the services accordion.
+/* Solace page behaviour that behaviours.js doesn't cover: the services accordion.
  * One row open at a time; opens on click/Enter/Space (not hover: rows growing under the cursor jump). */
 (() => {
   document.querySelectorAll("[data-accordion]").forEach((acc) => {

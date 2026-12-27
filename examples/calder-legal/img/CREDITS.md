@@ -14,7 +14,7 @@ Photos: Pexels (free licence, https://www.pexels.com/license/). `https://www.pex
 | office.webp | 33827301 |
 | roi.webp | 7256361 |
 
-- hero.webp, aos.webp, layer-1 to layer-7.webp: rendered in Blender Cycles for this page. Sources in `.atelier/render/`.
+- hero.webp, aos.webp, layer-1 to layer-7.webp: rendered in Blender Cycles for this page. Sources in `.page-build/render/`.
 - daumier.webp: Honoré Daumier, "Les Gens de Justice: M. L'Avocat a rendu pleine Justice", Google Art Project via Wikimedia Commons (public domain), cropped. It stands in for the modern cartoon in the reference, which is under copyright.
 - signature.svg: a made-up signature, drawn from Mrs Saint Delafield (SIL OFL).
 - logos/: S&P Global, Palo Alto Networks, Deloitte, Linklaters from Wikimedia Commons; Broadcom, Salesforce from gilbarbara/logos. All greyed. Bird & Bird, Goodwin, Cleary Gottlieb and White & Case are set as text. Trademarks belong to their owners.

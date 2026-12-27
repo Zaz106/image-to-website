@@ -1,4 +1,4 @@
-/* Calder: two page behaviours atelier.js doesn't cover. */
+/* Calder: two page behaviours behaviours.js doesn't cover. */
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 // The glass stack: one layer open at a time. It moves on by itself while on screen, the bar shows
